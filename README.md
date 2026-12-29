@@ -1,8 +1,14 @@
-# HDU Through the Lens · 逐光
+# HDU Through the Lens · 杭电下沙
 
 从下沙校区南门穿过长虹揽月，沿问鼎广场飞进三省问天的石柱，再从秋树间仰望雪中的图书馆。校园建筑、道路、角色、植被、天气和摄影机都在同一套可编辑的 Blender 工程中。
 
+**[看《向光跑去》正片](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/daybreak.mp4)**　·　[下载离线放映包 ZIP](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/HDU-Daybreak-76.zip)　·　[剪辑与声音分轨](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/tag/hdu76-daybreak)　·　[署名](output/xiasha76-daybreak/CREDITS.txt)
+
+第 76 版 B 机位。96 秒，22 镜，1080p，24 fps，无后期叠字。随副歌穿越校内四季，在文一苑的藤廊一拍走过一跨，再从弯道俯冲，越过起跑者的肩头。完整解压 ZIP，双击 `output/HDU-daybreak-xiasha76.html`。内含影片、分镜、三条 WAV 和引用同包影片的轻量 Blender 剪辑工程。
+
 ![月雅湖与远处的校园轮廓，来自第 76 版三维场景](output/xiasha76-sky/cover.png)
+
+**[整校与 B 机位](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-studio/xiasha76-daybreak-b.blend)**　·　[整校渲染母版](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-studio/xiasha76.blend)　·　[Blender 漫游与编辑](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-studio/xiasha76-explore.blend)　·　[三种编辑入口](docs/EDITING-76.md)
 
 **[下载第 76 版离线漫游](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-gallery/HDU-walk-xiasha76.html)**　·　[第 76 版分镜手册](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-handbook/HDU-review-xiasha76.html)　·　[四季与封面](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/tag/hdu76-gallery)
 
@@ -18,11 +24,11 @@
 git clone https://github.com/WuHuanHere/HDU-Through-the-Lens.git
 cd HDU-Through-the-Lens
 python scripts/release/restore.py --list
-python scripts/release/restore.py --profile screen
+python scripts/release/restore.py --profile daybreak --profile daybreak-edit
 python scripts/release/workspace.py
 ```
 
-双击 `工作台/index.html` 浏览已经下载的文件。下载器支持断点续传与 SHA-256 校验，保留不同内容的同名文件。
+双击 `工作台/index.html` 浏览已经下载的文件。上例恢复影片、剪辑、分镜、声音与署名。需要三维摄影机时加 `--profile daybreak-stage`，需要《逐光》放映室和漫游时用 `--profile screen`。下载器支持断点续传与 SHA-256 校验，保留不同内容的同名文件。
 
 ## 先选一种体验
 
@@ -30,7 +36,7 @@ python scripts/release/workspace.py
 | --- | --- |
 | 看《逐光》 | 六镜终剪 96 秒，21 镜，1920 × 1080，24 fps。六段原生 4K 合计 35 秒，含信义楼、校内四季、文一苑、藤廊、田径场和月雅湖。[剪辑记录](docs/EDITING-76.md) |
 | 看《风起下沙》 | V04b 调整了开场环境声，保留独立配乐与拟音。[制作流程](docs/ITERATION-76.md) |
-| 研究《向光跑去》 | [离线节奏桌](output/HDU-daybreak-xiasha76.html) · [配乐设计](docs/BGM-PLAN-76-V06.md) · [分镜和摄影机](docs/DAYBREAK-76.md) |
+| 剪辑《向光跑去》 | [离线放映页](output/HDU-daybreak-xiasha76.html) · [配乐设计](docs/BGM-PLAN-76-V06.md) · [分镜和摄影机](docs/DAYBREAK-76.md)。逐帧版另需同版 PNG，原帧不公开。 |
 | 自由探索 | 使用离线漫游或 Blender 5.3.1。空格接管镜头，鼠标转向，WASD 移动。[操作手册](docs/EXPLORE.md) |
 | 修改模型 | [构建步骤](docs/BUILD.md) · [摄影机](docs/CAMERA_NOTES.md) · [中轴四季](docs/AXIS.md) · [藤廊](docs/ARBOR.md) · [图书馆](docs/LIBRARY.md) |
 | 单独使用资产 | [Courtyard](docs/COURTYARD.md) 含 22 个网格资产与 45 个材质。另有[混音与分轨](audio/through-01/)。 |

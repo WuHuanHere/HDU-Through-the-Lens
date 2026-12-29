@@ -123,6 +123,14 @@
       "sha256": "54596fdc578afbf8b360e30351d892b6daf5064e7f1228780f355607caebe991"
     },
     {
+      "path": "scenes/xiasha76-cut-daybreak.blend",
+      "tag": "hdu76-daybreak",
+      "asset": "xiasha76-cut-daybreak.blend",
+      "group": "edits",
+      "bytes": 48631910,
+      "sha256": "3e74860899247ccecd14517289333251090f20123f37e65cd9ad070e6d24b658"
+    },
+    {
       "path": "scenes/xiasha76-cut-detail.blend",
       "tag": "hdu76-studio",
       "asset": "xiasha76-cut-detail.blend",
@@ -153,6 +161,14 @@
       "group": "edits",
       "bytes": 26919114,
       "sha256": "2c2df25b585289c9d0cc922500a7095e51101a4adcce2edec180dc501aca981e"
+    },
+    {
+      "path": "scenes/xiasha76-cut-daybreak-frames.blend",
+      "tag": "hdu76-daybreak",
+      "asset": "xiasha76-cut-daybreak-frames.blend",
+      "group": "edits-frames",
+      "bytes": 48688484,
+      "sha256": "78a8523765309eeb6d6c57316f0614983c0b3f56ef8c3558e56c63357f12e980"
     },
     {
       "path": "scenes/xiasha76-cut-detail-frames.blend",
@@ -1369,6 +1385,366 @@
       "group": "archive-studio",
       "bytes": 93660361,
       "sha256": "a5a91c86b6ffc74cc005ecc2c6ed71c569f1de59dcf6de8c08d0f1da12b4bcbe"
+    },
+    {
+      "path": "scenes/xiasha20-explore.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha20-explore.blend",
+      "group": "archive-studio",
+      "bytes": 105942088,
+      "sha256": "6496b7cfdec5e5f08bfad98fd3717b564cecf14d01aa957b1009f564ecd90e90"
+    },
+    {
+      "path": "scenes/xiasha20.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha20.blend",
+      "group": "archive-studio",
+      "bytes": 96850998,
+      "sha256": "bca3dd05a3f076bc42e16d30108120f16bc532b5bd8bcb8c2102051197c0c350"
+    },
+    {
+      "path": "scenes/xiasha22-explore.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha22-explore.blend",
+      "group": "archive-studio",
+      "bytes": 107743699,
+      "sha256": "823fa5330fd92a49263d2a55cd2d80ec696b4f6175a655b82a03c20af327bebb"
+    },
+    {
+      "path": "scenes/xiasha22.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha22.blend",
+      "group": "archive-studio",
+      "bytes": 98661553,
+      "sha256": "e69ca60bb8ea2b736cc85f13c3ea2cc0ec5afdd82c3d5408deec77b269c55274"
+    },
+    {
+      "path": "scenes/xiasha23-explore.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha23-explore.blend",
+      "group": "archive-studio",
+      "bytes": 109012245,
+      "sha256": "484b95294e500128ae0d2fce33d269331abcbf7a43a7968ddc9f878880cb9e97"
+    },
+    {
+      "path": "scenes/xiasha23.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha23.blend",
+      "group": "archive-studio",
+      "bytes": 99929551,
+      "sha256": "f6ea839d332fc4b791545b0caf48d5833d0f3417a1978b65392bf9bebaad3246"
+    },
+    {
+      "path": "scenes/xiasha24-explore.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha24-explore.blend",
+      "group": "archive-studio",
+      "bytes": 113572759,
+      "sha256": "fde8acc0c6a205989f70ac09595abd0cf6c34b974fbe5483f9d236691e8f5270"
+    },
+    {
+      "path": "scenes/xiasha24.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha24.blend",
+      "group": "archive-studio",
+      "bytes": 104493229,
+      "sha256": "ca8e73f53f7ad16e1b3e61978fd9f3c6876f891954d9651fee55b50d51affe4a"
+    },
+    {
+      "path": "scenes/xiasha25-explore.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha25-explore.blend",
+      "group": "archive-studio",
+      "bytes": 116055146,
+      "sha256": "00efdb25c0d76689d9e249d65834970eb5f0f770015f265377941c0cc3d47ae1"
+    },
+    {
+      "path": "scenes/xiasha25.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha25.blend",
+      "group": "archive-studio",
+      "bytes": 106976264,
+      "sha256": "5527ed8a55814646e4711fb8f844f3fcc1721ef3c6035ec00454027ee7565bbd"
+    },
+    {
+      "path": "scenes/xiasha27-explore.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha27-explore.blend",
+      "group": "archive-studio",
+      "bytes": 154934049,
+      "sha256": "62413091c1911ecd4654c336e2f85081f486f2312f1303b6353a36450eb9c24f"
+    },
+    {
+      "path": "scenes/xiasha27.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha27.blend",
+      "group": "archive-studio",
+      "bytes": 145850511,
+      "sha256": "c84e851ef2e0131321000d16a1b601ec0d9d92c299ae0873e798b5848758db95"
+    },
+    {
+      "path": "scenes/xiasha28-explore.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha28-explore.blend",
+      "group": "archive-studio",
+      "bytes": 175895100,
+      "sha256": "7e3c0933171bae235fad35f252c68295c9e1987aeb73fe14ad98410ed39f222c"
+    },
+    {
+      "path": "scenes/xiasha28.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha28.blend",
+      "group": "archive-studio",
+      "bytes": 166801552,
+      "sha256": "c84ef4b91485cc8e344441559397dd734c4ef0baaa25759c8250c67697ab0233"
+    },
+    {
+      "path": "scenes/xiasha29-explore.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha29-explore.blend",
+      "group": "archive-studio",
+      "bytes": 186199779,
+      "sha256": "4ba2074f22fcd145edfcdeb0d874fafe0a36961a0168f3dff6ccdf53324c6f20"
+    },
+    {
+      "path": "scenes/xiasha29.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha29.blend",
+      "group": "archive-studio",
+      "bytes": 177105891,
+      "sha256": "b7f396ee9d0fad083b5611ffb2d098e6d55f4a28a3282c6a55718a10cc648064"
+    },
+    {
+      "path": "scenes/xiasha31-explore.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha31-explore.blend",
+      "group": "archive-studio",
+      "bytes": 188674613,
+      "sha256": "6925ee963250f428d34b3fecd8123af2b8ab1a42257dca84c75c0c860fa04a41"
+    },
+    {
+      "path": "scenes/xiasha31.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha31.blend",
+      "group": "archive-studio",
+      "bytes": 179595457,
+      "sha256": "5d3061bd187e934599e2212212ad9ee2f2238ff1340bf3be956bc7ca2d2fedf3"
+    },
+    {
+      "path": "scenes/xiasha38.blend",
+      "tag": "hdu20-39-studio",
+      "asset": "xiasha38.blend",
+      "group": "archive-studio",
+      "bytes": 192196054,
+      "sha256": "b9d72ebfff4270015b20b7035577adcfadf94bd6f10509ad0a8e2dd20e0a4c45"
+    },
+    {
+      "path": "scenes/xiasha65-explore.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha65-explore.blend",
+      "group": "archive-studio",
+      "bytes": 515850533,
+      "sha256": "6328d742061be95b156eeac1e47c860326399a98e8ebd417417fcec1443250e3"
+    },
+    {
+      "path": "scenes/xiasha65.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha65.blend",
+      "group": "archive-studio",
+      "bytes": 488769540,
+      "sha256": "a67b75d7166b18dcd77383afe6854428bb4b2017ec84e6997f23706851e6c019"
+    },
+    {
+      "path": "scenes/xiasha67-explore.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha67-explore.blend",
+      "group": "archive-studio",
+      "bytes": 550104446,
+      "sha256": "574c18dceb3beb423927d13a908276a8e8305f636edf0b292220cb2badee8693"
+    },
+    {
+      "path": "scenes/xiasha68-explore.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha68-explore.blend",
+      "group": "archive-studio",
+      "bytes": 578379125,
+      "sha256": "330cbc5367ddb032825da4d343bbec59132aff9e187891572840c3eff9084c1a"
+    },
+    {
+      "path": "scenes/xiasha68.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha68.blend",
+      "group": "archive-studio",
+      "bytes": 524225828,
+      "sha256": "c9491ffb905847395d6369ce646aee5ab6160d7f8e419ebb03ee940a6a1827ff"
+    },
+    {
+      "path": "scenes/xiasha69-explore.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha69-explore.blend",
+      "group": "archive-studio",
+      "bytes": 583037023,
+      "sha256": "93a1b02136ac099c4f74a19fb1b9e606d83e2e989aea9b84ebc8f5ad7ba8fe2a"
+    },
+    {
+      "path": "scenes/xiasha69.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha69.blend",
+      "group": "archive-studio",
+      "bytes": 528871972,
+      "sha256": "c39554192f67785560342ccb114801f5bd0709a1fb8feef9b79138fb74dbe088"
+    },
+    {
+      "path": "scenes/xiasha70-explore.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha70-explore.blend",
+      "group": "archive-studio",
+      "bytes": 753259614,
+      "sha256": "56fb395d1db631db931deab20cdb0537d7711635f4f9399b6fa63d339e39703b"
+    },
+    {
+      "path": "scenes/xiasha70.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha70.blend",
+      "group": "archive-studio",
+      "bytes": 699327259,
+      "sha256": "3c9015c22cc9b92de0b93301715712ca10546a5defe5eaadd320d099e8148144"
+    },
+    {
+      "path": "scenes/xiasha71-explore.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha71-explore.blend",
+      "group": "archive-studio",
+      "bytes": 775389455,
+      "sha256": "5eaebc0581409b3cd2b42134f6542ef551c77326d076922f07edb24d11e67ecc"
+    },
+    {
+      "path": "scenes/xiasha71.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha71.blend",
+      "group": "archive-studio",
+      "bytes": 721468747,
+      "sha256": "943c8b4d184bd131ab1ed5eeb27ee5b6d95ee5efb38e5f904c69b9a52ca92bb1"
+    },
+    {
+      "path": "scenes/xiasha72-cut-frames.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha72-cut-frames.blend",
+      "group": "archive-studio",
+      "bytes": 26972400,
+      "sha256": "074d1d571e5b65c9e38a3a84969489ef9ad4d67a554f13ae51422aa7b2bc784e"
+    },
+    {
+      "path": "scenes/xiasha72-cut.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha72-cut.blend",
+      "group": "archive-studio",
+      "bytes": 26919068,
+      "sha256": "aad4dae9c31e6b50581bebd1802b50ed1728c0a40ff058ad0b8ee541f7726ef3"
+    },
+    {
+      "path": "scenes/xiasha72-explore.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha72-explore.blend",
+      "group": "archive-studio",
+      "bytes": 775390553,
+      "sha256": "a2346da498757a0b39ab5f36d2da7e93c2cbf580f6f8cc60654cdb20e851e3cb"
+    },
+    {
+      "path": "scenes/xiasha72.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha72.blend",
+      "group": "archive-studio",
+      "bytes": 721479331,
+      "sha256": "0cc7d8dfc8f65329ea07214ad1809764904d9aa737c4b8c5dcac946e70bad0ad"
+    },
+    {
+      "path": "scenes/xiasha73-explore.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha73-explore.blend",
+      "group": "archive-studio",
+      "bytes": 777652783,
+      "sha256": "1488b1f20c5fe946c4835d980084b37af1fb2bc75a0cc4886d25a7978a007df1"
+    },
+    {
+      "path": "scenes/xiasha73.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha73.blend",
+      "group": "archive-studio",
+      "bytes": 723719188,
+      "sha256": "1d6ab89e35adaaf61ef544298c100ff0daad2fc8779e2023a87ad438cc6ba2cf"
+    },
+    {
+      "path": "scenes/xiasha74-cut-frames.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha74-cut-frames.blend",
+      "group": "archive-studio",
+      "bytes": 26968020,
+      "sha256": "396469962c7b2e2d45807b92fce93341f9a2590f5072420a4114bf5f99eb4a24"
+    },
+    {
+      "path": "scenes/xiasha74-cut.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha74-cut.blend",
+      "group": "archive-studio",
+      "bytes": 26919054,
+      "sha256": "e435d3d4731ebb45b0411168994f27da7a074e361259186db29bdf9683da2edf"
+    },
+    {
+      "path": "scenes/xiasha74-explore.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha74-explore.blend",
+      "group": "archive-studio",
+      "bytes": 802891514,
+      "sha256": "d5aabbd75d16631250b587994b96d877c251631c2bc53854cec69bd855e15fc6"
+    },
+    {
+      "path": "scenes/xiasha74.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha74.blend",
+      "group": "archive-studio",
+      "bytes": 748955605,
+      "sha256": "5630a8ae878e353d301bab098a495cb68099f988d3292d6999b5dfb9c201eca4"
+    },
+    {
+      "path": "scenes/xiasha75.blend",
+      "tag": "hdu65-75-studio",
+      "asset": "xiasha75.blend",
+      "group": "archive-studio",
+      "bytes": 748955932,
+      "sha256": "0be60666aa2063e4d0d03a16f9e7457bdda8de1d2f83fb80f090442ea88abd1f"
+    },
+    {
+      "path": "output/HDU-Daybreak-76.zip",
+      "tag": "hdu76-daybreak",
+      "asset": "HDU-Daybreak-76.zip",
+      "group": "daybreak",
+      "bytes": 380820919,
+      "sha256": "742196e0fc69ea6a6f8494a629e9ce75a598cb1fcd85167e1a8481d787ab8619"
+    },
+    {
+      "path": "output/HDU-daybreak-xiasha76.html",
+      "tag": "hdu76-daybreak",
+      "asset": "HDU-daybreak-xiasha76.html",
+      "group": "daybreak",
+      "bytes": 219549,
+      "sha256": "b170fa631eef78632c2482572e1440ac890150d5a881f6a29e351d90fae30e32"
+    },
+    {
+      "path": "output/xiasha76-daybreak/CREDITS.txt",
+      "tag": "hdu76-daybreak",
+      "asset": "daybreak-credits.txt",
+      "group": "daybreak",
+      "bytes": 1833,
+      "sha256": "15deac2d9698eb66d69b22556057838653097047d60b9dc4f5b68bd34dcb767f"
+    },
+    {
+      "path": "output/xiasha76-daybreak/HDU Through the Lens - 向光跑去.mp4",
+      "tag": "hdu76-daybreak",
+      "asset": "daybreak.mp4",
+      "group": "daybreak",
+      "bytes": 249019250,
+      "sha256": "7ab41e93401bf1f2d1824013903334f4899daff07818f5bf0881a0658cb1ebb7"
     }
   ]
 }

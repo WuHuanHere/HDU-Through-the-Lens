@@ -676,3 +676,54 @@ python scripts/daybreak_sources76.py original
 ```
 
 一次只处理一帧，进程退出释放临时映射。启动检查可用物理内存、交换、显存和磁盘。只有在特定显存窗口内，短时辅助进程才会预留 570 MiB 促使可迁移缓存进入主存，并在采样开始后释放，留出 GPU 降噪的空间。显存条件不满足时不预留。继续使用 1920 × 1080、72 采样、GPU OIDN 和 CPU 全精度合成。失败批次不能手工拼进已验收序列。出现签名不一致时保留原有目录，核实源工程和脚本版本。
+
+## 《向光跑去》B 机位的成片与编辑工程
+
+只想打开影片或调整剪辑时，在干净的公开源码目录用下面的命令。三维场景和 MP4 剪辑各自独立。第一条命令只取放映和剪辑的七项内容。最后两条命令用于取回并检查整校 B 机位。
+
+```bash
+python scripts/release/restore.py --profile daybreak --profile daybreak-edit
+python scripts/release/restore.py --profile daybreak --profile daybreak-edit --check
+blender -b --factory-startup -t 3 --disable-autoexec scenes/xiasha76-cut-daybreak.blend \
+  --python-exit-code 1 -P scripts/release/check_daybreak.py
+python scripts/release/restore.py --profile daybreak-stage
+blender -b --factory-startup -t 3 --disable-autoexec --disable-depsgraph-on-file-load \
+  scenes/xiasha76-daybreak-b.blend --python-exit-code 1 -P scripts/daybreak_stage76.py -- inspect
+```
+
+下面是制作库从已验收源帧恢复的顺序。只在完整的独立生产副本中生成缺失的结果，保留原工程、回执和素材目录。已有正片跳过 `encode`，已有剪辑与验证图跳过 `create` 和 `sample`，已有放映页跳过 `write`。新建文件的步骤会拒绝覆盖原件。演奏版、拟音 B、放映混音 B 及配套署名使用同版声音记录。不同镜头的校园帧号可能相同，不能只按文件名拷贝帧。
+
+```bash
+set -euo pipefail
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3
+p="${PY:-$PWD/.geo/bin/python}"
+cv="${HDU_CV_PY:-$PWD/scratch/recon/bin/python}"
+"$p" scripts/daybreak_capture76.py --verify
+"$p" scripts/daybreak_sources76.py original
+"$cv" scripts/daybreak_sources76.py post
+"$p" scripts/daybreak_sources76.py edl
+"$p" scripts/daybreak_reel76.py encode
+"$p" scripts/daybreak_reel76.py verify
+for kind in movie frames; do
+  edit=scenes/xiasha76-cut-daybreak.blend
+  opts=()
+  if [[ "$kind" == frames ]]; then
+    edit=scenes/xiasha76-cut-daybreak-frames.blend
+    opts=(--frames)
+  fi
+  blender -b --factory-startup -t 3 --python-exit-code 1 -P scripts/daybreak_cut76.py -- create "${opts[@]}"
+  blender -b --factory-startup -t 3 "$edit" --python-exit-code 1 -P scripts/daybreak_cut76.py -- sample "${opts[@]}"
+  "$p" scripts/daybreak_cut76.py record "${opts[@]}"
+  blender -b --factory-startup -t 3 "$edit" --python-exit-code 1 -P scripts/daybreak_cut76.py -- check "${opts[@]}"
+done
+"$cv" scripts/daybreak_review76.py measure
+"$p" scripts/daybreak_review76.py quality
+"$p" scripts/daybreak_desk76.py write
+"$p" scripts/daybreak_desk76.py verify
+```
+
+后期逐镜运行，时域计算不越剪点。EDL 核对 16 个原镜和 6 个新机位的帧区间、图像摘要、镜头名与声音。剪辑生成要读压片回执，所以先编码、回读，再做剪辑。回读检查全部入点、时间戳和声音，两套时间线各查 76 个不同的时刻，逐帧版另查 16 个关闭暗部效果的样本。使用已有 Playwright 环境和能解码 H.264 的浏览器可额外执行下列测试。
+
+```bash
+scratch/film70/web/bin/python scripts/check_daybreak_desk76.py --browser /usr/bin/google-chrome-stable
+```

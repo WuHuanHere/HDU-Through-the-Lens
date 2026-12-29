@@ -26,10 +26,11 @@ VIEWS = [
     (
         "01　放映与漫游",
         [
-            ("逐光 · 六镜终剪", MOVIE),
-            ("风起下沙 · V04b", WIND),
             ("向光跑去 · 终剪", DAY),
             ("向光跑去 · 放映与分镜", "output/HDU-daybreak-xiasha76.html"),
+            ("向光跑去 · 离线放映包", "output/HDU-Daybreak-76.zip"),
+            ("风起下沙 · V04b", WIND),
+            ("逐光 · 六镜终剪", MOVIE),
             ("第 76 版放映室", "output/HDU-axis-xiasha76.html"),
             ("从南门出发 · 网页漫游", "output/HDU-walk-xiasha76.html"),
             ("分镜手册", "output/HDU-review-xiasha76.html"),
@@ -85,6 +86,7 @@ VIEWS = [
             ),
             ("向光跑去 · 演奏版", "output/xiasha76-daybreak/向光跑去-演奏版.wav"),
             ("向光跑去 · 拟音 B", "output/xiasha76-daybreak/向光跑去-拟音-B.wav"),
+            ("向光跑去 · 署名", "output/xiasha76-daybreak/CREDITS.txt"),
             ("风起下沙 · 混音 V04b", "output/xiasha76-wind/风起下沙-放映混音-v04b.wav"),
             ("逐光 · 混音", "audio/through-sky/master.wav"),
             ("逐光 · 署名", "output/xiasha76-axis/CREDITS.txt"),
@@ -125,6 +127,8 @@ VIEWS = [
             ("目录与恢复", "docs/WORKSPACE.md"),
             ("已发布附件", "docs/release/FILES.md"),
             ("下载与校验", "docs/DISTRIBUTION.md"),
+            ("向光跑去 · 镜头和声音", "docs/DAYBREAK-76.md"),
+            ("第 76 版 · 剪辑说明", "docs/EDITING-76.md"),
             ("构建流程", "docs/BUILD.md"),
             ("来源", "SOURCES.md"),
             ("许可", "LICENSES.md"),
@@ -136,11 +140,12 @@ VIEWS = [
         ],
     ),
 ]
-MEDIA = {".mp4", ".mp3", ".wav", ".png"}
+MEDIA = {".mp4", ".mp3", ".wav", ".png", ".zip"}
 GROUPS = (
     ("场景", "scenes", {".blend"}),
     ("影片与音轨", "output", {".mp4", ".wav", ".mp3"}),
     ("网页与封面", "output", {".html", ".png"}),
+    ("放映包", "output", {".zip"}),
     ("声音素材", "audio", {".wav", ".mp3"}),
     ("源码", "scripts", {".py", ".cpp", ".sh", ".cjs", ".in"}),
     ("文档与模板", "docs", {".md", ".html", ".js", ".txt", ".in", ".svg", ".ass"}),
@@ -157,6 +162,10 @@ def files():
                 or p.resolve() != Path.cwd() / p
                 or set(p.parts)
                 & {".git", "HDU-Through-the-Lens-public", "backups", "__pycache__"}
+                or (
+                    p.suffix.lower() == ".zip"
+                    and p != Path("output/HDU-Daybreak-76.zip")
+                )
             ):
                 continue
             if re.search(r"HDU-(inspect-|field-|vine-)|-private[.]html", p.name):

@@ -1,10 +1,12 @@
 # 发布文件索引
 
-171 项，共 14.22 GiB。每条下载链接对应一个发布附件。文件名可能不同，恢复目录时请按表中路径放置。
+218 项，共 28.64 GiB。每条下载链接对应一个发布附件。文件名可能不同，恢复目录时请按表中路径放置。
 
 [使用说明](../DISTRIBUTION.md) · [完整 SHA-256](SHA256SUMS) · [机器可读清单](manifest.json) · [影片与素材署名](../../LICENSES.md)
 
 在工程根目录执行 `python scripts/release/restore.py --list` 查看分组。指定 `--group` 可恢复一组，指定 `--file` 可按附件名取单个文件。所有恢复命令都可以先加 `--dry-run` 查看所需空间。
+
+[《向光跑去》放映包](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/HDU-Daybreak-76.zip)可直接解压。若已克隆源码，用 `--profile daybreak --profile daybreak-edit` 恢复正片、剪辑与分轨即可。三条同名 WAV 在放映版与声音档案中的字节完全相同，此表只列声音档案中的一份。
 
 ## 完整影片与片头
 
@@ -58,10 +60,11 @@
 
 ## 视频剪辑工程
 
-`--group edits` · 4 项 · 115.3 MiB
+`--group edits` · 5 项 · 161.7 MiB
 
 | 本地路径 · 点击下载 | 大小 | SHA-256 前 12 位 |
 | --- | ---: | --- |
+| [`scenes/xiasha76-cut-daybreak.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/xiasha76-cut-daybreak.blend) | 46.38 MiB | `3e7486089924` |
 | [`scenes/xiasha76-cut-detail.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-studio/xiasha76-cut-detail.blend) | 25.67 MiB | `6c6f37cc2d2f` |
 | [`scenes/xiasha76-cut-master.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-studio/xiasha76-cut-master.blend) | 25.67 MiB | `dc934526d656` |
 | [`scenes/xiasha76-cut-wind.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-studio/xiasha76-cut-wind.blend) | 38.28 MiB | `b75cccdf1525` |
@@ -69,10 +72,11 @@
 
 ## 逐帧剪辑工程（需自备原帧）
 
-`--group edits-frames` · 4 项 · 115.5 MiB
+`--group edits-frames` · 5 项 · 161.9 MiB
 
 | 本地路径 · 点击下载 | 大小 | SHA-256 前 12 位 |
 | --- | ---: | --- |
+| [`scenes/xiasha76-cut-daybreak-frames.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/xiasha76-cut-daybreak-frames.blend) | 46.43 MiB | `78a852376530` |
 | [`scenes/xiasha76-cut-detail-frames.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-studio/xiasha76-cut-detail-frames.blend) | 25.73 MiB | `4cd7b9d56a3b` |
 | [`scenes/xiasha76-cut-frames.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-studio/xiasha76-cut-frames.blend) | 25.72 MiB | `d33ead7ec7bf` |
 | [`scenes/xiasha76-cut-master-frames.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-studio/xiasha76-cut-master-frames.blend) | 25.73 MiB | `511e6f488f23` |
@@ -238,7 +242,7 @@
 
 ## 历代模型和剪辑
 
-`--group archive-studio` · 32 项 · 2775.9 MiB
+`--group archive-studio` · 73 项 · 16844.5 MiB
 
 | 本地路径 · 点击下载 | 大小 | SHA-256 前 12 位 |
 | --- | ---: | --- |
@@ -274,3 +278,55 @@
 | [`scenes/xiasha18.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu01-19-studio/xiasha18.blend) | 84.80 MiB | `24b1adb3c67b` |
 | [`scenes/xiasha19-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu01-19-studio/xiasha19-explore.blend) | 97.99 MiB | `cf9501d618a1` |
 | [`scenes/xiasha19.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu01-19-studio/xiasha19.blend) | 89.32 MiB | `a5a91c86b6ff` |
+| [`scenes/xiasha20-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha20-explore.blend) | 101.03 MiB | `6496b7cfdec5` |
+| [`scenes/xiasha20.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha20.blend) | 92.36 MiB | `bca3dd05a3f0` |
+| [`scenes/xiasha22-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha22-explore.blend) | 102.75 MiB | `823fa5330fd9` |
+| [`scenes/xiasha22.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha22.blend) | 94.09 MiB | `e69ca60bb8ea` |
+| [`scenes/xiasha23-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha23-explore.blend) | 103.96 MiB | `484b95294e50` |
+| [`scenes/xiasha23.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha23.blend) | 95.30 MiB | `f6ea839d332f` |
+| [`scenes/xiasha24-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha24-explore.blend) | 108.31 MiB | `fde8acc0c6a2` |
+| [`scenes/xiasha24.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha24.blend) | 99.65 MiB | `ca8e73f53f7a` |
+| [`scenes/xiasha25-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha25-explore.blend) | 110.68 MiB | `00efdb25c0d7` |
+| [`scenes/xiasha25.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha25.blend) | 102.02 MiB | `5527ed8a5581` |
+| [`scenes/xiasha27-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha27-explore.blend) | 147.76 MiB | `62413091c191` |
+| [`scenes/xiasha27.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha27.blend) | 139.09 MiB | `c84e851ef2e0` |
+| [`scenes/xiasha28-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha28-explore.blend) | 167.75 MiB | `7e3c0933171b` |
+| [`scenes/xiasha28.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha28.blend) | 159.07 MiB | `c84ef4b91485` |
+| [`scenes/xiasha29-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha29-explore.blend) | 177.57 MiB | `4ba2074f22fc` |
+| [`scenes/xiasha29.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha29.blend) | 168.90 MiB | `b7f396ee9d0f` |
+| [`scenes/xiasha31-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha31-explore.blend) | 179.93 MiB | `6925ee963250` |
+| [`scenes/xiasha31.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha31.blend) | 171.28 MiB | `5d3061bd187e` |
+| [`scenes/xiasha38.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu20-39-studio/xiasha38.blend) | 183.29 MiB | `b9d72ebfff42` |
+| [`scenes/xiasha65-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha65-explore.blend) | 491.95 MiB | `6328d742061b` |
+| [`scenes/xiasha65.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha65.blend) | 466.13 MiB | `a67b75d7166b` |
+| [`scenes/xiasha67-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha67-explore.blend) | 524.62 MiB | `574c18dceb3b` |
+| [`scenes/xiasha68-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha68-explore.blend) | 551.59 MiB | `330cbc5367dd` |
+| [`scenes/xiasha68.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha68.blend) | 499.94 MiB | `c9491ffb9058` |
+| [`scenes/xiasha69-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha69-explore.blend) | 556.03 MiB | `93a1b02136ac` |
+| [`scenes/xiasha69.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha69.blend) | 504.37 MiB | `c39554192f67` |
+| [`scenes/xiasha70-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha70-explore.blend) | 718.36 MiB | `56fb395d1db6` |
+| [`scenes/xiasha70.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha70.blend) | 666.93 MiB | `3c9015c22cc9` |
+| [`scenes/xiasha71-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha71-explore.blend) | 739.47 MiB | `5eaebc058140` |
+| [`scenes/xiasha71.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha71.blend) | 688.05 MiB | `943c8b4d184b` |
+| [`scenes/xiasha72-cut-frames.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha72-cut-frames.blend) | 25.72 MiB | `074d1d571e5b` |
+| [`scenes/xiasha72-cut.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha72-cut.blend) | 25.67 MiB | `aad4dae9c31e` |
+| [`scenes/xiasha72-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha72-explore.blend) | 739.47 MiB | `a2346da49875` |
+| [`scenes/xiasha72.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha72.blend) | 688.06 MiB | `0cc7d8dfc8f6` |
+| [`scenes/xiasha73-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha73-explore.blend) | 741.63 MiB | `1488b1f20c5f` |
+| [`scenes/xiasha73.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha73.blend) | 690.19 MiB | `1d6ab89e35ad` |
+| [`scenes/xiasha74-cut-frames.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha74-cut-frames.blend) | 25.72 MiB | `396469962c7b` |
+| [`scenes/xiasha74-cut.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha74-cut.blend) | 25.67 MiB | `e435d3d4731e` |
+| [`scenes/xiasha74-explore.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha74-explore.blend) | 765.70 MiB | `d5aabbd75d16` |
+| [`scenes/xiasha74.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha74.blend) | 714.26 MiB | `5630a8ae878e` |
+| [`scenes/xiasha75.blend`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu65-75-studio/xiasha75.blend) | 714.26 MiB | `0be60666aa20` |
+
+## 向光跑去
+
+`--group daybreak` · 4 项 · 600.9 MiB
+
+| 本地路径 · 点击下载 | 大小 | SHA-256 前 12 位 |
+| --- | ---: | --- |
+| [`output/HDU-Daybreak-76.zip`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/HDU-Daybreak-76.zip) | 363.18 MiB | `742196e0fc69` |
+| [`output/HDU-daybreak-xiasha76.html`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/HDU-daybreak-xiasha76.html) | 0.21 MiB | `b170fa631eef` |
+| [`output/xiasha76-daybreak/CREDITS.txt`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/daybreak-credits.txt) | 0.00 MiB | `15deac2d9698` |
+| [`output/xiasha76-daybreak/HDU Through the Lens - 向光跑去.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/daybreak.mp4) | 237.48 MiB | `7ab41e93401b` |

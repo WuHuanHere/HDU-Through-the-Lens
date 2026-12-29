@@ -38,6 +38,15 @@ PRIVATE = (
 )
 PREFIXES = ("assets/cache/", "assets/props/", "audio/through-", "output/xiasha")
 MAX_BLOCK = 16 * 1024 * 1024
+# The old exploration builds linked to a frozen copy of the same soundtrack.
+# Only these two directory fields and the exact master file were verified.
+FROZEN_AUDIO = re.compile(
+    r"scratch/v([0-9]{2})keep/(audio/through-0[12]/(?:master[.]wav)?)"
+)
+REVIEWED_AUDIO = {
+    "01": "4ccce0703b45744e67e1d9c96113632f96a6ac9a9a19dbd110d3265ea0926cd3",
+    "02": "7938781cb7a88d7e5f6c5a3c1c18d778380592e29ce4afcd0e68bc68e805b1f2",
+}
 
 
 def digest(path):
@@ -71,7 +80,7 @@ def encode_table(rows):
     )
 
 
-def relocate(block, root, home):
+def relocate(block, root, home, *, source=None):
     data = None
     changed = []
     for m in re.finditer(rb"/home/|/Users/", block):
@@ -84,7 +93,11 @@ def relocate(block, root, home):
             new = b"//"
         elif old.startswith(root + b"/"):
             value = old[len(root) + 1 :].decode("utf-8")
-            value = value.removeprefix("scratch/v65keep/")
+            match = FROZEN_AUDIO.fullmatch(value)
+            if match:
+                if source is None or source.name != f"xiasha{match[1]}-explore.blend":
+                    raise ValueError("Frozen soundtrack belongs to another edition")
+                value = check_frozen_audio(value, match[2])
             if (
                 not value.startswith(PREFIXES)
                 or any(t in value for t in ("..", "\\", ":", "//"))
@@ -102,6 +115,23 @@ def relocate(block, root, home):
         data[offset:end] = new.ljust(len(old), b"\0")
         changed.append(new.decode("utf-8"))
     return (bytes(data) if data is not None else block), changed
+
+
+def check_frozen_audio(value, target):
+    """Allow a snapshot or the original build's link to the exact release path."""
+    old = Path(value.removesuffix("master.wav")) / "master.wav"
+    new = Path(target.removesuffix("master.wav")) / "master.wav"
+    expected = REVIEWED_AUDIO[new.parent.name[-2:]]
+    for path in ((new,) if old.resolve() == Path.cwd() / new else (old, new)):
+        if (
+            path.resolve() != Path.cwd() / path
+            or not path.is_file()
+            or digest(path) != expected
+        ):
+            raise ValueError(
+                "Frozen and released soundtrack must match the approved recording"
+            )
+    return target
 
 
 def portable(src, dst, expected):
@@ -137,7 +167,7 @@ def portable(src, dst, expected):
             raw = zstd.decompress(old)
             if len(raw) != size or i == 0 and not raw.startswith(b"BLENDER"):
                 raise ValueError("Unexpected Blender block")
-            block, updates = relocate(raw, root, home)
+            block, updates = relocate(raw, root, home, source=src)
             if len(block) != size or any(
                 marker in last + block[:96] or marker in block for marker in PRIVATE
             ):

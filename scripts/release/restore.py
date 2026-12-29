@@ -76,13 +76,20 @@ PROFILES = {
     ),
     "daybreak": (
         "daybreak.mp4",
+        "daybreak-credits.txt",
         "daybreak-instrumental.wav",
         "daybreak-foley-B.wav",
         "daybreak-mix-B.wav",
+        "HDU-daybreak-xiasha76.html",
     ),
     "master-edit": ("xiasha76-cut-master.blend", "campus-master.mp4"),
     "wind-edit": ("xiasha76-cut-wind.blend", "wind.mp4"),
-    "daybreak-edit": ("xiasha76-cut-daybreak.blend", "daybreak.mp4"),
+    "daybreak-edit": (
+        "xiasha76-cut-daybreak.blend",
+        "daybreak.mp4",
+        "daybreak-credits.txt",
+    ),
+    "daybreak-stage": ("xiasha76-daybreak-b.blend", "daybreak-credits.txt"),
 }
 
 

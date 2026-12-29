@@ -4,10 +4,15 @@
 
 ## 下载与检查
 
+只看《向光跑去》，可直接下载[正片](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/daybreak.mp4)和[署名](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/daybreak-credits.txt)。要分镜播放或继续剪辑，请[下载 ZIP 放映包](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-daybreak/HDU-Daybreak-76.zip)，完整解压后打开 `output/HDU-daybreak-xiasha76.html`。整校模型另行下载。
+
 在[发布文件索引](release/FILES.md)点击附件可直接保存。GitHub 下载源码的 ZIP 不含大型附件。若希望网页、剪辑与模型之间的链接正常工作，在干净的源码目录执行以下命令。只需 Python 3.10 或更高版本，公开下载无需令牌。
 
 ```bash
 python scripts/release/restore.py --list
+python scripts/release/restore.py --profile daybreak --profile daybreak-edit
+python scripts/release/restore.py --profile daybreak --profile daybreak-edit --check
+python scripts/release/restore.py --profile daybreak-stage --dry-run
 python scripts/release/restore.py --profile lake --dry-run
 python scripts/release/restore.py --profile screen
 python scripts/release/restore.py --group cinema --group uhd --dry-run
@@ -31,8 +36,12 @@ python scripts/release/workspace.py
 | `--profile lake` | `output/compare-65-68/xiasha76.html` | 65、68、76 的运镜与月雅湖 F49265 所在的 4K 片段。 |
 | `--profile history` | `output/HDU-Through-the-Lens.html` | 72 至 74 版正片、藤廊双画面、漫游与分镜。 |
 | `--profile wind` | `output/HDU-wind-xiasha76.html` | 《风起下沙》原混音对照页，另含可独立播放的 V04b。 |
-| `--profile daybreak` | `output/HDU-daybreak-xiasha76.html` | 《向光跑去》B 机位、演奏版、拟音与放映混音。 |
-| `--profile master-edit`、`wind-edit` 或 `daybreak-edit` | `scenes/` 中对应的 MP4 剪辑工程 | 剪辑文件与同版影片，分轨已打包。 |
+| `--profile daybreak` | `output/HDU-daybreak-xiasha76.html` | 《向光跑去》B 机位正片、22 镜放映页、演奏版、拟音、放映混音和署名。 |
+| `--profile daybreak-edit` | `scenes/xiasha76-cut-daybreak.blend` | 同版 MP4、轻量剪辑及署名。可与上一项合并，合计七个文件。 |
+| `--profile daybreak-stage` | `scenes/xiasha76-daybreak-b.blend` | 整校、三维机位、场景条带、内嵌声音及署名。 |
+| `--profile master-edit` 或 `--profile wind-edit` | `scenes/` 中对应的 MP4 剪辑工程 | 剪辑文件与同版影片，分轨已打包。 |
+
+《向光跑去》的三条 WAV 在声音档案与本片发布中一致，恢复清单仅引用声音档案。ZIP 自带适用于独立目录的页面，导航只指向包内文件。要重建这个 ZIP，在干净源码目录恢复上面的 `daybreak` 和 `daybreak-edit` 后运行 `python scripts/release/daybreak_pack.py`。目标文件已存在时加 `--verify` 可复建比对。脚本只接受未经修改的发布副本。
 
 公开页面不读取生产原帧。图书馆、藤廊、道路与林荫对照使用按机位导出的模型预览。4K 放大查看的是对应视频帧，受编码压缩影响。取回地面和植被对比页只需克隆源码，入口为 `output/HDU-materials-xiasha65.html`。
 

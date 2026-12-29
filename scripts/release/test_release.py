@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
+from unittest.mock import patch
 
 if __package__:
     from . import public_views, restore, workspace
@@ -96,6 +97,25 @@ class Release(unittest.TestCase):
                 self.assertIn(key, restore.available_profiles(rows))
                 self.assertNotIn(key, restore.available_profiles(rows[1:]))
                 self.assertNotIn(key, restore.available_profiles([*rows, rows[0]]))
+
+    def test_daybreak_scopes(self):
+        for key in ("daybreak", "daybreak-edit", "daybreak-stage"):
+            self.assertIn("daybreak-credits.txt", restore.PROFILES[key])
+        related = set(restore.PROFILES["daybreak"] + restore.PROFILES["daybreak-edit"])
+        self.assertEqual(len(related), 7)
+        self.assertIn("xiasha76-cut-daybreak.blend", related)
+        self.assertNotIn("xiasha76-daybreak-b.blend", related)
+        self.assertFalse(any("frames" in f or f.endswith(".zip") for f in related))
+
+    def test_only_reviewed_screening_pack(self):
+        with self.checkout():
+            archive = Path("output/HDU-Daybreak-76.zip")
+            archive.write_bytes(DATA)
+            Path("output/internal-copy.zip").write_bytes(DATA)
+            self.assertEqual(list(workspace.files()), [("放映包", archive)])
+            page, _ = workspace.content()
+            self.assertIn(archive.as_posix(), page)
+            self.assertNotIn("internal-copy", page)
 
     def test_model_previews_only(self):
         names = set()
@@ -190,7 +210,7 @@ class Release(unittest.TestCase):
         for name in (
             home,
             root + b"/output/xiasha76-wind/",
-            root + b"/scratch/v65keep/audio/through-02/",
+            root + b"/audio/through-02/",
         ):
             raw = b"\x10\0\0" + name + b"\0other"
             out, paths = blend.relocate(raw, root, home)
@@ -202,10 +222,51 @@ class Release(unittest.TestCase):
             b"prefix" + home + b"\0",
             b"\0\0" + root + b"/references/a\0",
             b"\0\0" + root + b"/audio/through-02/../../other\0",
+            b"\0\0" + root + b"/scratch/v65keep/assets/cache/something\0",
+            b"\0\0" + root + b"/scratch/v38keep/audio/through-01/personal.wav\0",
             b"\0\0" + home,
         ):
             with self.assertRaises(ValueError):
                 blend.relocate(bad, root, home)
+
+    @unittest.skipUnless(sys.version_info >= (3, 14), "seekable Zstandard support")
+    def test_matching_historical_recording(self):
+        with (
+            self.checkout(),
+            patch.dict(blend.REVIEWED_AUDIO, {"01": hashlib.sha256(DATA).hexdigest()}),
+        ):
+            home = b"/home/" + b"sample"
+            root = home + b"/project"
+            new = Path("audio/through-01/master.wav")
+            old = Path("scratch/v38keep") / new
+            for p in (old, new):
+                p.parent.mkdir(parents=True)
+                p.write_bytes(DATA)
+            source = Path("scenes/xiasha38-explore.blend")
+            for suffix in (old.as_posix(), old.parent.as_posix() + "/"):
+                raw = b"\0\0" + root + b"/" + suffix.encode() + b"\0other"
+                out, paths = blend.relocate(raw, root, home, source=source)
+                self.assertEqual(paths, ["//../" + suffix.split("/", 2)[2]])
+                self.assertTrue(out.endswith(b"\0other"))
+                self.assertEqual(len(raw), len(out))
+                self.assertNotIn(b"scratch", out)
+                with self.assertRaises(ValueError):
+                    blend.relocate(
+                        raw, root, home, source=Path("xiasha39-explore.blend")
+                    )
+            old.write_bytes(b"edited")
+            with self.assertRaises(ValueError):
+                blend.relocate(raw, root, home, source=source)
+            if os.name != "nt":
+                old.unlink()
+                old.symlink_to(new.resolve())
+                blend.relocate(raw, root, home, source=source)
+                old.unlink()
+                other = Path("other.wav")
+                other.write_bytes(DATA)
+                old.symlink_to(other.resolve())
+                with self.assertRaises(ValueError):
+                    blend.relocate(raw, root, home, source=source)
 
     @unittest.skipUnless(sys.version_info >= (3, 14), "seekable Zstandard support")
     def test_layout(self):

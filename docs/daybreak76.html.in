@@ -1,14 +1,115 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
 <title>向光跑去 · HDU Through the Lens</title>
 <style>
-:root{--bg:#101918;--fg:#f1eee5;--muted:#9db1aa;--gold:#efbb76;--line:#354542}*{box-sizing:border-box}body{margin:0 auto;width:min(1400px,94%);background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}a{color:inherit;text-underline-offset:.25em}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}header{padding:1.2rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}header strong,h1{color:var(--gold)}small,time,code{font:13px ui-monospace,monospace;color:var(--muted)}h1{font:650 clamp(2.3rem,6vw,5.2rem)/1.1 serif;letter-spacing:.08em;margin:1.6rem 0 .35rem}.intro{color:var(--muted);max-width:56rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:2rem;margin-top:1.6rem}video{display:block;width:100%;aspect-ratio:16/9;background:#050807;object-fit:contain}#line{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;color:var(--muted)}#chapter{color:var(--gold)}.bar{position:relative;height:2.6rem;background:#1e2b29;border:1px solid var(--line)}#seek{position:absolute;width:100%;height:100%;opacity:0;cursor:pointer}#progress{height:100%;width:0;background:#a77f4f55;border-right:1px solid var(--gold);pointer-events:none}.tools{display:flex;flex-wrap:wrap;gap:1.2rem;padding:1rem 0;color:var(--muted)}.tools button:hover,.tools a:hover{color:var(--gold)}aside{border-left:1px solid var(--line);padding-left:1rem;max-height:70vh;overflow:auto}.shot{display:grid;grid-template-columns:4rem 1fr;gap:.5rem;width:100%;padding:.72rem .4rem;border-bottom:1px solid var(--line)}.shot[aria-current=true]{background:#243430;box-shadow:inset 3px 0 var(--gold)}.shot time{padding-top:.15rem}.shot b{font-weight:550}.shot small{display:block;font-family:inherit}.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1rem}.actions button{padding:.35rem .6rem;border:1px solid var(--line);border-radius:3px}.actions button:hover{border-color:var(--gold)}section{border-top:1px solid var(--line);margin-top:2.2rem;padding:1.4rem 0 2.4rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}section p{color:var(--muted)}audio{width:100%;margin-top:.5rem}@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);padding:1rem 0;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}section{grid-template-columns:1fr}}@media(max-width:500px){body{width:92%}aside{grid-template-columns:1fr}.shot{padding:.6rem .2rem}}
-</style></head><body>
-<header><div><strong>HDU</strong> THROUGH THE LENS　/　76</div><nav><a href="../README.md">工程首页</a>　<a href="HDU-axis-xiasha76.html">第 76 版放映室</a></nav></header>
-<main><h1>向光跑去</h1><p class="intro">B 机位的 22 镜节奏桌。影片保留干净画面，章节、节拍和机位说明在画面之外。用左右方向键逐帧移动，或选择动作节点跳转。</p>
-<div class="layout"><div><video id="film" controls playsinline preload="metadata" src="@FILM@" aria-label="向光跑去，无画面叠字"></video><div id="line"><span id="chapter">长虹揽月 · 破晓</span><time id="clock">00:00:00 / 00:01:36</time></div><div class="bar"><div id="progress"></div><input id="seek" type="range" min="0" max="2303" value="0" step="1" aria-label="按帧定位"></div><div class="tools"><button id="prev">← 上一镜</button><button id="next">下一镜 →</button><a href="@FILM@">单独播放 ↗</a></div><div class="actions"><button data-frame="1238">穿柱 · 51.54 s</button><button data-frame="1700">蹬地 · 70.79 s</button><button data-frame="1730">越肩 · 72.04 s</button></div></div><aside id="shots" aria-label="分镜章节"></aside></div>
-<section><div><h2>听见节奏</h2><p>起音检测只用于标出剪辑落点，不能替代主观听感。演奏版与校园拟音按同一 48 kHz 时间线混合。</p><audio controls preload="none" src="@MIX@"></audio><p><a href="@MIX@">下载放映混音 WAV</a>　<a href="@SCORE@">下载演奏版 WAV</a></p></div><div><h2>验收提示</h2><p>H15 藤廊按七跨前进，D17 田径场保持入弯、起跑、越肩和冲线的连续段。树荫、图书馆和夜门使用同一套 76 版场景。</p><p><a href="../docs/DAYBREAK-76.md">B 机位工作单 ↗</a>　<a href="../docs/EDITING-76.md">剪辑记录 ↗</a></p></div></section></main>
-<script id="data" type="application/json">@DATA@</script><script>
-(()=>{const d=JSON.parse(document.querySelector('#data').textContent),v=document.querySelector('#film'),seek=document.querySelector('#seek'),progress=document.querySelector('#progress'),clock=document.querySelector('#clock'),label=document.querySelector('#chapter'),box=document.querySelector('#shots');const pad=n=>String(n).padStart(2,'0'),fmt=f=>{let s=Math.floor(f/d.fps);return `${pad(Math.floor(s/60))}:${pad(s%60)}:${pad(f%d.fps)}`};d.chapters.forEach((x,i)=>{let b=document.createElement('button');b.className='shot';b.dataset.start=x.start;b.innerHTML=`<time>${String(Math.floor(x.seconds/60)).padStart(2,'0')}:${String(Math.floor(x.seconds%60)).padStart(2,'0')}</time><span><b>${x.label}</b><small>${x.camera} · F${x.stage[0]}–${x.stage[1]}</small></span>`;b.onclick=()=>go(x.start);box.append(b)});const go=f=>{f=Math.max(0,Math.min(d.total-1,Math.round(f)));v.currentTime=f/d.fps;seek.value=f;paint()};const paint=()=>{let f=Math.min(d.total-1,Math.max(0,Math.floor(v.currentTime*d.fps+.0001)));seek.value=f;progress.style.width=`${100*f/(d.total-1)}%`;clock.textContent=`${fmt(f)} / 00:01:36`;let i=d.chapters.reduce((a,x,j)=>f>=x.start?j:a,0);[...box.children].forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));label.textContent=d.chapters[i].label};v.ontimeupdate=paint;seek.oninput=()=>go(seek.value);document.querySelector('#prev').onclick=()=>{let f=Math.floor(v.currentTime*d.fps),i=d.chapters.reduce((a,x,j)=>f>=x.start?j:a,0);go(d.chapters[Math.max(0,i-1)].start)};document.querySelector('#next').onclick=()=>{let f=Math.floor(v.currentTime*d.fps),i=d.chapters.reduce((a,x,j)=>f>=x.start?j:a,0);go(d.chapters[Math.min(d.chapters.length-1,i+1)].start)};document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>go(b.dataset.frame));addEventListener('keydown',e=>{if(['INPUT','BUTTON','A'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(Math.floor(v.currentTime*d.fps)+(e.key==='ArrowRight'?1:-1))}});paint()})()
-</script></body></html>
+:root{--ink:#f0f0e5;--dim:#b3bdb9;--accent:#ffbb79;--stroke:#35413f;--paper:#101918;--active:#23322e;--code:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1440px,93%);background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}
+a,button{color:inherit;text-underline-offset:.26em}
+button{padding:0;cursor:pointer;border:0;background:none;font:inherit;text-align:left}
+button:disabled{opacity:.42;cursor:default}
+button:enabled:hover,a:hover,strong{color:var(--accent)}
+:focus-visible,.tape:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+header,.row,.controls,.readout,.cuebar,.audiohead,.brand,nav{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--stroke);padding:1rem 0;font-size:14px;color:var(--dim)}
+.brand{letter-spacing:.12em;font-size:12px;gap:.85rem;color:var(--ink)}
+.brand strong{font-size:18px;letter-spacing:.04em}
+nav{gap:1.4rem}
+nav a{text-decoration:none}
+.mast{display:flex;gap:1.65rem;align-items:baseline;padding:1.65rem 0 1.4rem;flex-wrap:wrap}
+h1{font:650 clamp(2rem,4vw,3.8rem)/1.1 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.11em;margin:0}
+h2{font-size:1.05rem;font-weight:600;margin:0}
+time,.mono,code{font:14px/1.4 var(--code);font-variant-numeric:tabular-nums}
+.mast small{color:var(--dim);letter-spacing:.04em}
+.mast .mono{margin-left:auto;color:var(--accent)}
+.room{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,26%);gap:2.15rem;align-items:start}
+.screen{min-width:0}
+video{display:block;width:100%;aspect-ratio:16/9;background:#060b0a;object-fit:contain}
+#fault{margin:.8rem 0;color:var(--accent);overflow-wrap:anywhere}
+.readout{margin:1rem 0 .7rem;gap:.6rem}
+#chapter{font-size:1.09rem;font-weight:550}
+#clock{font:15px var(--code);color:var(--accent);text-decoration:none}
+.tape{position:relative;height:54px;background:#1a2725;overflow:hidden;--pos:0%}
+.tape svg,#played,#seek,#ticks{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0}
+.tape svg{stroke:#829891;stroke-width:1.1;fill:none}
+#played{clip-path:inset(0 calc(100% - var(--pos)) 0 0);background:#ffbb790d}
+#played svg{stroke:var(--accent)}
+#ticks i{position:absolute;top:0;width:1px;height:9px;background:#efeee4ad}
+.tape:after{content:"";pointer-events:none;position:absolute;left:clamp(0px,var(--pos),calc(100% - 2px));height:100%;width:2px;background:#fff9dd}
+#seek{appearance:none;opacity:0;cursor:ew-resize;border:0}
+.controls,.cuebar{gap:.55rem 1.2rem;padding:.8rem 0;font-size:14px;color:var(--dim)}
+.controls button{padding:.2rem .1rem}
+.playback{display:flex;gap:1.35rem;align-items:center}
+#position{font-size:13px}
+.cuebar{border-top:1px solid var(--stroke);padding-top:1.05rem;justify-content:start}
+#actions{display:flex;gap:.55rem;flex-wrap:wrap}
+#actions button,.jump{font-size:14px;padding:.38rem .68rem;border:1px solid #53645f;border-radius:4px;color:var(--ink)}
+#actions button[aria-pressed=true],#actions button:hover,.jump:hover{color:var(--accent);border-color:var(--accent)}
+#actions time{font-size:12px;margin-left:.5rem;color:var(--dim)}
+aside{border-left:1px solid var(--stroke);padding-left:1rem;min-width:0}
+aside .row{padding-bottom:.85rem;border-bottom:1px solid var(--stroke)}
+#shots{max-height:clamp(490px,50vw,785px);overflow-y:auto;scrollbar-color:var(--stroke) transparent;scrollbar-width:thin}
+#counter{color:var(--accent)}
+.shot{display:grid;grid-template-columns:84px minmax(0,1fr);gap:.8rem;align-items:center;width:100%;padding:.75rem .64rem;border-bottom:1px solid var(--stroke)}
+.shot img{display:block;width:100%;height:auto;background:#253632;aspect-ratio:16/9}
+.shot b{display:block;font-weight:500;font-size:15px;line-height:1.4}
+.shot small{display:block;color:var(--dim);font:12px var(--code);margin-top:.32rem}
+.shot[aria-current=true]{background:var(--active);box-shadow:inset 3px 0 var(--accent);color:var(--accent)}
+.shot:focus-visible{outline-offset:-2px}
+.notes{border-top:1px solid var(--stroke);display:grid;grid-template-columns:1fr 1.55fr;gap:2rem;margin-top:1.5rem;padding:1.65rem 0}
+.notes p,footer{color:var(--dim);font-size:14px;margin:.7rem 0}
+.notes p{max-width:35em}
+#attack{color:var(--accent)}
+.tracks{display:grid;gap:.7rem}
+.stem{display:grid;grid-template-columns:6em 1fr 3em;align-items:center;gap:.7rem;font-size:14px}
+audio{width:100%;height:39px}
+.stem a{text-align:right}
+footer{padding:1.1rem 0 2rem;border-top:1px solid var(--stroke)}
+[hidden]{display:none!important}
+@media(max-width:1060px){.room{gap:1.2rem;grid-template-columns:minmax(0,1fr) 278px}.shot{grid-template-columns:66px 1fr}.notes{grid-template-columns:1fr 1.35fr}}
+@media(max-width:930px){.room,.notes{grid-template-columns:1fr}.notes{gap:1rem}.mast{gap:.6rem 1rem}.mast .mono{margin-left:0}aside{border:0;border-top:1px solid var(--stroke);padding:1rem 0 0}#shots{display:flex;scroll-snap-type:x proximity;overflow:auto}.shot{display:block;min-width:150px;width:150px;flex:0 0 150px;scroll-snap-align:start}.shot img{margin-bottom:.55rem}.shot b{font-size:14px}.shot[aria-current=true]{box-shadow:inset 0 3px var(--accent)}}
+@media(max-width:590px){body{width:92%}header{gap:.48rem}.brand{font-size:11px}nav{gap:1rem;font-size:13px}.mast{padding:1.1rem 0}.mast small{display:none}.mast .mono{font-size:11px}.readout{margin:.72rem 0}.readout #chapter{font-size:15px}.readout #clock{font-size:13px}.controls,.cuebar{gap:.5rem}.tape{height:42px}.cuebar>span{width:100%}.playback{justify-content:space-between;width:100%}#position{font-size:12px}#actions{gap:.4rem}#actions button{font-size:13px;padding:.42rem}#actions time{margin-left:.25rem;font-size:11px}.stem{grid-template-columns:1fr auto;gap:.25rem}.stem audio{grid-row:2;grid-column:1/-1;height:45px}.notes{margin-top:1rem;padding-top:1rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><strong>HDU</strong> THROUGH THE LENS</div>
+<nav><a href="../README.md">工程首页</a><a href="HDU-axis-xiasha76.html">逐光放映室</a><a href="@CREDIT@">署名</a></nav>
+</header>
+<main>
+<div class="mast"><h1>向光跑去</h1><small>杭州电子科技大学 · 下沙校区</small><span class="mono">76 B　/　1080p　24 fps　01:36</span></div>
+<div class="room">
+<div class="screen">
+<video id="film" controls playsinline preload="auto" src="@FILM@" aria-label="向光跑去，无画面叠字"></video>
+<p id="fault" role="status" hidden>未能读取正片。请在项目根目录用 <code>python scripts/release/restore.py --profile daybreak</code> 恢复影片和分轨，再重新打开本页。</p>
+<div class="readout"><span id="chapter"></span><a id="clock" href="#frame-1" title="当前帧链接，分、秒、帧">00:00:00</a></div>
+<div class="tape" id="tape">
+<svg viewBox="0 0 1152 60" preserveAspectRatio="none" aria-hidden="true"><path d="@WAVE@"/></svg>
+<div id="played"><svg viewBox="0 0 1152 60" preserveAspectRatio="none" aria-hidden="true"><path d="@WAVE@"/></svg></div>
+<div id="ticks" aria-hidden="true"></div>
+<input id="seek" type="range" min="0" value="0" step="1" aria-label="沿音乐波形按帧定位">
+</div>
+<div class="controls"><div class="playback"><button id="prev">← 上一镜</button><button id="next">下一镜 →</button><a href="@FILM@">单独播放 ↗</a></div><span id="position" class="mono"></span></div>
+<div class="cuebar"><span>动作落点</span><div id="actions"></div></div>
+</div>
+<aside><div class="row"><h2>分镜</h2><span id="counter" class="mono"></span></div><div id="shots" aria-label="分镜章节"></div></aside>
+</div>
+<section class="notes">
+<div><h2 id="phrase">序章</h2><p id="description"></p><p id="attack"></p><p>波形来自演奏版，短线是剪点。按左右键逐帧查看，点击时间码可保留当前位置。</p></div>
+<div class="tracks"><div class="audiohead"><h2>配乐与拟音</h2><button type="button" class="jump" id="align">分轨定位到画面</button></div>
+<div class="stem"><span>放映混音</span><audio aria-label="放映混音" controls preload="metadata" id="mix" src="@MIX@"></audio><a href="@MIX@" download>WAV</a></div>
+<div class="stem"><span>演奏版</span><audio aria-label="演奏版" controls preload="metadata" id="music" src="@SCORE@"></audio><a href="@SCORE@" download>WAV</a></div>
+<div class="stem"><span>校园拟音</span><audio aria-label="校园拟音" controls preload="metadata" id="fx" src="@FX@"></audio><a href="@FX@" download>WAV</a></div>
+</div>
+</section>
+</main>
+<footer class="row"><span>下沙校园非官方三维重建　·　© OpenStreetMap contributors</span><nav><a href="../docs/DAYBREAK-76.md">分镜与配乐</a><a href="../docs/EDITING-76.md">剪辑工程</a></nav></footer>
+<script id="data" type="application/json">@DATA@</script>
+<script>@SCRIPT@</script>
+</body>
+</html>
