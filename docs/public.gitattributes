@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.blend binary
+*.jpg binary
+*.hdr binary
+*.png binary
+*.wav binary

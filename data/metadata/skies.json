@@ -1,0 +1,150 @@
+{
+  "provider": "Poly Haven",
+  "license": "CC0-1.0",
+  "source": "https://polyhaven.com/license",
+  "date": "2026-12-14",
+  "service": "https://api.polyhaven.com/files/{id}",
+  "usage": "Lighting only. Not a Hangzhou sky survey. Peak pixel zero-based from upper left. Integrated linear RGB in the map's own units.",
+  "environments": {
+    "dawn": {
+      "id": "wasteland_clouds_puresky",
+      "page": "https://polyhaven.com/a/wasteland_clouds_puresky",
+      "authors": {
+        "Jarod Guest": "Sky Edits",
+        "Sergej Majboroda": "Original"
+      },
+      "resolution": "4k",
+      "pixels": [
+        4096,
+        2048
+      ],
+      "size": 17626631,
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/wasteland_clouds_puresky_4k.hdr",
+      "md5": "cabbc907e709f4d7ec85934876acc37f",
+      "sha256": "f5076d12387720b253bb1cc9a826d10fcd1f5295041f39bfaa206475a4f8042a",
+      "measurement": {
+        "peak_pixel_xy": [
+          2456,
+          936
+        ],
+        "peak_y_linear": 2449.328,
+        "altitude_deg": 7.69043,
+        "up_rgb": [
+          2.50023,
+          3.61173,
+          4.40702
+        ],
+        "clipped_up_rgb": [
+          2.40464,
+          3.55486,
+          4.39124
+        ]
+      }
+    },
+    "after": {
+      "id": "industrial_sunset_puresky",
+      "page": "https://polyhaven.com/a/industrial_sunset_puresky",
+      "authors": {
+        "Jarod Guest": "Sky Edits",
+        "Sergej Majboroda": "Original"
+      },
+      "resolution": "2k",
+      "pixels": [
+        2048,
+        1024
+      ],
+      "size": 4344656,
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/industrial_sunset_puresky_2k.hdr",
+      "md5": "54457ed6fc7e0dcd7fcdcd0603892a7d",
+      "sha256": "799e6fa9a58dfbec1426d62486aa87fa097a85cf16bb121c79f9ee1125a54288",
+      "measurement": {
+        "peak_pixel_xy": [
+          1231,
+          488
+        ],
+        "peak_y_linear": 471.8792,
+        "altitude_deg": 4.130859,
+        "up_rgb": [
+          2.26638,
+          2.75556,
+          3.63814
+        ],
+        "clipped_up_rgb": [
+          2.24706,
+          2.74749,
+          3.63614
+        ]
+      }
+    },
+    "dusk": {
+      "id": "kloppenheim_06_puresky",
+      "page": "https://polyhaven.com/a/kloppenheim_06_puresky",
+      "authors": {
+        "Greg Zaal": "Original",
+        "Jarod Guest": "Sky edits"
+      },
+      "resolution": "4k",
+      "pixels": [
+        4096,
+        2048
+      ],
+      "size": 17385661,
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloppenheim_06_puresky_4k.hdr",
+      "md5": "63e9826c43b973f8b6ecb07cb6a89227",
+      "sha256": "1bebd7cbbfb5c48a642f03d93bffbabb2c42d0b109061f37a72259d1cbdb3053",
+      "measurement": {
+        "peak_pixel_xy": [
+          2506,
+          971
+        ],
+        "peak_y_linear": 46.2166,
+        "altitude_deg": 4.614258,
+        "up_rgb": [
+          2.06642,
+          2.59786,
+          3.47213
+        ],
+        "clipped_up_rgb": [
+          2.05752,
+          2.59126,
+          3.46806
+        ]
+      }
+    },
+    "blue": {
+      "id": "qwantani_dusk_2_puresky",
+      "page": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+      "authors": {
+        "Greg Zaal": "Photography",
+        "Jarod Guest": "Processing"
+      },
+      "resolution": "2k",
+      "pixels": [
+        2048,
+        1024
+      ],
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_dusk_2_puresky_2k.hdr",
+      "md5": "a6754f300315d6b2e06c4682009a7991",
+      "size": 4612798,
+      "sha256": "440d1b5d29c79bea0985a13777642df6829e80399602a9d5f39bc20203ae6d1b",
+      "measurement": {
+        "peak_pixel_xy": [
+          1241,
+          450
+        ],
+        "peak_y_linear": 5.46759,
+        "altitude_deg": 10.810547,
+        "up_rgb": [
+          3.71159,
+          3.34977,
+          4.98187
+        ],
+        "clipped_up_rgb": [
+          3.71159,
+          3.34977,
+          4.98187
+        ]
+      }
+    }
+  }
+}

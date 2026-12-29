@@ -1,0 +1,64 @@
+HDU Through the Lens · Xiasha · Unofficial local study. © OpenStreetMap contributors https://www.openstreetmap.org/copyright (ODbL 1.0). Modified estimates: Che et al., 3D-GloBFP Part X v3 https://doi.org/10.6084/m9.figshare.28906499.v3 and Wanben Wu, CNBH https://doi.org/10.5281/zenodo.7064268 (CC BY 4.0). See LICENSES.md and SOURCES.md.
+# 许可边界和分发说明
+
+本项目为非官方的校园重建研究。没有校方背书。整校场景、地理数据、校方标识和图像保留在本地。本地工程和可单独分发的组件按以下边界拆分。
+
+## 自制部分
+
+新写的程序和配套技术文档使用 [MIT](LICENSE)，保留许可与版权声明。自制通用网格、节点、音符编排、合成音效及分轨也按同一宽松条款提供。该选择不覆盖第三方数据、字体、图片、校徽、校名相关权益或含地图数据的整体场景。参考项目仅作阅读和方法分析，未把其源文件或音乐收入本工程。Python、Blender、FFmpeg 和第三方库各依原许可证安装，分发包不含这些程序。
+
+## 第三方材料
+
+| 范围 | 来源和处理 | 分发边界 |
+| --- | --- | --- |
+| 校园、背景轮廓、经纬度要素、路网及由此生成的空间数据库 | © OpenStreetMap contributors. [Copyright and License](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。处理包括选区、标签裁剪、投影、用途分类、建筑高度假设、交界修整与路线平滑。 | 处理后的 OSM 数据库及可抽取的相应派生数据库沿用 ODbL。保留署名、许可链接及对改动的说明。对外使用前根据 [OSMF 署名指南](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) 核对署名和对派生数据库的提供方式。片尾、海报、场景属性有署名，独立输出的新图需另附。 |
+| CNBH 高度比较 | Wanben Wu，A first Chinese building height at 10 m resolution，2020 年估值，[Zenodo 数据记录](https://doi.org/10.5281/zenodo.7064268)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。 | 仅比较表复用局部栅格统计，改动为选块、去除无效值、按轮廓求分位数，需同时注明轮廓来自 OSM。主模型未据此重设标高。 |
+| 新增材质（第 43 版起） | [第二组来源与作者](data/metadata/finishes.json)。[Poly Haven](https://polyhaven.com/license) 12 项，43 张 CC0 JPG。 | 只把许可覆盖的材质数据和自制节点用于模型。网站、商标与插件分开处理。无 BlenDLSS 或 NVIDIA 二进制分发。 |
+| 天空、PBR 贴图 | [Poly Haven 许可](https://polyhaven.com/license)，CC0。[逐件来源](data/metadata/surfaces.json)。Kloofendal 48d Partly Cloudy Pure Sky、Overcast Soil Pure Sky、Asphalt 02、Grass Path 2、Brick Wall 001、Concrete Floor 02、Bark Brown 02。 | 只打包资源文件，未使用网站预览图、标志或网页文案。节点中的尺寸、混色、污渍、水膜与空气透视为本项目编排。 |
+| 场景文字 | Noto Serif CJK SC Bold，© 2017–2024 Adobe，SIL Open Font License 1.1。由系统字体子集化并改名 XiashaSignSubset。 | 子集继续适用 [OFL 原文](docs/OFL.txt)，工程内文本块亦收录原文。标题排字调用系统 Noto Serif Display、Noto Serif CJK SC 和 Noto Sans，不另发原字体。 |
+| 校方及其他参考影像 | [学校风景页](https://www.hdu.edu.cn/773/list.htm) 等，权利归原权利人。 | 只给出链接和观察结论，未将照片当纹理、天空或背景。第十三版及更早的圆形塔饰是抽象几何示意，校名文字无商标授权含义。 |
+| 研究缓存 | Overture 版本抽样、GBA、CMAB 目录、参考工程、Copernicus 原始地表模型、学校照片等。 | 原件均排除。GBA 为限制商业使用的数据，不向通用资产、模型或代码分发包转移其高度。 |
+
+Copernicus 地表模型仅用于个别数字诊断。依据[产品说明](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)保留来源标注。
+
+> © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+## 交付分层
+
+* 通用组件包只含独立网格、通用程序、声音和随附的条款。没有校园坐标、校名网格、校方图像、地图文件或校园演示视频。生成清单见 scripts/package.py。
+* 本地工程包提供完整建模数据、音轨、可编辑工程和输出供核验。参考照片、原始下载、环境及半成品不随包复制。项目 Git 含地理数据，公开通用包时勿将完整工作目录或 Git 历史一起上传。
+* [《地图管理条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=421) 与 [政务服务地图审核事项](https://gjzwfw.www.gov.cn/fwmh/item/v3/item_11100000MB032716991000115035000.do) 是公开使用前的核对入口。涉及真实位置的整体场景、导览和影片要依据实际用途核对地图内容、展示和审核适用性。这里没有为校园三维成果取得审图号，未判定其是否属于例外。涉及正式宣传、品牌或商业投放时，另核对学校标识和建筑表现授权。通用素材许可不替代这些核对。
+
+### CMAB 独立诊断
+
+[Zhang、Zhao 和 Long，CMAB 2025](https://doi.org/10.6084/m9.figshare.27992417.v2)，[镜像与许可](https://huggingface.co/datasets/DannHiroaki/China-Building-Footprints-CMAB-Mirror)，CC BY 4.0。窗口筛选、投影、求交、取重心偏差和高度差为本项目处理。交叠比较包含 © OpenStreetMap contributors，ODbL。原始 Shapefile 不入仓库，建筑模型及纯组件包均不采用 CMAB 网格、高度或坐标。公开组件白名单不包含对照表。
+
+### 第十四版起的校名、校徽与牌匾
+
+[学校章程](https://www.hdu.edu.cn/_upload/article/files/b7/db/2cf6e5fe45638547b298779cf9ae/55ce5b6d-153c-45ea-a115-2df785dc1e9a.pdf#page=18)第五十八条说明学校拥有标识专有权。规范下载页不等于开放版权许可。南门和体育馆校名、校徽等仅作本地建筑研究。含这些标识的缓存、网格、场景、图片、视频和本地备份均排除于公共组件许可之外，正式发布须另核授权。原 ZIP 和 AI 不入库。校徽之外的小字使用 Noto Sans CJK SC Bold，© 2014–2021 Adobe，SIL OFL 1.1，改名子集沿用同一许可。门楣笔画由本项目依据实拍独立近似绘制。
+
+### 信智楼的替代字体
+
+[Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) © 2018 The Ma Shan Zheng Project Authors，SIL OFL 1.1。仅取四教中文十个字和空格，改名 FourthHallBrush，继续依 [原许可](docs/OFL-MaShanZheng.txt) 使用。子集 assets/props/FourthHallBrush.ttf 的 SHA-256 为 `3c7cd9131fa3512383f0f40a315ecd63cad2d24e3061d986ebbf7a34adac90a5`。第十六版起此许可也存入场景说明。英文沿用 Adobe 的 Noto Sans CJK SC Bold 子集。校徽与原稿仍受上面的标识边界约束。
+
+### 补充高度研究
+
+[Che 等，3D-GloBFP 第三版 Part X](https://doi.org/10.6084/m9.figshare.28906499.v3) 按[本版许可记录](https://api.datacite.org/dois/10.6084/m9.figshare.28906499.v3)标注 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。在本地投影、筛选、逐栋比较并四舍五入。[Papini、Rao 和 Egger 的城市建筑时序](https://doi.org/10.7910/DVN/3LTFEW) 标注 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，提取杭州五年统计。关联的校园轮廓仍归 © OpenStreetMap contributors，ODbL 1.0。相关对照表保留来源与原始权利说明。二者均不进入通用组件包。
+
+第 28 版起部分远景的参数采用上述 Che 等 3D‑GloBFP、Wu 的 CNBH 与 Papini 等杭州面板的筛选和分档结果。处理包括按既有轮廓求覆盖、取正值分位数、比较可信度及归并层高。原始数据不进入公开的通用资产包。完整工程中的 credit 和数据版本须与 SOURCES.md 一同保留，地理信息和视觉识别材料的公开使用范围须另核。
+
+第 29 版的外围选区及其元素来自 © OpenStreetMap contributors，按 [ODbL 1.0](https://www.openstreetmap.org/copyright) 记录。`horizon-29.csv` 以 Che 等 2020 年 [3D-GloBFP Part X v3](https://doi.org/10.6084/m9.figshare.28906499.v3) 为基础进行筛选、缩小、取整和修改高度，原数据采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。交叉对比所用来源与使用边界详见 SOURCES.md。不同来源许可分别保留。完整地理工程仍限本地研究，公开通用包排除这些数据、数据库派生物及其网格。
+
+### 车库门楣楷书
+
+`assets/props/XiashaBrush.ttf` 为 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 的改名子集，© 2018 The Ma Shan Zheng Project Authors，沿用 [OFL 1.1](docs/OFL-MaShanZheng.txt)。只保留八个字和空格。`scripts/letterpress.py` 可由本地原字体生成，源 SHA-256 为 `6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb`。子集为 `adff8720d2d0ab7293c2d78d19d7a1998cbab3cd2261603f52c27e0e513330c8`。立体牌面的字形来自该子集或上文所列 Noto Sans CJK SC Bold。校内原始照片、视频及第三方商标均不随可公开组件包提供。
+
+### 第 65 版影片与全景
+
+《湖面的一天》由 [score_dawn.py](scripts/score_dawn.py) 合成音符、空间响应、环境声和拟音，未引入第三方样本或现场录音。影片字幕与封面使用本机 Noto 字体渲染，字体安装包未附。四幅新增天空的署名、作者链接、摘要和规格见[天空清单](data/metadata/skies.json)，遵循前述 Poly Haven CC0。视口检查只调用本机已装的 Blender 和驱动，未随包附带显卡运行库、插件或桌面截图。
+
+全景和示意图与校园工程同为本地研究成果。图中轮廓和道路以 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的 ODbL 1.0 数据为基础，校正和简化过程见 [tour.py](scripts/tour.py)。保留 3D-GloBFP 的来源与改编说明。授权情况不明的实拍图片、视频、完整地图下载、校徽原始文件及私有对照网页不进入交付归档。仅白名单中的通用组件进入独立公开仓库，不将校园仓库的历史、真实地理选区或标识转入该仓库。
+
+## xiasha67 本地正片
+
+第 67 版 1920 正片由同一 Blender 场景、Cycles 原生渲染、原创 `audio/through-flight` 合成器配乐和本地 ASS 字幕组成。配乐不含第三方采样。EPDM、读书园、人物和藤廊树列是程序化推断。校方照片、校名、校徽和建筑标识只保留本地研究用途，具体分发边界见公开校方规范和本文件前文。第 67 版尚未上传 GitHub。

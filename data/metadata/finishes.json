@@ -1,0 +1,540 @@
+{
+  "provider": "Poly Haven",
+  "license": "CC0-1.0",
+  "source": "https://polyhaven.com/license",
+  "date": "2026-12-14",
+  "service": "https://api.polyhaven.com/files/{id}",
+  "surfaces": {
+    "red_brick": {
+      "url": "https://polyhaven.com/a/red_brick",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "dimensions_mm": [
+        1400,
+        1400
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/red_brick/red_brick_diff_4k.jpg",
+          "size": 13380210,
+          "md5": "a4668c67511593c90f45ef282d50ac85",
+          "pixels": [
+            4096,
+            4096
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick/red_brick_disp_2k.jpg",
+          "size": 1005806,
+          "md5": "3e1d76e5c1873b5f75e99ab25f529ce7",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick/red_brick_rough_2k.jpg",
+          "size": 552848,
+          "md5": "30d1018e087a2ee81328b331edefb2d5",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick/red_brick_nor_gl_2k.jpg",
+          "size": 4327452,
+          "md5": "f10a21aa51b3a0950d1ca0f1fbb8e707",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "grey_plaster_02": {
+      "url": "https://polyhaven.com/a/grey_plaster_02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "dimensions_mm": [
+        1000,
+        1000
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_diff_2k.jpg",
+          "size": 3305310,
+          "md5": "416e8ab093cb28128b8ecc0c1439e927",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_disp_2k.jpg",
+          "size": 659175,
+          "md5": "c36dfa4d4912da0ca10435e3a014665e",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_rough_2k.jpg",
+          "size": 2663781,
+          "md5": "7fd195f6cf4002e7ce4956c7e657ad0b",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_plaster_02/grey_plaster_02_nor_gl_2k.jpg",
+          "size": 2099645,
+          "md5": "a45e547c197eb311423460225d8e616b",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "granite_tile_03": {
+      "url": "https://polyhaven.com/a/granite_tile_03",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "dimensions_mm": [
+        1802,
+        1802
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile_03/granite_tile_03_diff_2k.jpg",
+          "size": 4086873,
+          "md5": "2152bc995a6567c2a223490de2964c61",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile_03/granite_tile_03_disp_2k.jpg",
+          "size": 1030413,
+          "md5": "80e382f9d6c42de7b7cc91e0b6abc52a",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile_03/granite_tile_03_rough_2k.jpg",
+          "size": 1572000,
+          "md5": "ce9db38d1b730cffae8ffb49c023380d",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile_03/granite_tile_03_nor_gl_2k.jpg",
+          "size": 3183841,
+          "md5": "87b9e70a34011dc112031aeba850c94b",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "brushed_concrete_03": {
+      "url": "https://polyhaven.com/a/brushed_concrete_03",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "dimensions_mm": [
+        2000,
+        2000
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete_03/brushed_concrete_03_diff_2k.jpg",
+          "size": 3726708,
+          "md5": "47306c2e0ac2b2b15c40b18099533776",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete_03/brushed_concrete_03_disp_2k.jpg",
+          "size": 2007167,
+          "md5": "a66eb0c16aadbb5954ea96235c01e02f",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete_03/brushed_concrete_03_rough_2k.jpg",
+          "size": 2118195,
+          "md5": "cc88c12b1244a9be569e5863996ba3d6",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete_03/brushed_concrete_03_nor_gl_2k.jpg",
+          "size": 4884411,
+          "md5": "a77e1091e6b2058c02ff68235454ff4e",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "clean_asphalt": {
+      "url": "https://polyhaven.com/a/clean_asphalt",
+      "authors": [
+        "Dimitrios Savva"
+      ],
+      "dimensions_mm": [
+        2100,
+        2100
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clean_asphalt/clean_asphalt_diff_2k.jpg",
+          "size": 3314999,
+          "md5": "d3afa117daf0846a743bbf5b4eb2464d",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clean_asphalt/clean_asphalt_disp_2k.jpg",
+          "size": 1453317,
+          "md5": "3650d19a3975a4ee9e4fff94dde3fcae",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clean_asphalt/clean_asphalt_rough_2k.jpg",
+          "size": 2898463,
+          "md5": "b2dfdcd35bd5462dd8b275c6adc68d74",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clean_asphalt/clean_asphalt_nor_gl_2k.jpg",
+          "size": 3923727,
+          "md5": "f9d4e1b14ac5b231748b600dcd59f20e",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "asphalt_07": {
+      "url": "https://polyhaven.com/a/asphalt_07",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "dimensions_mm": [
+        2500,
+        2500
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_07/asphalt_07_diff_2k.jpg",
+          "size": 3927774,
+          "md5": "54b96a5c1243ba7b80ab013987023ccb",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_07/asphalt_07_disp_2k.jpg",
+          "size": 2350537,
+          "md5": "a70bf37f5ef0e642ba49d3b05969b234",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_07/asphalt_07_rough_2k.jpg",
+          "size": 1420441,
+          "md5": "36f8182210c67f8916575adab1807327",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_07/asphalt_07_nor_gl_2k.jpg",
+          "size": 4861669,
+          "md5": "b278d2931f5f2d9d73ec7706dffceafa",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "concrete_floor_02": {
+      "url": "https://polyhaven.com/a/concrete_floor_02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "dimensions_mm": [
+        2000,
+        2000
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_diff_2k.jpg",
+          "size": 3310792,
+          "md5": "769c7bf30050cc57be848a67d5c20270",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_disp_2k.jpg",
+          "size": 438795,
+          "md5": "47e3174e4c98a32ba27de9f02793d56f",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_rough_2k.jpg",
+          "size": 1417673,
+          "md5": "63b266940d40787b56822b7882819711",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "japanese_camphor_bark": {
+      "url": "https://polyhaven.com/a/japanese_camphor_bark",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "dimensions_mm": [
+        1800,
+        1800
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_camphor_bark/japanese_camphor_bark_diff_2k.jpg",
+          "size": 4318006,
+          "md5": "d044f58bfc07b0695b3c5e918ca9f938",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_camphor_bark/japanese_camphor_bark_disp_2k.jpg",
+          "size": 1954139,
+          "md5": "277196f969c44bf02af55671ea1ed5f5",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/japanese_camphor_bark/japanese_camphor_bark_rough_2k.jpg",
+          "size": 2336185,
+          "md5": "ff55a85602f97a2a556724ae974f09d8",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "bark_platanus": {
+      "url": "https://polyhaven.com/a/bark_platanus",
+      "authors": [
+        "Dimitrios Savva"
+      ],
+      "dimensions_mm": [
+        1500,
+        1500
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_platanus/bark_platanus_diff_2k.jpg",
+          "size": 3471181,
+          "md5": "b07eb7b5ba4e90dab31bcad7a00d0381",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_platanus/bark_platanus_disp_2k.jpg",
+          "size": 483869,
+          "md5": "51083a808ea470c6594623172254c06a",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_platanus/bark_platanus_rough_2k.jpg",
+          "size": 1434087,
+          "md5": "97a8f87622585da2012a03cda9d6375d",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "grass_ground": {
+      "url": "https://polyhaven.com/a/grass_ground",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "dimensions_mm": [
+        2510,
+        2510
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_diff_2k.jpg",
+          "size": 3787330,
+          "md5": "fd97f2402677e6686b2d9159fc3a4256",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_disp_2k.jpg",
+          "size": 2667246,
+          "md5": "4e924088734d7e63ad0badeb821b184d",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_rough_2k.jpg",
+          "size": 1525000,
+          "md5": "0685285b42a7110ce0876f676a2f79c2",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_nor_gl_2k.jpg",
+          "size": 5968024,
+          "md5": "c8b2dd95f09868c4aacb91f62c673344",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "park_dirt": {
+      "url": "https://polyhaven.com/a/park_dirt",
+      "authors": [
+        "Christopher Melani"
+      ],
+      "dimensions_mm": [
+        3000,
+        3000
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/park_dirt/park_dirt_diff_2k.jpg",
+          "size": 4811059,
+          "md5": "8bc8ed810fd16003adf47fbd38d912d0",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/park_dirt/park_dirt_disp_2k.jpg",
+          "size": 2351174,
+          "md5": "a57943336d4db49badbd3f20f7bb8229",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/park_dirt/park_dirt_rough_2k.jpg",
+          "size": 3243812,
+          "md5": "73130d6bc9b45d134e5aabc185f31fa7",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    },
+    "grey_roof_tiles_02": {
+      "url": "https://polyhaven.com/a/grey_roof_tiles_02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "dimensions_mm": [
+        1500,
+        1500
+      ],
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles_02/grey_roof_tiles_02_diff_2k.jpg",
+          "size": 1530646,
+          "md5": "2f49aaebd1b68926e76ddce57d27b6ff",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Displacement": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles_02/grey_roof_tiles_02_disp_2k.jpg",
+          "size": 398755,
+          "md5": "b680ca8cda3a8b3606245d2e7f63c6a1",
+          "pixels": [
+            2048,
+            2048
+          ]
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles_02/grey_roof_tiles_02_rough_2k.jpg",
+          "size": 1410010,
+          "md5": "9562363f4f595fdf26cd3c162e31a3c1",
+          "pixels": [
+            2048,
+            2048
+          ]
+        }
+      }
+    }
+  }
+}

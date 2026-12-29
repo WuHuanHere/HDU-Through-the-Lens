@@ -1,0 +1,228 @@
+{
+  "title": "HDU Through the Lens · 逐光",
+  "bpm": 120,
+  "beats": 192,
+  "frames": 2304,
+  "rate": 48000,
+  "samples": 4608000,
+  "source": {
+    "source": "https://www.scottbuckley.com.au/library/born-of-the-sky/",
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/08/BornOfTheSky.mp3",
+    "source_sha256": "0d2f6a8b048a0f1ae366933de17da1b8c2e1d219eb5fbb8d4b00b9d930e89b26",
+    "credit": "'Born Of The Sky' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "ranges_s": [
+      [
+        56.464,
+        112.464
+      ],
+      [
+        144.464,
+        184.464
+      ]
+    ],
+    "overlap_samples": [
+      2682960,
+      2695200
+    ],
+    "overlap_correlation": 0.23169855773448944,
+    "mix_db": [
+      [
+        0,
+        -2.7
+      ],
+      [
+        2.3,
+        -0.8
+      ],
+      [
+        8,
+        0.0
+      ],
+      [
+        17,
+        0.12
+      ],
+      [
+        24,
+        -0.23
+      ],
+      [
+        30,
+        -0.07
+      ],
+      [
+        35,
+        -0.27
+      ],
+      [
+        37,
+        -1.27
+      ],
+      [
+        39,
+        -1.57
+      ],
+      [
+        41,
+        -0.43
+      ],
+      [
+        46,
+        -0.37
+      ],
+      [
+        48,
+        -0.65
+      ],
+      [
+        52,
+        -0.13
+      ],
+      [
+        55.37,
+        -1.16
+      ],
+      [
+        56,
+        0.11
+      ],
+      [
+        59,
+        -0.15
+      ],
+      [
+        63,
+        0.13
+      ],
+      [
+        66,
+        0.26
+      ],
+      [
+        69.83,
+        -0.24
+      ],
+      [
+        70.29,
+        -1.81
+      ],
+      [
+        70.65,
+        -1.93
+      ],
+      [
+        71.67,
+        -0.86
+      ],
+      [
+        72.56,
+        0.16
+      ],
+      [
+        75.79,
+        0.14
+      ],
+      [
+        76.44,
+        -0.94
+      ],
+      [
+        80,
+        -0.07
+      ],
+      [
+        84,
+        0.16
+      ],
+      [
+        90,
+        0.0
+      ],
+      [
+        96,
+        -1.0
+      ]
+    ]
+  },
+  "stems": {
+    "flight": {
+      "peak": 0.06763189285993576,
+      "rms": 0.004538742825388908
+    },
+    "place": {
+      "peak": 0.037287093698978424,
+      "rms": 0.0020307828672230244
+    },
+    "track": {
+      "peak": 0.16123981773853302,
+      "rms": 0.0016229712637141347
+    }
+  },
+  "premix": {
+    "input_i": -14.16,
+    "input_tp": -1.01,
+    "input_lra": 9.0
+  },
+  "levels": {
+    "input_i": -15.85,
+    "input_tp": -2.7,
+    "input_lra": 9.0
+  },
+  "makeup_db": -1.6899999999999995,
+  "minimum_peak_gain": 1.0,
+  "limited_fraction": 0.0,
+  "launch_sample": 3384000,
+  "cut_samples": [
+    0,
+    240000,
+    384000,
+    672000,
+    864000,
+    1056000,
+    1200000,
+    1440000,
+    1632000,
+    1776000,
+    1968000,
+    2208000,
+    2304000,
+    2688000,
+    2832000,
+    3024000,
+    3168000,
+    3648000,
+    3936000,
+    4128000,
+    4320000
+  ],
+  "shots": {
+    "Approach": 0.0,
+    "Crest": 5.0,
+    "Through": 8.0,
+    "Axis": 14.0,
+    "Brick": 18.0,
+    "Water": 22.0,
+    "Question": 25.0,
+    "East": 30.0,
+    "Wings": 34.0,
+    "Readers": 37.0,
+    "Library": 41.0,
+    "Inscription": 46.0,
+    "Street": 48.0,
+    "Rooms": 56.0,
+    "Arbor": 59.0,
+    "Arena": 63.0,
+    "Sprint": 66.0,
+    "Lake": 76.0,
+    "Violet": 82.0,
+    "Halo": 86.0,
+    "Return": 90.0
+  },
+  "sha256": {
+    "flight": "b1ba4ade5b0efb76140dba3e8bebe3f621288716485276e297a7b5453e43437f",
+    "master": "2478dd4b91998f9bf166baed89a08ecdd6935012aa837c57e5e7531e92c098c2",
+    "place": "a14bacdd2c679b0fc926920718ae1436691463f5b9539d57ac92e488bf750b43",
+    "track": "9aa8cbb4ace77c264c43a9700d8aa65510726f7d66c5b52c97445a1b79eb35b6"
+  }
+}

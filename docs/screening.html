@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:">
+<title>逐光 · HDU Through the Lens</title>
+<style>
+:root{color-scheme:dark;--bg:#111718;--ink:#f3efe4;--soft:#b0bdba;--hair:#374446;--sun:#f4c283;--mat:#192123;--serif:"Noto Serif CJK SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+main{width:min(93%,1472px);margin:auto}
+a{color:inherit;text-decoration-color:var(--hair);text-underline-offset:.34em}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid var(--hair);border-radius:3px;padding:.45em .9em;line-height:1.55}
+button:disabled{cursor:default}
+button:hover,a:hover,select:hover{color:var(--sun);border-color:var(--sun)}
+button[aria-pressed=true]{color:var(--bg);background:var(--sun);border-color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.flex,.brand,.toolbar,.right,.tabs,.frames,.mode,.jumplinks,.deck,footer{display:flex;align-items:center;gap:.78rem;flex-wrap:wrap}
+.brand,.toolbar,.frames,footer{justify-content:space-between}
+.brand{padding:1.15rem 0;border-bottom:1px solid var(--hair);gap:1.2rem}
+.brand strong{font:600 .91rem/1.4 Georgia,serif;letter-spacing:.17em}
+.brand svg{color:var(--sun);width:3.1rem}
+.brand a{font-size:.89rem;text-decoration:none;color:var(--soft)}
+.brand a:hover{color:var(--sun)}
+.brand .right{gap:1.4em}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.15rem 0 1.28rem}
+.title{display:flex;gap:1.5rem;align-items:center}
+h1,h2,h3{font-family:var(--serif);line-height:1.34}
+h1{font-size:clamp(2rem,3.4vw,3.4rem);letter-spacing:.13em;font-weight:600}
+h2{font-size:clamp(1.45rem,2.35vw,2.1rem);font-weight:500;letter-spacing:.03em}
+header p{font-size:.91rem;letter-spacing:.06em;color:var(--soft)}
+header p b{display:block;font-weight:500;color:var(--ink);font-size:1.05rem}
+.tabs{gap:.3rem;border-bottom:1px solid var(--hair);align-self:stretch;align-items:flex-end}
+.tabs a{font-size:1rem;text-decoration:none;color:var(--soft);padding:.7em 1em;border-bottom:2px solid transparent}
+.tabs [aria-current=true]{color:var(--sun);border-color:var(--sun)}
+.moviegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(211px,20%);gap:clamp(1.2rem,3vw,3rem)}
+.hero{align-self:start;min-width:0}
+video,canvas{display:block;background:#080b0c;width:100%;height:auto}
+#film{aspect-ratio:16/9;object-fit:contain;max-height:71vh}
+.toolbar{padding:.87rem 0;font-size:.9rem;color:var(--soft)}
+.toolbar b{font-weight:500;color:var(--ink)}
+time,.frameid,small,.number{font:normal .88rem/1.5 ui-monospace,"DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums}
+time,.frameid{color:var(--sun)}
+.short{color:var(--soft);font-size:.9rem;line-height:1.78}
+.chapters{display:flex;flex-direction:column;gap:.18rem}
+.kicker{font-size:.76rem;color:var(--sun);letter-spacing:.17em;font-weight:500}
+.chapters h2{margin:.33rem 0 1.15rem}
+.chapters button{font-size:.94rem;display:flex;align-items:baseline;gap:1.13rem;border:0;border-radius:0;border-top:1px solid var(--hair);padding:.77em .12em;text-align:left}
+.chapters time{color:var(--soft);font-size:.85rem}
+.chapters [aria-current=true],.chapters [aria-current=true] time{color:var(--sun)}
+.chapters .short{margin-top:.8em}
+#now{color:var(--sun);font-size:.92rem;max-width:100%;min-width:0;text-overflow:ellipsis}
+#now option,select option{color:var(--ink);background:var(--bg)}
+.shotnav{max-width:100%}
+.framebar{display:flex;align-items:center;gap:.54rem .78rem;flex-wrap:wrap;font-size:.88rem;padding-top:.7rem}
+.framebar button{padding:.33em .7em}
+.framebar time{font-size:.82rem;letter-spacing:.015em}
+.framebar output{font-size:.86rem;color:var(--soft);min-width:7em}
+.framebar a{color:var(--sun)}
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5rem;align-items:center;margin:.2rem 0 1.13rem}
+.intro .short{max-width:60em}
+#desk{max-width:1340px;margin:auto}
+#desk .mode{font-size:.91rem;gap:.42rem}
+#screen{display:flex;justify-content:center;background:#080b0c}
+canvas{object-fit:contain;max-height:66vh}
+#duo{aspect-ratio:32/9}
+#cutLine{flex:1;min-width:8rem}
+#cutLine,#seek{accent-color:var(--sun);cursor:pointer;margin:0}
+#sweep{display:flex;align-items:center;gap:.8em;font-size:.85rem;margin-top:.6rem;color:var(--soft)}
+.frames{padding:.83rem 0 .8rem;gap:.56rem;font-size:.9rem}
+.frames button,.frames select{padding:.44em .68em}
+.frames #seek{min-width:9rem;flex:1}
+.flex .version{font-size:1.02rem;font-family:var(--serif);color:var(--ink)}
+.error{margin:.7rem 0;color:var(--sun)}
+#links{margin:1.45rem 0 2.2rem;padding-top:1.32rem;border-top:1px solid var(--hair)}
+#links h2{margin:.22rem 0 1.15rem}
+.trail{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1.4rem;flex-wrap:wrap;margin:0 0 1.53rem;background:var(--mat);padding:.95rem 1.18rem;border-left:3px solid var(--sun)}
+.trail .jumplinks{margin:0;gap:.64rem 1.3rem}
+.trail .go{display:inline-block;color:var(--sun);text-decoration:none;font:500 1.25rem var(--serif);margin-bottom:.36em}
+.trail .go:hover{text-decoration:underline}
+.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.2vw,2.65rem)}
+.index article{min-width:0}
+.journey{display:block;text-decoration:none}
+.journey img{display:block;width:100%;aspect-ratio:2.1;object-fit:cover;filter:saturate(.9);background:var(--mat)}
+.journey:hover img{filter:saturate(1.05)}
+.journey h3{font-size:1.42rem;font-weight:500;margin:.74em 0 .36em}
+.journey h3:after{content:" ↗";color:var(--sun);font:1rem sans-serif}
+.jumplinks{font-size:.91rem;margin-top:.7em}
+.deck{margin-top:1.8rem;gap:.6rem 1.2rem;font-size:.9rem}
+.deck b{font-weight:500;color:var(--sun)}
+footer{border-top:1px solid var(--hair);padding:1.15rem 0 2rem;font-size:.82rem;color:var(--soft)}
+@media(max-width:980px){
+ .moviegrid{display:block}
+ .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:.28rem .97rem}
+ .chapters h2,.chapters .kicker{display:none}
+ .chapters .short{grid-column:1/-1;margin:0}
+ .chapters button{font-size:.87rem;gap:.47rem;flex-wrap:wrap}
+ .chapters time{font-size:.78rem}
+ .intro{display:block}.intro h2{margin-bottom:.46rem}
+ .frames #seek{order:-1;flex-basis:100%;height:1.8rem}
+ header{gap:.65rem}
+}
+@media(max-width:740px){
+ main{width:92%}
+ header{padding:.9rem 0 .84rem;gap:.55rem}
+ .title{gap:1.05rem}header p{font-size:.8rem}header p b{font-size:.92rem}
+ .tabs{width:100%}.tabs a{padding:.52em .5em .62em;font-size:.98rem}
+ .brand{gap:.5rem;padding:.78rem 0}
+ .brand .right{font-size:.82rem;gap:.95rem}
+ .brand strong{font-size:.8rem;letter-spacing:.12em}
+ .brand svg{width:2.48rem}
+ .index{grid-template-columns:1fr;gap:1.64rem}
+ .journey h3{font-size:1.26rem}
+ .toolbar{gap:.62em}
+ .toolbar .right{flex-wrap:wrap}
+ .frames{justify-content:flex-start}
+ .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jumplinks{gap:.45rem 1rem}
+ .trail{padding:.9rem 1rem}
+ .trail .jumplinks{gap:.5rem 1.2rem}
+ #desk .mode{gap:.32rem;font-size:.84rem}
+ .mode button{padding:.42rem .54rem}
+ #links{margin-top:.65rem}
+ footer{display:block}footer a{display:inline-block;margin-right:.78rem;margin-top:.42rem}
+}
+@media(pointer:coarse){button,select,input[type=range]{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">
+<div class="flex"><svg viewBox="0 0 100 42" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M1 36C22 17 67 18 99 36M7 38C24 23 66 23 94 38M30 40V8l5-5v37m6 0V6h4v34M12 28l4 9m3-12 5 12m28-15 7 16m3-15 7 15m4-11 5 11"/></svg><strong>HDU THROUGH THE LENS</strong></div>
+<nav class="right" aria-label="工程入口"><a href="HDU-walk-xiasha74.html">自由漫游 ↗</a><a href="#links">工程</a><a id="book" href="HDU-review-xiasha74.html">分镜与路线 ↗</a></nav>
+</div>
+<header>
+<div class="title"><h1>逐光</h1><p><b>杭州电子科技大学 · 下沙校区</b>三维校园影像　/　非官方重建</p></div>
+<nav aria-label="观看内容" class="tabs"><a href="#watch" id="start">正片 · 74</a><a href="#D15" id="change">藤廊对照 · 72 / 73</a></nav>
+</header>
+<section id="programme" class="moviegrid" aria-label="逐光正片">
+<div class="hero">
+<video id="film" controls playsinline preload="metadata" poster="xiasha74-sky/cover.png" src="@NEW@" aria-label="逐光，74 版原片，96 秒"></video>
+<div id="filmError" hidden class="error" role="alert">浏览器没有读到影片。请保留包内的目录结构，或用下方链接在本地播放器打开。</div>
+<div class="framebar" aria-label="正片逐帧取景">
+<button id="previousFrame" aria-label="正片上一帧">−1 帧</button><button id="nextFrame" aria-label="正片下一帧">+1 帧</button>
+<time id="timecode" title="分、秒、帧，24 fps">00:00:00</time>
+<output id="filmFrame" aria-live="off">第 56001 帧</output>
+<a id="matchDuo" hidden href="#duo-57417">同帧对照 72 / 73</a>
+</div>
+<div class="toolbar">
+<div class="flex shotnav"><select aria-label="跳至任一镜头" id="now">@SHOTS@</select><a id="route" href="HDU-review-xiasha74.html#D01">分镜 ↗</a><a id="filmView" href="HDU-walk-xiasha74.html#frame-56001" target="_blank" rel="noopener">从本帧进入三维 ↗</a></div>
+<div class="right"><label>版本　<select id="quality"><option value="@NEW@" data-rev="74">74　原生 1080p</option><option value="@UHD@" data-rev="72">72　原生 4K</option><option value="@HD@" data-rev="72">72　1080p</option></select></label><a id="direct" href="@NEW@">打开原视频 ↗</a></div>
+</div>
+</div>
+<aside class="chapters" aria-label="跳转到片中段落">
+<span class="kicker">21 SHOTS　 /　 01′36″</span><h2>沿途取景</h2>
+@CHAPTERS@
+<p class="short">切换正片版本会保留进度。暂停后逐帧取景，点「从本帧进入三维」从相机位置出发。网页是第 74 版白天模型，人物和季节固定。</p>
+</aside>
+</section>
+<section id="desk" hidden aria-label="藤廊双版本逐帧比较">
+<div class="intro">
+<h2>文一苑 · 藤廊寄梦</h2>
+<p class="short">00:59–01:03，同一段音乐，沿同一条路线飞过 45.55 米。看白柱下的石凳、穿过折梁的树影和尽头的木台。左侧为 72 版，右侧为根据五张冬景重新建模的 73 版。</p>
+</div>
+<div class="toolbar">
+<div class="mode" aria-label="对照方式">
+<button data-layout="pair" aria-pressed="true">并排</button><button data-layout="wipe" aria-pressed="false">滑动对照</button><button data-layout="old" aria-pressed="false">只看 72</button><button data-layout="new" aria-pressed="false">只看 73</button>
+</div>
+<div class="right"><a href="@SINGLE@">新版 4K ↗</a><a href="HDU-arbor-xiasha73.html#C">看六个角度 ↗</a><a id="matchFilm" href="#film-F57417">同帧回正片</a><a id="duoView" href="HDU-walk-xiasha73.html#duo-57417" target="_blank" rel="noopener">从本帧进入廊下 ↗</a></div>
+</div>
+<div id="screen">
+<video id="duo" hidden playsinline preload="none" src="@PAIR@" aria-label="藤廊，左右两版同步播放"></video>
+<canvas width="3840" height="1080" id="stage" aria-label="藤廊，72 版在左，73 版在右"></canvas>
+</div>
+<div id="sweep" hidden><span>72 版</span><input id="cutLine" type="range" aria-label="左侧旧版占比" min="0" max="100" value="50"><span>73 版</span></div>
+<div class="frames">
+<button id="play">播放</button><button id="back" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+<input id="seek" type="range" min="0" max="95" step="1" value="0" aria-label="镜内帧序号">
+<span class="frameid" id="frame">57417　/　57512</span>
+<select id="rate" aria-label="播放速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+<button id="again" aria-pressed="false">循环</button>
+</div>
+<p id="duoError" hidden class="error" role="alert">无法读取对照片。请保留原目录，尝试用本地播放器<a href="@PAIR@">打开左右对照片</a>。</p>
+<p class="short">暂停后可用左右方向键逐帧看。两侧各为 1080p，72 版每像素采样 34 次，73 版 96 次。74 版正片保留了修订后的藤廊，整镜重新渲染。<a href="@PAIR@">打开双画面</a>　<a href="xiasha73-arbor/CREDITS.txt">片段署名</a></p>
+</section>
+<section id="links">
+<span class="kicker">XIASHA　 /　 HANGZHOU</span>
+<h2>走进校园</h2>
+<nav class="trail" aria-label="三维漫游">
+ <div><a class="go" href="HDU-walk-xiasha74.html#ArrivalWalk">从南门走起 · 三维漫游 ↗</a>
+ <p class="short">第 74 版白天模型，浏览器简化显示。用 W A S D 或触屏圆盘移动，按 M 看方位图。</p></div>
+ <div class="jumplinks"><a href="HDU-walk-xiasha74.html#east">东线导览</a><a href="HDU-walk-xiasha74.html#west">西线导览</a><a href="HDU-walk-xiasha74.html#Lake">月雅湖</a><a href="HDU-walk-xiasha74.html#VineInside">藤廊</a><a href="HDU-walk-xiasha74.html#StepsWalk">走上图书馆台阶</a></div>
+</nav>
+<div class="index">
+<article>
+<a href="HDU-library-xiasha74.html" class="journey"><img loading="lazy" src="xiasha74-library/GlassEye-sun.png" alt="圆窗外的楔石与窗后的书架"><h3>从广场到书库 · 74</h3></a>
+<p class="short">看九张建筑取景，拖动对照晴天与蓝调。沿着弧面石墙走近台阶，再从东南林梢看教学区。</p>
+<div class="jumplinks"><a href="../scenes/xiasha74-explore.blend">漫游版 74</a><a href="../scenes/xiasha74.blend">母版 74</a><a href="../scenes/xiasha74-cut.blend">剪辑工程 74</a><a href="HDU-review-xiasha74.html">整校核对</a><a href="xiasha74-sky/cover.png">4K 封面</a><a href="HDU-library-xiasha74.html#Library25">版本对照</a></div>
+</article>
+<article>
+<a href="HDU-360-xiasha72.html" class="journey"><img loading="lazy" src="xiasha72-sky/cover.png" alt="月雅湖对岸的灯光"><h3>全景 · 27 个站点</h3></a>
+<p class="short">第 72 版渲染全景，拖动画面看四周。在月雅湖畔看日暮，也可以站到运动员身后。</p>
+<div class="jumplinks"><a href="../scenes/xiasha72-explore.blend">漫游版 72</a><a href="../scenes/xiasha72.blend">母版 72</a><a href="xiasha72-sky/cover.png">月雅湖封面</a></div>
+</article>
+<article>
+<a href="HDU-review-xiasha74.html#D13" class="journey"><img loading="lazy" src="xiasha74-sky/winter-library.png" alt="积雪中的图书馆"><h3>校园的四季</h3></a>
+<p class="short">在分镜表里看学林街的季节变化，沿着相机路线回到图书馆和起跑线。</p>
+<div class="jumplinks"><a href="HDU-review-xiasha74.html#D17">越肩起跑</a><a href="xiasha74-sky/winter-library.png">冬景封面</a><a href="HDU-review-xiasha72.html#D13">旧版分镜</a><a href="../scenes/xiasha72-cut.blend">剪辑工程 72</a></div>
+</article>
+<article>
+<a href="HDU-arbor-xiasha73.html#C" class="journey"><img loading="lazy" src="../renders/xiasha73-vine-2048-s96/VineInside-dapple/view.png" alt="新版本折梁间落下的树影"><h3>白柱与藤影</h3></a>
+<p class="short">冬天的高树与落叶、阴天的绿荫、晴天的光斑。六个角度都从同一份全校母版取景。</p>
+<div class="jumplinks"><a href="../scenes/xiasha73-explore.blend">漫游版 73</a><a href="../scenes/xiasha73.blend">母版 73</a><a href="HDU-review-xiasha73-draft.html#D15">整校试帧</a><a href="../docs/ARBOR.md">建模依据</a></div>
+</article>
+</div>
+<div class="jumplinks"><a href="../docs/places.html">换一个角度 · 认一认校园里的 12 个地方 ↗</a><span class="short">看完再揭晓，答案只留在本页。</span></div>
+@LOCAL@
+</section>
+<footer>
+<span>HDU Through the Lens　/　© OpenStreetMap contributors　·　音乐 Scott Buckley《Born of the Sky》</span>
+<div class="right"><a href="xiasha72-sky/CREDITS.txt">完整署名</a><a href="../SOURCES.md">资料</a><a href="../LICENSES.md">许可</a><a href="../README.md">工程说明</a></div>
+</footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const film = byId('film'), dual = byId('duo'), canvas = byId('stage');
+const ctx = canvas.getContext('2d',{alpha:false});
+const chapters = [...document.querySelectorAll('button[data-time]')];
+const picker=byId('now'), shots=[...picker.options];
+let pendingSeek=null, presented=-1;
+function filmAt(){
+  const playhead=film.currentTime*24;
+  const n=Math.abs(presented-playhead)<1.01 && presented>=0 && !film.seeking ?
+    presented : Math.floor(playhead+.00001);
+  return 56001+Math.min(2303,Math.max(0,n));
+}
+function filmView(){
+  const at=filmAt();
+  const t=at-56001;
+  byId('timecode').textContent=[Math.floor(t/1440),Math.floor(t/24)%60,t%24]
+    .map(n=>String(n).padStart(2,'0')).join(':');
+  byId('filmFrame').textContent='第 '+at+' 帧';
+  byId('previousFrame').disabled=at===56001;
+  byId('nextFrame').disabled=at===58304;
+  byId('matchDuo').hidden=at<57417 || at>57512;
+  if(!byId('matchDuo').hidden)byId('matchDuo').href='#duo-'+at;
+  byId('filmView').href='HDU-walk-xiasha74.html#frame-'+at;
+  byId('filmView').title='第 '+at+' 帧 · 在新标签页打开 74 版白天模型';
+}
+if('requestVideoFrameCallback' in film){
+  const watch=(now,info)=>{
+    presented=Math.round(info.mediaTime*24);
+    if(!film.seeking)filmView();
+    film.requestVideoFrameCallback(watch);
+  };
+  film.requestVideoFrameCallback(watch);
+}
+film.addEventListener('seeking',()=>{presented=-1;});
+film.addEventListener('pause',filmView);
+byId('filmView').onclick=()=>{film.pause();filmView();};
+function labelChapter(){
+  if(pendingSeek) return;
+  filmView();
+  const active = chapters.filter(btn=>Number(btn.dataset.time)<=film.currentTime+.00001).pop();
+  if(!active) return;
+  for(const btn of chapters) btn.setAttribute('aria-current',String(active===btn));
+  const shot=shots.filter(o=>Number(o.dataset.sec)<=film.currentTime+.00001).pop();
+  picker.value=shot.value;
+  byId('route').href=byId('book').getAttribute('href')+'#'+shot.value;
+}
+function applySeek(){
+  if(!pendingSeek || !film.readyState) return;
+  const {time,play}=pendingSeek;
+  pendingSeek=null;
+  film.currentTime=time;
+  labelChapter();
+  if(play && !byId('programme').hidden) film.play().catch(()=>{});
+}
+function jump(time,play=true){
+  pendingSeek={time,play};
+  if(film.readyState) applySeek();
+  else if(film.networkState===0) film.load();
+}
+function stepFilm(step){
+  const n=pendingSeek?Math.floor(pendingSeek.time*24+.00001):filmAt()-56001;
+  film.pause();
+  jump((Math.min(2303,Math.max(0,n+step))+.25)/24,false);
+}
+byId('previousFrame').onclick=()=>stepFilm(-1);
+byId('nextFrame').onclick=()=>stepFilm(1);
+byId('matchDuo').onclick=()=>{film.pause();filmView();};
+for(const btn of chapters) btn.onclick=()=>jump(Number(btn.dataset.time));
+picker.onchange=()=>jump(Number(picker.selectedOptions[0].dataset.sec));
+film.addEventListener('loadedmetadata',applySeek);
+film.addEventListener('timeupdate',labelChapter);
+film.addEventListener('seeked',labelChapter);
+function paintError(v,id){
+  const fail=()=>{byId(id).hidden=false;};
+  if(v.error) fail();
+  v.addEventListener('error',fail);
+  v.addEventListener('loadeddata',()=>{byId(id).hidden=true;});
+}
+paintError(film,'filmError');
+paintError(dual,'duoError');
+byId('quality').addEventListener('change',event=>{
+  const url=event.target.value;
+  const version=event.target.selectedOptions[0].dataset.rev;
+  pendingSeek=pendingSeek || {time:film.currentTime,play:!film.paused};
+  byId('direct').href=url;
+  byId('book').href='HDU-review-xiasha'+version+'.html';
+  byId('start').textContent='正片 · '+version;
+  byId('route').href=byId('book').getAttribute('href')+'#'+picker.value;
+  film.pause();
+  film.poster='xiasha'+version+'-sky/cover.png';
+  film.setAttribute('aria-label','逐光，'+version+' 版，96 秒');
+  presented=-1;
+  film.src=url;
+  film.load();
+});
+let layout='pair', frame=0, seen=false, waiting=null;
+const modes=[...document.querySelectorAll('[data-layout]')];
+const seek=byId('seek'), sweep=byId('cutLine');
+const bound=j=>Math.max(0,Math.min(95,Math.round(j)));
+function stamp(i) {
+  frame=bound(i);
+  seek.value=frame;
+  byId('frame').textContent=(57417+frame)+'　/　57512';
+  byId('duoView').href='HDU-walk-xiasha73.html#duo-'+(57417+frame);
+  byId('matchFilm').href='#film-F'+(57417+frame);
+  seek.setAttribute('aria-valuetext','场景帧 '+(57417+frame));
+}
+function paint(){
+  if(!ctx || dual.readyState<2 || dual.seeking) return;
+  if(layout==='pair') ctx.drawImage(dual,0,0);
+  else if(layout==='wipe'){
+    const seam=Math.round(1920*Number(sweep.value)/100);
+    if(seam>0) ctx.drawImage(dual,0,0,seam,1080,0,0,seam,1080);
+    if(seam<1920) ctx.drawImage(dual,1920+seam,0,1920-seam,1080,seam,0,1920-seam,1080);
+  } else ctx.drawImage(dual,layout==='new'?1920:0,0,1920,1080,0,0,1920,1080);
+}
+function arrange(mode){
+  layout=mode;
+  for(const btn of modes) btn.setAttribute('aria-pressed',String(btn.dataset.layout===layout));
+  byId('sweep').hidden=layout!=='wipe';
+  canvas.width=layout==='pair'?3840:1920;
+  canvas.setAttribute('aria-label','藤廊 · '+modes.find(b=>b.dataset.layout===mode).textContent);
+  paint();
+}
+if(!ctx){
+  dual.hidden=false;
+  canvas.hidden=true;
+  document.querySelector('.mode').hidden=true;
+}
+for(const b of modes) b.onclick=()=>arrange(b.dataset.layout);
+sweep.oninput=paint;
+function draw(t){
+  if(dual.seeking || dual.readyState<2 || byId('desk').hidden) return;
+  stamp(Math.floor(24*t+.0001));
+  paint();
+}
+function follow(){
+  if('requestVideoFrameCallback' in dual){
+    const update=(now,meta)=>{
+      if(!dual.paused) draw(meta.mediaTime);
+      dual.requestVideoFrameCallback(update);
+    };
+    dual.requestVideoFrameCallback(update);
+  } else {
+    const tick=()=>{
+      if(!dual.paused) draw(dual.currentTime);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+}
+function go(i) {
+  dual.pause();
+  stamp(i);
+  waiting=frame;
+  if(dual.readyState>=1) dual.currentTime=(frame+.25)/24;
+}
+function toggle(){
+  if(!dual.paused){dual.pause();return;}
+  if(dual.ended || frame===95){dual.currentTime=0;stamp(0);}
+  waiting=null;
+  dual.play().catch(e=>{if(e.name!=='AbortError') byId('duoError').hidden=false;});
+}
+dual.addEventListener('loadedmetadata',()=>{
+  if(waiting!==null) dual.currentTime=(waiting+.25)/24;
+});
+dual.addEventListener('loadeddata',()=>{if(waiting===null) draw(dual.currentTime);});
+dual.addEventListener('seeked',()=>{
+  if(!dual.seeking){
+    waiting=null;
+    draw(dual.currentTime);
+  }
+});
+dual.addEventListener('play',()=>{byId('play').textContent='暂停';});
+dual.addEventListener('pause',()=>{byId('play').textContent='播放'; if(waiting===null) draw(dual.currentTime);});
+dual.addEventListener('ended',()=>{stamp(95);paint();});
+byId('play').onclick=toggle;
+byId('duoView').onclick=()=>{if(!dual.paused)dual.pause();};
+byId('matchFilm').onclick=()=>{if(!dual.paused)dual.pause();};
+byId('next').onclick=()=>go(frame+1);
+byId('back').onclick=()=>go(frame-1);
+seek.oninput=()=>go(+seek.value);
+byId('again').onclick=()=>{
+  dual.loop=!dual.loop;
+  byId('again').setAttribute('aria-pressed',String(dual.loop));
+};
+byId('rate').onchange=e=>{dual.playbackRate=Number(e.target.value);};
+window.addEventListener('keydown',e=>{
+  if(byId('desk').hidden || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey ||
+      ['INPUT','SELECT'].includes(e.target.tagName)) return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    go(frame+(e.key==='ArrowRight'?1:-1));
+  }
+});
+function openSection(){
+  if(location.hash==='#links') return;
+  const step=/^#duo-([0-9]{5})$/.exec(location.hash);
+  const compareStep=step && +step[1]>=57417 && +step[1]<=57512;
+  const compare=location.hash==='#D15'||!!compareStep;
+  byId('programme').hidden=compare;
+  byId('desk').hidden=!compare;
+  byId('start').setAttribute('aria-current',String(!compare));
+  byId('change').setAttribute('aria-current',String(compare));
+  if(compare){
+    film.pause();
+    if(pendingSeek) pendingSeek.play=false;
+    if(!seen){
+      seen=true;
+      if(matchMedia('(max-width:740px)').matches) arrange('wipe');
+      dual.preload='auto';
+      dual.load();
+      follow();
+    } else paint();
+    if(compareStep)go(+step[1]-57417);
+  } else {
+    dual.pause();
+    if(location.hash==='#film72'||location.hash==='#film74'){
+      const menu=byId('quality'), rev=location.hash.slice(-2);
+      if(menu.selectedOptions[0].dataset.rev!==rev){
+        menu.selectedIndex=rev==='74'?0:1;
+        menu.dispatchEvent(new Event('change'));
+      }
+    }
+    const shot=shots.find(o=>location.hash==='#film-'+o.value);
+    const source=/^#film-F([0-9]{5})$/.exec(location.hash);
+    if(shot){
+      film.pause();
+      jump(Number(shot.dataset.sec),false);
+    } else if(source && +source[1]>=56001 && +source[1]<=58304){
+      film.pause();
+      jump((+source[1]-56001+.25)/24,false);
+    }
+  }
+}
+window.addEventListener('hashchange',openSection);
+labelChapter();
+openSection();
+</script>
+</body>
+</html>

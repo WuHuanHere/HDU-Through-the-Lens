@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>一处风景，四个季节 · 逐光</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d2e;--quiet:#566b68;--line:#c5cdc4;--paper:#f7f4ed;--accent:#a1381e;--serif:"Noto Serif CJK SC","Songti SC",serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Noto Sans CJK SC","PingFang SC","Microsoft Yahei",sans-serif}
+main{width:min(96%,1700px);margin:0 auto;padding:0 min(2vw,30px) 32px}
+a,button,select,input{color:inherit;font:inherit;cursor:pointer}
+a{text-underline-offset:.25em}button,select{border:1px solid var(--line);background:transparent;border-radius:0;padding:.43rem .8rem}
+a:hover,button:not([aria-pressed=true]):hover{color:var(--accent)}
+:focus-visible{outline:3px solid #d8712a;outline-offset:4px}
+[hidden]{display:none!important}
+header,nav,.bar,.segment,.key,.note,footer,.switches,.source{display:flex;align-items:center}
+header,.bar,.key,footer,.source{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:20px 0 18px;gap:12px}
+header .title{font:700 clamp(23px,2.4vw,38px)/1.25 var(--serif);margin:0}
+header .title span{font:600 .68rem/1 var(--mono);letter-spacing:.14em;color:var(--accent);display:block;margin:0 0 .72rem}
+nav{gap:clamp(12px,2vw,30px);font-size:14px}
+nav a{text-decoration:none}
+nav a:first-child{font-weight:bold}
+.bar{gap:1rem;margin:20px 0 16px}
+.segment button{font-size:14px;min-height:41px;flex:1 0 auto}
+.segment button+button{border-left:0}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.bar .index{font:12px var(--mono);color:var(--quiet);letter-spacing:.04em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,23%,390px);gap:clamp(18px,2.3vw,42px);align-items:start}
+#scene{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:#1c302f}
+#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#scene img.upper{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#scene[data-dual=true]{cursor:ew-resize;touch-action:pan-y;user-select:none}
+#scene[data-dual=true]::after{position:absolute;top:0;bottom:0;left:var(--split,50%);content:"";width:2px;background:white;transform:translateX(-1px);box-shadow:0 0 3px #0007}
+#scene:fullscreen{background:#0d1617;width:100vw;height:100vh;aspect-ratio:auto}
+#scene:fullscreen img{left:50%;top:50%;width:min(100vw,177.77778vh);height:auto;transform:translate(-50%,-50%)}
+#scene:fullscreen[data-dual=true]::after{left:calc(50% - min(50vw,88.88889vh) + var(--offset))}
+#scene[aria-busy=true]{cursor:progress}
+figure{margin:0}
+.key{gap:14px;min-height:53px;margin:0}
+.key label{flex:auto;display:flex;align-items:center}
+.key span{font-size:14px}
+.key input{margin:0;accent-color:var(--accent);width:100%;height:32px}
+.key button{font-size:13px;padding:.22rem .66rem;white-space:nowrap}
+.source{gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;font-size:13px;min-height:40px}
+#status{color:var(--quiet)}
+aside{border-top:2px solid var(--ink);padding:16px 0 0}
+aside h2{font:700 clamp(21px,1.9vw,30px)/1.5 var(--serif);margin:6px 0}
+.label{font:600 12px var(--mono);color:var(--accent);letter-spacing:.06em}
+.note{min-height:4.8em;color:var(--quiet);font-size:14px;margin:5px 0 17px}
+.switches{gap:12px}
+.switches label{flex:1;font-size:13px;letter-spacing:.05em}
+select{display:block;width:100%;min-height:39px;margin-top:4px;padding:.35rem .5rem;font-weight:bold}
+.switches a{display:inline-block;font-size:12px;color:var(--quiet);margin-top:6px}
+#swap{font-size:20px;line-height:1;padding:0;border:0;width:24px;height:42px;align-self:center}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+#tiles button{text-align:left;border:0;padding:0 0 5px;background:transparent;border-bottom:2px solid var(--line);color:var(--ink);position:relative}
+#tiles button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#tiles img{width:100%;height:auto;display:block;margin-bottom:4px;aspect-ratio:16/9}
+#tiles b{font:700 16px var(--serif)}
+#tiles small{font:11px var(--mono);color:var(--quiet);float:right;line-height:24px}
+.way{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.way a{text-underline-offset:.25em}
+.more{margin:26px 0 24px;padding:18px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:5vw;color:var(--quiet)}
+.more p{margin:0;font-size:14px}
+.more b{display:block;color:var(--ink);font-size:15px;margin-bottom:.36rem}
+footer{font-size:13px;gap:12px;flex-wrap:wrap;color:var(--quiet)}
+footer a{margin-right:12px}
+@media(max-width:1060px){
+ .layout{grid-template-columns:1fr;gap:18px}
+ aside{display:grid;grid-template-columns:1fr 1.1fr;column-gap:23px;align-items:start}
+ #tiles{grid-row:1/4;grid-column:2;margin:0}
+ .note{min-height:0}.way{margin-top:1rem}
+}
+@media(max-width:700px){
+ main{width:92%;padding-inline:0}header{flex-wrap:wrap;padding:16px 0 12px}
+ nav{font-size:13px;gap:18px}
+ header .title{font-size:24px}
+ .bar{margin:12px 0;gap:6px}
+ .bar .index{display:none}
+ .segment button{font-size:13px;padding:.24rem clamp(4px,1.2vw,8px)}
+ .key{gap:10px;min-height:45px}.key span{font-size:12px}.key button{font-size:12px}
+ .source{font-size:12px;padding:8px 0;min-height:36px}
+ .layout{gap:10px}
+ aside{display:block;padding-top:11px}aside h2{margin:4px 0}
+ #tiles{grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+ #tiles small{float:none;line-height:1.4;display:block;font-size:10px}
+ #tiles button{min-width:0}.note{margin:4px 0 10px;font-size:13px}
+ .more{grid-template-columns:1fr;gap:1rem;margin:18px 0}
+ .more p{font-size:13px}
+}
+</style>
+<main>
+<header>
+ <h1 class="title"><span>HDU THROUGH THE LENS　/　76</span>一处风景，四个季节</h1>
+ <nav><a href="HDU-axis-xiasha76.html#seasons">播放八秒穿越 ↗</a><a href="HDU-review-xiasha76.html#seasons">取景手册</a></nav>
+</header>
+<div class="bar">
+ <div class="segment" role="group" aria-label="相机位置">
+  <button data-view="pool">问鼎广场</button><button data-view="garden">读书园</button>
+ </div>
+ <div class="index">CYCLES　/　22 mm　·　f/5.6　·　@QUALITY@</div>
+ <div class="segment" role="group" aria-label="看图方式"><button id="dual">左右对照</button><button id="single">单张</button></div>
+</div>
+<div class="layout">
+ <figure>
+  <div id="scene" data-dual="true" role="img" aria-label="同一构图的不同季节" tabindex="0"></div>
+  <div class="key">
+   <span id="first"></span>
+   <label id="handle"><input type="range" min="0" max="100" id="split" value="50" aria-label="左右分界位置"></label>
+   <span id="second"></span>
+   <button id="reset">居中</button><button id="full">全屏</button>
+  </div>
+  <div class="source"><span id="status" role="status" aria-live="polite"></span><span><a href="#" id="original">左图原件 ↗</a>　<a href="#" id="originalB">右图原件 ↗</a></span></div>
+ </figure>
+ <aside>
+  <div>
+   <div class="label" id="frame"></div>
+   <h2 id="place"></h2>
+   <p class="note" id="caption"></p>
+  </div>
+  <div class="switches">
+   <label><span id="side">左侧</span><select id="left"></select></label>
+   <button id="swap" aria-label="左右互换" title="左右互换">⇄</button>
+   <label id="other">右侧<select id="right"></select></label>
+  </div>
+  <div id="tiles" role="group" aria-label="更换主图季节"></div>
+  <div class="way"><a href="#" id="film">在影片里看这个位置</a><a href="#" id="walk">从这里进入三维 ↗</a></div>
+ </aside>
+</div>
+<section class="more">
+ <p><b>怎样看出季节的变化</b>拖动照片或下方滑杆，可在同一位置比较新叶、秋色和积雪。点小图换左侧季节，点「单张」看完整画面。聚焦画面后用左右方向键移动分界，按空格切换单张。</p>
+ <p><b>镜头停住，时间继续</b>位置、焦距、对焦距离和倾斜角取自正片摄影机。每张照片都从同一座校园单独渲染。树叶、阳光、人物和水面按照各自的时间变化。树种和雪量含艺术推断。</p>
+</section>
+<footer><span>杭州电子科技大学下沙校区 · 非官方三维重建　/　© OpenStreetMap 贡献者</span>
+ <span><a href="xiasha76-axis/CREDITS.txt">署名</a><a href="../docs/AXIS.md">制作笔记</a><a href="../LICENSES.md">许可</a></span></footer>
+</main>
+<script id="model" type="application/json">@DATA@</script>
+<script>
+@JS@
+</script>
+</html>

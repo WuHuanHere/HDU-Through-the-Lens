@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路面和林缘 · 杭电下沙校区</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#102b28;--paper:#f8f5ec;--muted:#4b625c;--copper:#9b4226}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Noto Sans CJK SC",sans-serif}
+main{width:min(96%,1420px);margin:auto;padding:25px clamp(7px,2.8vw,45px)}
+header,.actions,.details,.spread,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{border-block:1px solid #b0b9ac;padding:12px 0}
+header span,strong,.technical{font:600 12px/1.4 monospace;letter-spacing:.1em}
+header span,small,footer,.technical{color:var(--muted)}
+h1,h2{font-family:"Noto Serif CJK SC",serif;font-weight:600}
+h1{font-size:clamp(27px,3.2vw,44px);line-height:1.25;margin:.55em 0}
+h2{font-size:22px;margin:0}
+strong,nav b{color:var(--copper)}
+button{cursor:pointer;background:none;border:0;font:inherit;color:inherit;font-size:14px;padding:7px 11px;border-radius:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.37;cursor:default}
+button:enabled:hover:not([aria-pressed=true]){background:#e3e6db}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #af5033;outline-offset:3px}
+nav{justify-content:flex-start;gap:4px;padding-bottom:16px}
+nav b{font:12px monospace;margin-right:6px}
+nav [aria-pressed=true] b{color:#d9cbab}
+figure{margin:0}
+#view{position:relative;aspect-ratio:16 / 9;background:#253b39;overflow:hidden;--cut:49%}
+img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fff7de;box-shadow:0 0 8px #0007}
+#divider:after{content:'‹  ›';background:#fff9df;color:var(--ink);font:700 24px/41px serif;position:absolute;top:50%;text-align:center;left:1px;transform:translate(-50%,-50%);width:41px;height:41px;border-radius:50%;box-shadow:1px 3px 10px #0004}
+.tag{position:absolute;top:14px;background:#0c231fda;color:#fffdf5;padding:.2rem .7rem;border-radius:3px;font:500 13px/1.8 sans-serif}
+.a{left:14px}.b{right:14px;background:#8b391fe6}
+#swipe{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#view:focus-within{outline:3px solid #9b4226;outline-offset:3px}
+#zoom{border:1px solid #adb6a8}
+#bounds{overflow:auto}#bounds.large #view{min-width:1520px}
+.details{padding:16px 0 2px}p{margin:.3rem 0 1.1rem}
+.details div{display:flex;gap:11px;align-items:baseline;flex-wrap:wrap}
+.actions{font-size:13px;gap:4px}
+footer{align-items:baseline;font-size:13px;margin-top:18px}
+footer p{margin:0;max-width:860px}
+a{color:#813619;text-underline-offset:3px}
+@media(max-width:650px){main{padding:14px 8px}.technical{font-size:10px}nav button{padding:4px 6px;font-size:13px}nav b{display:none}.tag{top:5px;font-size:11px}#zoom{display:none}.spread{gap:0;margin-bottom:10px}.details{gap:5px}#divider:after{width:30px;height:30px;line-height:30px}p{font-size:14px}}
+</style>
+<main>
+<header><strong>HDU THROUGH THE LENS</strong><span>XIASHA　62 / @EDITION@</span></header>
+<div class="spread"><h1>路面和林缘</h1><div class="actions">
+<button id="sun" aria-pressed="true" type="button">晴天</button>
+<button id="after" aria-pressed="false" type="button">雨后</button>
+<button id="zoom" aria-pressed="false" type="button">原始尺寸</button>
+</div></div>
+<nav aria-label="固定机位" id="tabs"></nav>
+<figure>
+<div id="bounds"><div id="view">
+<img id="right" alt="第 @EDITION@ 版渲染"><img id="left" alt="第 62 版渲染">
+<span class="tag a">第 62 版</span><span class="tag b">第 @EDITION@ 版</span><div id="divider"></div>
+<input type="range" value="49" min="0" max="100" id="swipe" aria-label="左右拖动比较，向左看新版">
+</div></div>
+<figcaption aria-live="polite">
+<div class="details"><div><strong id="index"></strong><h2 id="name"></h2></div><span class="technical" id="values"></span></div>
+<p id="caption"></p>
+</figcaption></figure>
+<small>左右拖动分界，或选中画面后使用方向键。按 Home 查看新版，按 End 查看原版。两侧使用同一机位和天气设置。原始 PNG 来自 Cycles，1520 × 855，每像素最多 26 个样本。</small>
+<footer>
+<p>本次在七片区域增补 @TREES@ 株乔木、@SHRUBS@ 丛灌木和 @TUFTS@ 簇草本。种植、修补和锈迹为参考影像引导的设计推断。场景仅供研究，未测量现场树种和路面损伤。</p>
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL　/　<a href="https://polyhaven.com/license">Poly Haven</a> · CC0　/　<a href="https://doi.org/10.6084/m9.figshare.28906499.v3">Che 等 · 3D-GloBFP</a> · CC BY 4.0，部分高度经估计</p>
+</footer>
+</main>
+<script type="application/json" id="data">@STUDIES@</script>
+<script>
+const el=id=>document.getElementById(id)
+const studies=JSON.parse(el('data').textContent)
+let current=0,phase='sun'
+function show(i,p){
+ current=i
+ const q=studies[i]
+ phase=q[p]?p:'sun'
+ el('after').disabled=!q.after
+ for(const a of ['sun','after'])el(a).setAttribute('aria-pressed',String(a===phase))
+ Array.from(el('tabs').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+ el('left').src=q[phase][0]
+ el('right').src=q[phase][1]
+ el('name').textContent=q.name
+ el('caption').textContent=q.caption
+ el('index').textContent='0'+(i+1)+' / 07'
+ el('values').textContent=q.camera+'　·　'+q.lens+' mm　·　机位高度 '+q.height.toFixed(2)+' m'
+ el('bounds').scrollLeft=0
+}
+studies.forEach((q,i)=>{
+ const b=document.createElement('button')
+ const code=document.createElement('b')
+ code.textContent='0'+(i+1)
+ b.append(code,q.name)
+ b.onclick=()=>show(i,phase)
+ el('tabs').append(b)
+})
+el('sun').onclick=()=>show(current,'sun')
+el('after').onclick=()=>show(current,'after')
+el('zoom').onclick=()=>{
+ const large=el('bounds').classList.toggle('large')
+ el('zoom').setAttribute('aria-pressed',String(large))
+ el('zoom').textContent=large?'适应宽度':'原始尺寸'
+}
+el('swipe').oninput=e=>{
+ const val=Number(e.target.value)
+ el('view').style.setProperty('--cut',val+'%')
+ document.querySelector('.a').hidden=val<22
+ document.querySelector('.b').hidden=val>78
+}
+show(0,'sun')
+</script>
+</html>

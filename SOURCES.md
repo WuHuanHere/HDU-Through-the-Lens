@@ -392,6 +392,6 @@
 
 ### 《向光跑去》试听和预演
 
-两份已交付的 96 秒原创器乐录音分别为《下课以后》和《向光跑去》。由 OpenAI Sound 生成，前者用于对照。出处、录音意图和剪辑研究见[第五稿](docs/BGM-PLAN-76-V05.md)、[第六稿](docs/BGM-PLAN-76-V06.md)与[新剪辑说明](docs/DAYBREAK-76.md)。本地保存的原录音、试听母带和生成记录不入库。《向光跑去》演奏版只对自己的第二首录音做响度与分频瞬态调整。电影环境音只读取已有的 flight、place、track 三份本项目干声。未使用网络曲库或其他外部音乐。另行测试用户指定的 [YC-Song 4.0](https://tokendance.space/models/yc-song-4.0) 纯器乐接口时，服务返回 HTTP 451，没有任务编号或音源，未将其列为成片曲源。
+两份已交付的 96 秒原创器乐录音分别为《下课以后》和《向光跑去》。由 OpenAI Sound 生成，前者用于对照。出处、录音意图和剪辑研究见[第五稿](docs/BGM-PLAN-76-V05.md)、[第六稿](docs/BGM-PLAN-76-V06.md)与[新剪辑说明](docs/DAYBREAK-76.md)。发布范围见 docs/DISTRIBUTION.md，生成请求与服务记录保留在本机。《向光跑去》演奏版只对自己的第二首录音做响度与分频瞬态调整。电影环境音只读取已有的 flight、place、track 三份本项目干声。未使用网络曲库或其他外部音乐。另行测试用户指定的 [YC-Song 4.0](https://tokendance.space/models/yc-song-4.0) 纯器乐接口时，服务返回 HTTP 451，没有任务编号或音源，未将其列为成片曲源。
 
 先查[连续性剪辑](https://www.studiobinder.com/blog/what-is-continuity-editing-in-film/)与 [Blender 场景条带](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/scene.html)，在原机位上测相邻帧的双向光流，再用 Blender 5.3.1 读取真实相机和网格，调用已有的 Embree 4 预演器比较构图。预演器简化材质，不足以验收光照。候选画面另用 Cycles 试拍，均不入正式帧序列。

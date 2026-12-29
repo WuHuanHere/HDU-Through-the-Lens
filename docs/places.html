@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>换一个角度 · 校园取景</title>
+<style>
+:root{color-scheme:dark;--warm:#f8cd92;--ink:#fcf9f0;--cool:#bbc7c2;--line:#394846;--base:#101819;--paper:#1a2425;--serif:"Noto Serif CJK SC","Songti SC",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.67 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1220px,91%);margin:auto}
+header,footer,.buttons,.row{display:flex;gap:.84em 1.25em;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header,footer{padding:1.25em 0;font-size:.88rem;color:var(--cool)}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:2.5em;font-size:.82rem}
+header b{font:600 .88rem Georgia,serif;letter-spacing:.18em;color:var(--ink)}
+p,h1,h2,h3,ul,ol,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.38}
+h1{font-size:clamp(2.2rem,5.4vw,4.5rem);letter-spacing:.07em;margin:.18em 0 .5em}
+h2{font-size:clamp(1.55rem,3.2vw,2.3rem);margin:.34em 0}
+h3{font-size:1.12rem;margin:.4em 0}
+small,.muted,footer{color:var(--cool)}
+small,.muted{font-size:.92rem}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:.3em}
+a:hover{color:var(--warm)}
+button,input,select{font:inherit;color:var(--ink);border:1px solid #526260;border-radius:.22rem;background:var(--paper);padding:.52em 1.05em;min-height:44px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--warm)}
+button.primary{color:var(--base);background:var(--warm);border-color:var(--warm);font-weight:600}
+.primary:hover{background:#ffe7be}
+button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:3px solid var(--warm);outline-offset:4px}
+#intro{max-width:45em;margin:clamp(2.75em,11vh,8em) auto}
+#intro p{margin:1.02em 0}
+#intro .muted{margin-top:2.25em}
+.tag{color:var(--warm);font:500 .9em/1.4 Georgia,serif;letter-spacing:.2em}
+#intro .buttons{justify-content:flex-start;margin:2em 0}
+#question{max-width:1040px;margin:auto}
+#question .row{margin:.95em 0;gap:.25em}
+#count{font:1.25rem Georgia,serif;color:var(--warm)}
+#track{display:flex;gap:.26em;margin-bottom:.82em}
+#track i{height:3px;flex:1;background:var(--line)}
+#track i.done{background:#939d98}#track i.here{background:var(--warm)}
+#photo{display:block;width:100%;max-height:56vh;aspect-ratio:16/9;object-fit:contain;background:#090d0e}
+#answer{display:flex;flex-wrap:wrap;gap:.8em;align-items:center;margin:1em 0}
+#answer input{flex:1 1 18em;min-width:0;width:100%;padding:.6em .8em}
+#answer label{font-weight:600}
+#question .buttons{justify-content:flex-end}
+#question #prev{margin-right:auto}
+#outcome{padding:1.65em 0}
+#outcome p{max-width:54em}
+#summary{margin:.8em 0 1em;font-size:1.02rem;color:var(--warm)}
+#cards{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2.1em 1.12em;padding:0;margin:1.7em 0}
+#cards li{min-width:0;border-bottom:1px solid var(--line);padding-bottom:1.22em}
+#cards img{display:block;width:100%;object-fit:contain;aspect-ratio:16/9;background:#0a1112}
+#cards p{color:var(--cool);font-size:.9rem;margin:.5em 0;overflow-wrap:anywhere}
+#cards .given{color:var(--ink)}
+#cards select{width:100%;margin-top:.45em}
+#cards a{font-size:.9rem;color:var(--warm)}
+#outcome .buttons{margin-top:1.2em;justify-content:flex-start}
+#error{padding:1em 0;color:var(--warm)}
+@media(max-width:940px){#cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+ body{font-size:.96rem}
+ header{font-size:.78rem}header b{font-size:.8rem}
+ #intro{margin:2.4em 0}
+ #intro .buttons,.buttons{gap:.64em}
+ button{padding:.53em .81em}
+ #cards{grid-template-columns:1fr}
+ #answer input{flex-basis:100%;font-size:16px}
+ #question .row{font-size:.89rem;gap:.62em}
+ #question .muted,small{font-size:.85rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>HDU THROUGH THE LENS</b><span>校园取景　/　73</span></header>
+<section id="intro">
+<div class="tag">XIASHA　·　12 VIEWS</div>
+<h1>换一个角度</h1>
+<p>如果只看侧墙、树行或一段弯道，你会想起下沙校区的哪里？</p>
+<p>从 12 处校园空间各看一张三维渲染图。先写下自己的判断，或选「没认出」。全部看完才能查看地点和另一个角度。没有计时，随时可以回到上一张。</p>
+<div class="buttons"><button class="primary" id="start">开始看图</button><button id="choose">选择 A 或 B 组</button></div>
+<div class="buttons" hidden id="sets"><button id="setA">A 组</button><button id="setB">B 组</button></div>
+<p class="muted">默认随机选组并打乱顺序。初次体验建议先看图，再看正片。回答只放在当前页内存里，关闭或刷新即清空。无需填写姓名、学号或联系方式。</p>
+<noscript>请在允许本地脚本的浏览器中打开。</noscript>
+</section>
+<section id="question" hidden>
+<div class="row"><span id="count" aria-live="polite"></span><span class="muted">可以写楼名、区域或你记得的叫法</span></div>
+<div id="track" aria-hidden="true"></div>
+<img id="photo" alt="待辨认的校园三维渲染图">
+<p id="error" hidden role="alert">这张图没有读到。请检查工程里的 renders 目录，再重新打开页面。</p>
+<div id="answer"><label for="reply">这是哪里？</label><input id="reply" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="100" placeholder="输入地点，按回车确认"></div>
+<div class="buttons"><button id="prev">上一张</button><button id="pass">没认出</button><button id="next" class="primary">下一张</button></div>
+</section>
+<section id="outcome" hidden>
+<div class="tag">FIELD NOTES</div>
+<h2 tabindex="-1" id="review">回到这些地方</h2>
+<p class="muted">点图片查看另一面，再点一次切回。可按自己的叫法逐项核对。认出所在片区、没有认出、尚未复核将分开记录。两组共用一座校园，重复作答会受到记忆影响。</p>
+<p id="summary" aria-live="polite"></p>
+<ol id="cards"></ol>
+<p class="muted">保存的 JSON 只包含组别、图片顺序、填写的地名和自评。请勿填写个人信息。页面不会上传或自动保存。自评只代表这一次体验。</p>
+<div class="buttons"><button id="save">保存本次记录</button><button id="repeat">另看一组</button><a href="../output/HDU-Through-the-Lens.html">回到看片页 ↗</a></div>
+</section>
+<footer><span>下沙校区三维重建　·　取景与几何含推断　·　© OpenStreetMap contributors</span><a href="../LICENSES.md">许可</a></footer>
+<!-- Paired for the same subject, not the same physical camera. No reference photos. -->
+<template id="bank">
+<article data-place="南门 · 长虹揽月" data-view="Gateway" data-clue="校门的红色桁架跨过车道，砖塔在一侧。"><img src="../renders/xiasha73/reverse/GateBack.png"><img src="../renders/xiasha73/reverse/GateSide.png"></article>
+<article data-place="图书馆" data-view="WinterLibrary" data-clue="从后方和侧面看主楼、退台和围合的低层裙楼。"><img src="../renders/xiasha73/reverse/LibrarySide.png"><img src="../renders/xiasha73/reverse/LibraryBack.png"></article>
+<article data-place="问鼎广场 · 三省问天" data-view="Square" data-clue="三柱、上方的圆环和下沉水池都在中轴线上。"><img src="../renders/xiasha73/reverse/Alley.png"><img src="../renders/xiasha73/reverse/DingNW.png"></article>
+<article data-place="体育馆" data-view="Gym" data-clue="圆形屋顶外沿有一圈向上伸出的构件。"><img src="../renders/xiasha73/reverse/GymBack.png"><img src="../renders/xiasha73/reverse/GymSide.png"></article>
+<article data-place="东教学区" data-view="EastNine" data-clue="东侧的红砖楼群和楼间的狭长院落。图中可见多栋教学楼，按片区辨认。"><img src="../renders/xiasha73/reverse/Faculties.png"><img src="../renders/xiasha73/reverse/East.png"></article>
+<article data-place="文一苑 · 宿舍区" data-view="Residence" data-clue="宿舍区有多排浅色板楼和较高的宿舍楼。外立面和屋面设备仍有简化。"><img src="../renders/xiasha73/reverse/DormHigh.png"><img src="../renders/xiasha73/reverse/Wenyi.png"></article>
+<article data-place="月雅湖" data-view="Lake" data-clue="红色门塔旁的水面。远眺和近水处的树冠遮挡很不一样。"><img src="../renders/xiasha73/reverse/LakeEast.png"><img src="../renders/xiasha73/sky-watch/edit/57896.png"></article>
+<article data-place="田径场" data-view="TrackBend" data-clue="弯道、内场和长看台。细部取自同一座运动场。"><img src="../renders/xiasha73/sky-watch/details/TrackBend.png"><img src="../renders/xiasha73/reverse/Stands.png"></article>
+<article data-place="文一苑 · 藤廊" data-view="VineInside" data-clue="折梁与白柱串起石凳。俯看时，两旁的树行遮住了大半条廊道。"><img src="../renders/xiasha73/sky-watch/details/VineGate.png"><img src="../renders/xiasha73/sky-watch/details/VineRows.png"></article>
+<article data-place="图书馆前 · 林下自习园" data-view="GardenReaders" data-clue="草地上分布着小径、树池和学习桌席。具体植栽与座次含推断。"><img src="../renders/xiasha73/sky-watch/details/GardenReaders.png"><img src="../renders/xiasha73/sky-watch/edit/56936.png"></article>
+<article data-place="教学区中轴 · 花园与浅渠" data-view="GardenBank" data-clue="中轴花坛两侧是浅渠，远处可以看见问鼎广场。"><img src="../renders/xiasha73/sky-watch/edit/56564.png"><img src="../renders/xiasha73/sky-watch/edit/56384.png"></article>
+<article data-place="学林街" data-view="frame-57206" data-clue="教学区与生活区之间的林荫路。四季镜头保留了同一条飞行路线。"><img src="../renders/xiasha73/sky-watch/edit/57206.png"><img src="../renders/xiasha73/sky-watch/edit/57338.png"></article>
+</template>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const source=[...$('bank').content.querySelectorAll('article')].map(el=>({
+  ...el.dataset, images:[...el.children].map(pic=>pic.getAttribute('src'))
+}));
+const labels=['待核对','认出地点','只认出片区','没认出'];
+let side,order,rows,now,ready=false,version=0;
+function begin(group){
+  side=group;
+  order=source.slice();
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  rows=order.map(()=>({answer:'',rating:0}));
+  $('intro').hidden=$('outcome').hidden=true;
+  $('cards').replaceChildren();
+  $('question').hidden=false;
+  $('track').replaceChildren(...rows.map(()=>document.createElement('i')));
+  show(0);
+}
+async function show(i){
+  const tick=++version;
+  now=i;
+  ready=false;
+  $('reply').value=rows[i].answer;
+  $('reply').disabled=$('pass').disabled=$('next').disabled=true;
+  $('error').hidden=true;
+  $('prev').disabled=i===0;
+  $('count').textContent=String(i+1).padStart(2,'0')+'　/　'+order.length;
+  $('next').textContent=i===order.length-1?'看答案':'下一张';
+  [...$('track').children].forEach((el,k)=>el.className=k<i?'done':k===i?'here':'');
+  $('photo').alt='第 '+(i+1)+' 处校园取景';
+  $('photo').src=order[i].images[side];
+  try{await $('photo').decode()}catch{
+    if(tick===version)$('error').hidden=false;
+    return;
+  }
+  if(tick!==version)return;
+  $('reply').disabled=$('pass').disabled=false;
+  ready=true;
+  allow();
+  $('photo').scrollIntoView({block:'nearest'});
+  if(matchMedia('(pointer:fine)').matches)$('reply').focus({preventScroll:true});
+}
+function allow(){$('next').disabled=!ready || !$('reply').value.trim()}
+function advance(skip){
+  if(!ready || (!skip && $('next').disabled))return;
+  ready=false;
+  rows[now]={answer:skip?'':$('reply').value.trim(),rating:skip?3:0};
+  if(now+1<order.length)show(now+1);
+  else finish();
+}
+function summary(){
+  const counts=labels.map((label,i)=>rows.filter(item=>item.rating===i).length);
+  $('summary').textContent=(side?'B':'A')+' 组　·　'+[1,2,3,0].map(i=>labels[i]+' '+counts[i]).join('　');
+}
+function textElement(tag,content,css){
+  const el=document.createElement(tag);
+  el.textContent=content;
+  if(css)el.className=css;
+  return el;
+}
+function finish(){
+  ++version;
+  $('question').hidden=true;
+  $('outcome').hidden=false;
+  $('cards').replaceChildren();
+  order.forEach((place,i)=>{
+    const card=document.createElement('li');
+    const toggle=document.createElement('button');
+    toggle.style.cssText='display:block;width:100%;padding:0;overflow:hidden';
+    const img=new Image();
+    img.src=place.images[side];
+    img.alt=place.place+'，点击切换角度';
+    toggle.setAttribute('aria-pressed','false');
+    toggle.onclick=()=>{
+      const flip=img.getAttribute('src')===place.images[side];
+      toggle.setAttribute('aria-pressed',String(flip));
+      img.src=place.images[flip?1-side:side];
+      img.alt=place.place+(flip?'，另一面':'，原角度');
+    };
+    toggle.append(img);
+    const link=textElement('a','到附近漫游 ↗');
+    link.href='../output/HDU-walk-xiasha73.html#'+place.view;
+    link.target='_blank';
+    link.rel='noopener';
+    const selector=document.createElement('select');
+    selector.setAttribute('aria-label',place.place+' 的自评');
+    labels.forEach((l,n)=>selector.add(new Option(l,n)));
+    selector.selectedIndex=rows[i].rating;
+    selector.onchange=()=>{rows[i].rating=selector.selectedIndex;summary()};
+    card.append(toggle,textElement('h3',(i+1)+'　'+place.place),
+      textElement('p',rows[i].answer?'你写的是「'+rows[i].answer+'」':'未填写','given'),
+      textElement('p',place.clue),link,selector);
+    $('cards').append(card);
+  });
+  summary();
+  $('review').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+$('reply').oninput=allow;
+$('reply').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing&&!e.repeat){
+    e.preventDefault();
+    advance(false);
+  }
+};
+$('prev').onclick=()=>{
+  if(now>0){
+    rows[now].answer=$('reply').value.trim();
+    show(now-1);
+  }
+};
+$('next').onclick=()=>advance(false);
+$('pass').onclick=()=>advance(true);
+$('choose').onclick=()=>{$('sets').hidden=!$('sets').hidden};
+$('start').onclick=()=>begin(Math.random()<.5?0:1);
+$('setA').onclick=()=>begin(0);
+$('setB').onclick=()=>begin(1);
+$('repeat').onclick=()=>{
+  if(confirm('将清空本次记录。已保存好需要的内容吗？'))begin(1-side);
+};
+$('save').onclick=()=>{
+  const group=side?'B':'A';
+  const answers=rows.map((r,i)=>({
+    view:order[i].view, image:order[i].images[side].split('/').pop(),
+    place:order[i].place, response:r.answer, assessment:labels[r.rating]
+  }));
+  const body=JSON.stringify({edition:'xiasha73',group,answers},null,2)+'\n';
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));
+  link.download='HDU-views-'+group+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+};
+</script>
+</body>
+</html>

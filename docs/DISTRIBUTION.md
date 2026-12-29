@@ -1,0 +1,29 @@
+# 获取与恢复
+
+[HDU Through the Lens](https://github.com/WuHuanHere/HDU-Through-the-Lens) 为非官方三维研究。公开版包含源码、技术档案、通用组件、经核验的校园场景、离线漫游、影片、音轨和封面。成片不含地理数据库附件。校园模型及漫游保留可辨认的建筑布局、标识和模型空间信息。
+
+## 选用合适的文件
+
+| 目标 | 需要的文件 |
+| --- | --- |
+| 观看影片 | 下载所选 MP4，并保留同版 CREDITS.txt。主片为 24 fps。标有 3840 的版本或片段可单独观看。 |
+| 在网页里走进校园 | 将 HDU-walk-xiasha76.html 完整下载到本地，用桌面浏览器打开。无需启动服务器。空格接管机位，鼠标转向，WASD 移动，F 切换步行与飞行。 |
+| 在 Blender 里修改 | 建议 Blender 5.3.1。选择 xiasha76.blend 或 xiasha76-explore.blend。保持 scenes 与 audio、output 同级。母版可单独看模型。声音、剪辑和放映室的外部文件需要分别恢复。 |
+| 继续剪辑 | 在明确对应的版本中使用 MP4 剪辑文件，恢复相关 MP4、WAV 与署名。文件名含 frames 的逐帧版须自备同版原帧。 |
+| 研究生成器 | 参考 BUILD.md、EXPLORE.md、SOURCES.md、LICENSES.md。基于底图重建全校还需要具备相应权利的输入、投影和校准文件。 |
+| 复用通用组件 | 打开 assets/library/Courtyard-03.blend。自制网格、分轨与第三方 CC0 材质的重建步骤见 COURTYARD.md。 |
+
+## 版本与范围
+
+* 公开仓库与本机制作库分别维护。生成记录、校验值和老版说明保留制作时的背景。下载范围由当前主页、发布清单和本页确定。制作文档中指向本机帧、私有数据或参考素材的路径只用于追溯。
+* 单独的地理数据库、楼栋清单、校准和复核记录在私有仓库维护。受限来源原包、实拍和私人对照、密钥、网络缓存、用户改过的场景、生产帧和批次缓存均不上传。公开的算法、来源引用、模型坐标和必要的署名仍保留。
+* 场景的发布副本使用 Blender 相对路径。发布时只重写已知的固定长度路径字段，保留其余块的解压内容。制作机原件与发布副本分别记录 SHA-256。工程中绑定原件摘要的生产与补拍脚本需要相应原件。请保留完整验证，避免混用机位、版本和缓存。
+* 建筑立面、教学区后侧、校外楼群高度、植被、人物与天气包含估计和艺术化补充。详见 TODO.md。模型不用于导航或测量。公开可下载不代表已获得校方背书、审图号或商用许可。
+
+## 署名
+
+© OpenStreetMap contributors · [ODbL 1.0](https://www.openstreetmap.org/copyright)。OSM 提取、筛选、修整、投影及再生成方法见 SOURCES.md 和 scripts/。3D-GloBFP、CNBH、CMAB、字体、人物和其他素材按 LICENSES.md 各自条款使用。影片与配乐请保留各版署名及改编说明。
+
+'Born Of The Sky' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+
+[原作](https://www.scottbuckley.com.au/library/born-of-the-sky/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。用于《逐光》相关版本，经过剪辑、交叉淡化、音量调整及混音。其他音轨按对应制作记录分别标识。

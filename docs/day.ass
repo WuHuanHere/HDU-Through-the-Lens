@@ -1,0 +1,21 @@
+[Script Info]
+Title: HDU Through the Lens
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: English,Noto Serif Display,107,&H00E3F2FE,&H00FFFFFF,&H80808487,&H8016222B,0,0,0,0,100,100,0,0,1,0,2,7,0,0,0,1
+Style: Caption,Noto Serif CJK SC,41,&H00E7F4FB,&H00FFFFFF,&HB0131011,&H8016222B,0,0,0,0,100,100,8,0,1,0,1,7,0,0,0,1
+Style: Credit,Noto Sans,29,&H00E3ECEF,&H00FFFFFF,&HA0131011,&H9012100C,0,0,0,0,100,100,1,0,1,1,1,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.27,0:00:03.82,English,,0,0,0,,{\pos(106,107)\fs92\fsp0.2\fad(610,480)\shad0\1c&H352113&}HDU {\i1}Through{\i0} the Lens
+Dialogue: 1,0:00:00.58,0:00:03.78,Caption,,0,0,0,,{\pos(112,231)\fs36\fad(510,470)\fsp5\shad0\1c&H442F16&}杭州电子科技大学　下沙校区
+Dialogue: 1,0:00:59.58,0:01:03.62,Caption,,0,0,0,,{\pos(117,111)\fad(570,525)\fsp4\fs44}数字杭电　下沙校园
+Dialogue: 2,0:00:59.76,0:01:03.62,Caption,,0,0,0,,{\pos(118,183)\fad(500,515)\fs30\fsp3}三维重建研究　·　原创配乐《湖面的一天》
+Dialogue: 2,0:00:59.74,0:01:03.63,Credit,,0,0,0,,{\pos(117,908)\fad(450,440)\fs26\fsp0.3}© OpenStreetMap contributors   ·   openstreetmap.org/copyright
+Dialogue: 2,0:00:59.74,0:01:03.63,Credit,,0,0,0,,{\pos(117,949)\fad(450,440)\fs26\fsp0.3}Heights adapted from Che et al.   ·   3D-GloBFP   ·   CC BY 4.0   ·   doi.org/10.6084/m9.figshare.28906499.v3

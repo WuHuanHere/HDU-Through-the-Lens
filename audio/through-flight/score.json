@@ -1,0 +1,13 @@
+{
+  "name": "HDU FPV Pulse",
+  "bpm": 120,
+  "duration_s": 96.0,
+  "sample_rate": 48000,
+  "stems": {
+    "beat": "b1daea5d1e494042a6521b3edc85e835fc7574b219a467584767c8c38149d79f",
+    "bass": "403e9808c3ba1434b386a68ca687f5edd38908314494dca7e092fd49cbe22b8d",
+    "synth": "33421e24e2f54cc97d43f0e519183bbce3bf06c891abe3f0f27f4abf7eb84891",
+    "foley": "96bd5de94a1d966a6136a5234b8b721e97a969f42c3ecb201787ab87900354bb",
+    "master": "232959b2b87f6f4cd1133644f80f147a25df1e95dc8c39b829245ca162e898f8"
+  }
+}

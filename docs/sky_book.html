@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>逐光 · HDU Through the Lens / @VERSION@</title>
+<style>
+@STYLE@
+:root{--bg:#f5f3ed;--ink:#172e32;--dim:#526260;--rust:#9c3824;--rule:#c4ccc5;--deep:#10272d;--flash:#ffb180;--serif:"Noto Serif CJK SC","Songti SC","STSong",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.8}
+h1,h2,h3,p,figure,aside,article{margin:0}
+h1,h2,h3{line-height:1.34;letter-spacing:.015em;text-wrap:balance;font-family:var(--serif);font-weight:600}
+h1{font-size:clamp(3.6rem,7.2vw,7.2rem);line-height:1.15;letter-spacing:.09em}
+h2{font-size:clamp(1.65rem,3vw,2.7rem);margin:.24em 0 .78em}
+h3{font-size:clamp(1.12rem,1.85vw,1.55rem);margin-bottom:.45em}
+p{max-width:47em;margin:.6em 0 1em}
+a{color:var(--rust);text-underline-offset:5px;text-decoration-thickness:1px}
+button,select,input{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #c55632;outline-offset:3px}
+button{background:none;border:0;padding:0}
+img,video{display:block;width:100%;height:auto}
+figure{min-width:0}
+header,main,footer{display:block}
+.wrap{max-width:1472px;width:90%;margin:0 auto}
+header{background:var(--deep);color:#f7efe1;padding:1.15rem 0 2.7rem}
+header a{color:#fee3ce}
+#mast{display:flex;justify-content:space-between;align-items:center;padding-bottom:.9rem;border-bottom:1px solid #53656a;gap:1.1rem;flex-wrap:wrap}
+#mast strong{font-family:Georgia,serif;font-weight:normal;letter-spacing:.045em;font-size:1.2rem}
+#mast small,.tag,.meta,.tagline,.headnote,figcaption,.return{font-size:.8rem;font-variant-numeric:tabular-nums;letter-spacing:.055em}
+.tag{font-weight:650;color:var(--rust);letter-spacing:.11em}
+.tagline{color:var(--flash)}
+.title{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:4.5vw;padding:2.7rem 0 2rem}
+.title p{line-height:1.63;margin:0;font-size:clamp(.95rem,1.35vw,1.2rem);max-width:37em}
+.title .tagline{margin-bottom:.45em}
+#front{border-radius:2px}
+header nav,.shelf,.actions,.filmcontrols{display:flex;gap:.75rem 1.8rem;flex-wrap:wrap;align-items:center}
+header nav{margin-top:1.4rem}
+header nav a,.shelf a,article nav a,.return{font-size:.9rem;text-decoration:none}
+header nav a:hover,.shelf a:hover,.return:hover,article nav a:hover{text-decoration:underline}
+.headnote{color:#d3d8d3;margin-right:auto}
+.shelf{position:sticky;top:0;background:var(--bg);z-index:20;border-bottom:1px solid var(--rule);padding:.78rem 0;justify-content:space-between;line-height:1.5}
+.shelf a{color:var(--ink)}
+.shelf a:first-child{font-weight:650;color:var(--rust)}
+main>article{border-bottom:1px solid var(--rule);padding:clamp(2.8rem,6vw,5.8rem) 0}
+[id]{scroll-margin-top:5.4rem}
+.intro{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:4vw;margin-bottom:1.95rem}
+.intro p{margin:0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2vw;align-items:start}
+.split.text{gap:4vw;margin-top:2rem}
+.split.text p{max-width:43em}
+.planbox{position:relative;background:#e2e8e3;overflow:hidden}
+.plan{display:block;width:100%;max-height:640px}
+.plan text{font-size:23px;fill:var(--ink)}
+.lane{fill:none;stroke:#c9cec3;stroke-width:2;stroke-linecap:round}
+.parcel{fill:#f1f0e9;fill-rule:evenodd;stroke:#9caea3;stroke-width:2}
+.pond{fill:#aecdd0}
+.building{fill-rule:evenodd;fill:#bec4b9;stroke:#768781;stroke-width:1.1;cursor:pointer}
+.basis-type,[data-kind=type]{--key:#c0c5b8}
+.basis-photo,[data-kind=photo]{--key:#659d9b}
+.basis-levels,[data-kind=levels]{--key:#8685b8}
+.basis-group,[data-kind=group]{--key:#ce975e}
+.basis-plan,[data-kind=plan]{--key:#e6c770}
+.planbox.evidence .building{fill:var(--key)}
+.planbox .building:is(:hover,.active){fill:#f7bf91;stroke:var(--rust);stroke-width:3.8}
+.planbox.evidence :is(.path,.eastwalk,.westwalk){display:none}
+.planmodes{display:flex;gap:1em;flex-wrap:wrap;align-items:center;margin-bottom:.7em}
+.planmodes button{font-size:.95em;border-bottom:2px solid transparent;padding:.3em 0}
+.planmodes button:is(:hover,[aria-pressed=true]){border-color:var(--rust);color:var(--rust)}
+.planmodes button[aria-pressed=true]{font-weight:650}
+#basis{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;font-size:.8rem;align-items:center;margin-top:.8em}
+#basis span:before{content:"";display:inline-block;vertical-align:middle;background:var(--key);height:.84em;width:.84em;margin-right:.44em;border:1px solid #26343260}
+.legendplan[hidden],#basis[hidden]{display:none}
+#record{font-size:.87rem;border-top:1px solid var(--rule);padding:.7rem 0;overflow-wrap:anywhere}
+#record summary{font-size:.85rem}
+#record p{margin:.45em 0}
+#record strong{font-weight:600}
+#ledgerRaw dl{display:grid;grid-template-columns:auto 1fr;gap:.5em .85rem;margin:0 0 .8em}
+#ledgerRaw dd{margin:0;font-variant-numeric:tabular-nums;color:var(--dim)}
+#linked{font-size:.84rem}
+#linked a{display:inline-block;min-height:2.1em;margin-right:1.1rem}
+.backToPlan{display:inline-block;margin-top:.6rem;font-size:.85rem}
+#buildingInfo{min-width:0}
+#buildingInfo h3{font-size:clamp(1.2rem,2.1vw,1.75rem)}
+#buildingInfo #record{padding-top:.65em}
+#buildingInfo #lookup{margin:.9em 0 1.1em;min-height:0}
+#buildingInfo #ledgerRaw{margin:.9em 0}
+#buildingInfo #relatedFigure{margin:.9rem 0}
+#relatedFigure img{object-fit:contain;max-height:clamp(185px,27vh,280px);background:#e4e6dd}
+#relatedFigure a{display:block;text-decoration:none}
+#relatedFigure a:hover figcaption{color:var(--rust);text-decoration:underline}
+#relatedFigure[hidden],#shotList[hidden],#buildingInfo[hidden]{display:none}
+.eastwalk,.westwalk,.path path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.eastwalk{stroke:#1d7977;stroke-width:5}
+.westwalk{stroke:#714d9d;stroke-width:4;stroke-dasharray:9 7}
+.path{display:none;pointer-events:none}
+.path.active{display:block}
+.path path{stroke:#c43718;stroke-width:8}
+.path circle{fill:#c43718;stroke:white;stroke-width:2}
+.inset{position:absolute;right:2.5%;bottom:2.5%;width:16%;background:#f6f4ef;border:1px solid #afbab1}
+.inset svg{display:block;width:100%}
+.inset small{display:block;font-size:clamp(.52rem,.8vw,.73rem);text-align:center;line-height:1.45;padding:.32rem 0}
+#lookup{min-height:3rem}
+#blocks{font:inherit;font-size:.86rem;display:block;width:100%;min-width:0;max-width:100%;padding:.5em;border:1px solid var(--rule);color:var(--ink);background:transparent;margin-top:.7em}
+#lookup,figcaption,.meta,.fine{color:var(--dim);font-size:.84rem;line-height:1.68;margin-top:.6rem}
+.cameraID{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.cameraID button{font-size:.81rem;color:var(--rust);text-decoration:underline;text-underline-offset:.22em;min-height:2.5em}
+.cameraID strong{user-select:all;font-weight:normal}
+.legendplan{display:flex;flex-wrap:wrap;gap:.45em 1.25em;margin-top:.55rem;font-size:.82rem}
+.legendplan span:before{content:"";width:1.6em;height:.24em;background:currentColor;display:inline-block;vertical-align:middle;margin-right:.5em}
+.legendplan span:nth-child(1){color:#b2331e}.legendplan span:nth-child(2){color:#1d7977}.legendplan span:nth-child(3){color:#714d9d}
+#tabs{display:flex;flex-direction:column;max-height:640px;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--rule)}
+#tabs button{display:grid;grid-template-columns:5.5em 1fr 2.9em;border-bottom:1px solid var(--rule);text-align:left;align-items:center;padding:.64rem .68rem;line-height:1.65}
+#tabs button:hover{background:#e7e6df}
+#tabs button[aria-pressed=true]{background:var(--deep);color:#f8f5ea}
+#tabs i,#tabs b{font-style:normal;font-size:.79rem;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+#tabs i{opacity:.83}#tabs b{text-align:right}
+#tabs button[aria-pressed=true] b{color:var(--flash)}
+#tabs button:focus-visible{outline-offset:-3px}
+#current{border-top:1px solid var(--rule);margin-top:1.25rem;padding-top:1.5rem}
+.triptych,.four{display:grid;gap:1.5rem 1.1vw}
+.triptych{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shotNote{margin:1rem 0;padding:.75rem 1rem;font-size:.95rem;overflow-wrap:anywhere}
+.shotNote summary{font-weight:600}
+.shotNote p{max-width:64em}
+.shotNote[open],#angles[open]{background:#edece4}
+.fieldPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1vw;margin:1rem 0}
+.fieldPair img{aspect-ratio:16/9;object-fit:contain}
+.evidenceLinks{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem 1.8rem;font-size:.88rem}
+#angles .four{margin:1.25rem 0}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-block:1.9rem}
+.shot img,.four img,.split figure img{aspect-ratio:16/9;object-fit:contain;background:#10272d}
+#film{max-height:76vh;background:black;margin-top:1.8rem;aspect-ratio:16/9}
+#playback:not(.open) video{display:none}
+.filmview.follow{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(242px,1fr);gap:1.5em;align-items:center;margin-top:1.5rem}
+.filmview.follow video{margin-top:0}
+#cameraSide{min-width:0;line-height:1.6;font-size:.87rem}
+#cameraSide svg,#walkPlan{display:block;width:100%;background:#e2e8e3}
+#cameraSide svg{max-height:37vh;margin-bottom:.8em}
+#cameraSide :is(b,small){display:block}
+#cameraSide small{font:inherit;color:var(--dim);font-variant-numeric:tabular-nums}
+#cameraSide button,.numberCopy button,.recorded button,#returnFilm{color:var(--rust);text-decoration:underline;text-underline-offset:4px;padding:.34em 0}
+#liveRoute{fill:none;stroke:var(--rust);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+#plane{color:var(--rust)}
+#traceToggle[aria-pressed=true]{background:var(--deep);color:var(--bg)}
+#onFoot{margin:2.2rem 0;--trail:#0c706c}
+#onFoot.west{--trail:#694792}
+#onFoot[hidden],#cameraSide[hidden],.recorded img[hidden]{display:none}
+#walkPlan{max-height:570px;cursor:crosshair}
+#walkPlan use{pointer-events:none}
+#trailLine{fill:none;stroke:var(--trail);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+#onFoot :is(#walker,#fromAir){color:var(--trail)}
+#fromAir{fill:#bd3d1f;stroke:white;stroke-width:3}
+#walkPad{min-width:0;line-height:1.58;font-size:.94rem}
+#walkPad p{margin:.5em 0}
+#walkPad .planmodes{font-size:1.05rem;gap:.25em 1.25em}
+#walkPad .planmodes button[aria-pressed=true]{color:var(--trail);border-color:var(--trail)}
+#walkPad select{display:block;max-width:100%;padding:.45em .6em;border:1px solid var(--rule);background:transparent;font-size:.91em}
+#walkPad input{width:100%;height:31px;margin:.2em 0;accent-color:var(--trail)}
+.numberCopy{font-variant-numeric:tabular-nums}
+.numberCopy strong{user-select:all}
+#walkPad .numberCopy strong{font-family:Georgia,serif;color:var(--trail);font-size:1.65rem;font-weight:400}
+#offset,#direction{font-variant-numeric:tabular-nums}
+#crossing{border-left:3px solid var(--rust);padding-left:.75rem}
+.recorded{margin-top:1em}
+.recorded img{width:100%;height:auto;max-height:280px;object-fit:contain;background:var(--deep)}
+.recorded figcaption{margin-top:.15em}
+.recorded button{text-align:left}
+#roadHint{font-size:.86rem;color:var(--dim)}
+#seek{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.92rem}
+#seek input,#seek button{background:transparent;color:inherit;min-height:40px;border:1px solid var(--rule);padding:.3rem .7rem;font:inherit}
+#seek input{max-width:7em;background:var(--bg);font-variant-numeric:tabular-nums}
+#seek button:hover{color:white;background:var(--rust)}
+#walkFromFrame{padding:.45rem .65rem;color:var(--rust);text-underline-offset:.2em}
+#walkFromFrame:hover,#walkFromFrame:focus-visible{background:var(--deep);color:white}
+.framejump{font:inherit;padding:.36rem .25rem;color:var(--rust);background:none;border:0;text-decoration:underline;text-underline-offset:.18rem}
+.framejump:hover,.framejump:focus-visible{background:var(--rust);color:white}
+.filmcontrols{margin:1rem 0}
+.filmcontrols button,.actions a{border:1px solid var(--ink);font-size:.9rem;line-height:1.5;text-decoration:none;padding:.6em 1.25em;color:var(--ink);border-radius:2px}
+.filmcontrols button:first-child,.actions a:first-child{background:var(--deep);color:var(--bg)}
+.filmcontrols button:hover,.actions a:hover{color:white;background:var(--rust);border-color:var(--rust)}
+.tourhint{margin-top:1.65rem}
+.visits{margin:1.2rem 0 1.65rem}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2em 0}
+.numbers div{border-top:1px solid var(--rule);padding:.9rem 0}
+.numbers b{display:block;font:400 clamp(1.45rem,2.55vw,2.5rem) Georgia,serif;margin-bottom:.3em}
+.numbers span{font-size:.85rem;color:var(--dim)}
+.showcase{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:3vw;margin:2.5rem 0}
+.showcase figure{min-width:0}
+#weather{margin-bottom:0}
+#calibration>p{max-width:65em}
+.studies>section{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(285px,1fr);gap:3.5vw;border-top:1px solid var(--rule);align-items:center}
+.studies>section:target{border-top-color:var(--rust)}
+article.studies section h2{font-size:clamp(1.26rem,1.95vw,1.8rem)}
+.studies aside p{font-size:.94rem}
+.studies small{line-height:1.65;margin:1rem 0;color:var(--dim)}
+.studies .compare{background:var(--deep)}
+.studies input.dots{margin:0 .5rem .8rem .1rem;accent-color:var(--rust)}
+.studies label,.studies .legend{font-size:.82rem}
+.stats{flex-wrap:wrap;gap:.9em 1.8em}
+.studies aside{min-width:0}
+.measure{grid-column:1/-1;margin:.1rem 0;font-size:.83rem;min-width:0}
+.measure div{overflow:auto;max-height:25rem}
+.measure table{font-variant-numeric:tabular-nums;text-align:left;width:100%;border-collapse:collapse;white-space:nowrap}
+.measure th,.measure td{padding:.38rem .76rem;border-bottom:1px solid var(--rule);font-weight:400}
+.measure thead{position:sticky;top:0;background:var(--deep);color:var(--bg)}
+.measure .early{color:var(--rust);background:#f9e9dc}
+.studies code,footer code{overflow-wrap:anywhere}
+details{border:1px solid var(--rule);border-radius:2px;padding:.6em 1em;margin:1.7em 0}
+summary{cursor:pointer;color:var(--rust)}
+.studies nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem 1.5rem;margin:1rem auto}
+.studies nav a{color:var(--ink);line-height:1.5;padding:.26em}
+.studies nav a:hover{color:var(--rust)}
+#camera-index{scroll-margin-top:6rem}
+#locate{font:inherit;display:block;width:100%;max-width:36em;padding:.45em .68em;border:1px solid var(--rule);background:transparent}
+#returntop{position:fixed;bottom:1rem;right:.5rem;z-index:9;background:var(--deep);color:#fff;text-decoration:none;width:2.1rem;height:2.1rem;text-align:center;border-radius:50%;line-height:2.1rem}
+footer{background:var(--deep);color:#faf5e9;padding:3.4rem 0;font-size:.85rem}
+footer p{max-width:76em}footer a{color:#ffcaab}
+footer details{font-size:.8rem}footer summary{color:#ffcaab}
+footer pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:930px){
+.filmview.follow{grid-template-columns:minmax(0,2fr) minmax(200px,1fr);gap:1rem}
+#cameraSide svg{max-height:24vh}
+.shelf{gap:.4rem .7rem;white-space:nowrap}
+.shelf a{font-size:.82rem}
+#tabs{max-height:440px}
+.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.studies nav{grid-template-columns:repeat(2,1fr)}
+.studies>section{grid-template-columns:minmax(0,1fr) minmax(265px,1fr);gap:3vw}
+.title{align-items:center}
+#tabs button{font-size:.85rem;grid-template-columns:5.1em 1fr 2.4em}
+}
+@media(max-width:690px){
+.filmview.follow{display:block}
+.filmview.follow #cameraSide{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:1rem;margin:.8rem 0}
+#cameraSide svg{grid-row:1/5;align-self:center;margin:0}
+#walkPlan{max-height:42vh}
+#onFoot.split{gap:.8rem}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:.4rem 0;text-align:center}
+.shelf a{padding:.32rem .05rem}
+.intro,.split,.showcase,.title,.studies>section{grid-template-columns:1fr;gap:1.4rem}
+.title{padding:1.8rem 0}
+.studies nav{grid-template-columns:1fr}
+#mast{gap:.2rem}
+.plan{max-height:48vh}
+#tabs{max-height:32vh}
+.triptych,.fieldPair{grid-template-columns:1fr;gap:1rem}
+.four{gap:.85rem}
+figcaption{font-size:.78rem}
+.numbers{grid-template-columns:repeat(2,1fr);margin:1rem 0;gap:.4em}
+header nav,.filmcontrols,.actions{gap:.55rem 1.05rem}
+header nav .headnote{width:100%}
+#lookup{min-height:4rem}
+#returntop{opacity:.85;right:.15rem;width:1.8rem;height:1.8rem;line-height:1.75rem}
+}
+@media print{
+.shelf,#playback,#tabs,.actions,header nav,#returntop,input,#camera-index,details{display:none}
+.shot[hidden]{display:block}
+.shot,.studies>section,figure{break-inside:avoid}
+header,footer,body{background:white;color:black}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div id="mast"><strong>HDU Through the Lens</strong><small>@TYPE@　/　@VERSION@</small></div>
+<div class="title"><h1>逐光</h1><div><div class="tagline">杭州电子科技大学　/　下沙校区</div>
+<p>清晨从南门入校。@JOURNEY@回到月雅湖时，塔和灯已经落进水里。</p></div></div>
+<img id="front" src="@HERO@" alt="从三维校园重新取景的蓝调时刻" width="1920" height="1080">
+<nav aria-label="本地交付"><span class="headnote">@EXPORT@</span>@LINKS@@TOUR@</nav>
+</div></header>
+<main class="wrap">
+<nav class="shelf" aria-label="章节"><a href="#edit">看分镜</a><a href="#walk">进校园</a><a href="#seasons">四季</a><a href="#run">越肩</a><a href="#light">光影</a><a href="#reference">实拍核对</a><a href="#camera-index">机位索引</a><a href="#limits">资料与误差</a></nav>
+<article id="edit">
+<div class="intro"><div><div class="tag">01　/　剪辑与路线</div><h2>二十一镜，一座校园</h2></div>
+<p>选一镜，在平面图中跟随红线。圆点是这次飞行的终点。主图以南门为起点，北边是文一苑，东侧研究生区在右下角单列。切换到「高度依据」，点按楼体或选楼名，查阅层数、高度和相关取景。</p></div>
+<div class="split">
+<div>
+<div class="planmodes" id="campusmap" role="group" aria-label="地图显示">
+<button id="showRoute" type="button" aria-pressed="true">镜头与步行路线</button>
+<button id="showBasis" type="button" aria-pressed="false">高度依据</button>
+</div>
+<div class="planbox">@PLAN@</div>
+<div class="legendplan"><span>当前镜头</span><span>东线漫游</span><span>西线漫游</span></div>
+<div id="basis" hidden>@BASIS@</div>
+<select id="blocks" aria-label="按名称查找建筑和轮廓"><option value="">查找建筑与连廊 · 94 个轮廓</option></select>
+<div id="readout">
+<div id="lookup" aria-live="polite">本地三维场景示意图　·　© OpenStreetMap contributors，ODbL 1.0。建筑形状含修订和推断，仅供检查模型。</div>
+<div id="record" hidden>
+<strong id="basisLabel"></strong>
+<p id="basisMeaning"></p>
+<figure id="relatedFigure" hidden><a id="relatedLink" href="#camera-index"><figcaption id="relatedCaption"></figcaption></a></figure>
+<details id="ledgerRaw"><summary>台账原文与资料编号</summary>
+<dl><dt>高度依据</dt><dd id="method"></dd><dt>资料编号</dt><dd id="sources"></dd>
+<dt>轮廓面积</dt><dd id="areas"></dd><dt>轮廓修订</dt><dd id="shape"></dd></dl>
+<p class="fine">高度为主檐口、女儿墙或特定构件的模型参数。层数可含基座和局部退台。面积指制模前的平面输入。资料编号对应本地台账与研究记录。</p>
+<a href="../data/metadata/buildings-@VERSION@.csv">查整表</a>　<a href="../SOURCES.md">资料与限制</a></details>
+<div id="linked"></div>
+</div>
+</div>
+</div>
+<div id="buildingInfo" hidden>
+<h3 id="recordTitle">点击楼体查看记录</h3>
+<div id="recordSlot"></div>
+<p class="fine">这里按主要依据分类。部分楼栋结合多种来源，颜色不代表精度。点按固定楼体，点击空白区域取消选择。返回「镜头与步行路线」可以继续看片。</p>
+</div>
+<div id="shotList">
+<div id="tabs" aria-label="分镜列表">@TABS@</div>
+<p class="fine">每拍 12 帧。左侧为片内时间，分镜下方列出 Blender 帧号。距离按相机轨迹逐帧求和。</p>
+</div></div>
+<div id="current" aria-live="polite">@FRAMES@</div>
+<p class="fine">分镜中的实拍提供地点、形态或植被参考，拍摄年代和方向各有不同。要核对相同角度的比例，请看<a href="#reference">实拍配准机位</a>。</p>
+<div id="playback">@PLAY@</div>
+<p>原曲每分钟 120 拍。开场用长线接近门塔，穿楼时让柱子划过画面，在图书馆前稍作停留。第 56 秒接到后半段乐句，运动场留出十秒连续动作，最后二十秒把速度交还给水面和灯光。</p>
+</article>
+<article id="walk"><div class="intro"><div><div class="tag">02　/　建筑与漫游</div><h2>从镜头背后再走一遍</h2></div>
+<p>三维场景以米为单位，向东为 X，向北为 Y。教学区、文一苑和东侧研究生区共有 94 个校内建筑轮廓。校门、雕塑等单独建模。校外 1,347 个近景轮廓主要用于判断尺度和天际线。</p></div>
+<div class="actions"><a href="../scenes/@VERSION@-explore.blend">打开漫游版</a><a href="../scenes/@VERSION@.blend">打开母版</a><a href="../data/metadata/buildings-@VERSION@.csv">建筑清单</a><a href="../docs/BUILD.md">重建说明</a></div>
+<section class="split" id="onFoot" hidden aria-label="在东线与西线中选择步行位置">
+<svg id="walkPlan" viewBox="-457 -940 955 1090" role="img" aria-label="从南门沿选定路线步行，箭头表示当前朝向。上北下南">
+<defs><g id="pointerSymbol" stroke="white" stroke-width="4" stroke-linejoin="round">
+<path d="M0 -49L18 -15L0 -21L-18 -15Z" fill="currentColor"/><circle r="13" fill="currentColor"/></g></defs>
+<use href="#campusGround"/><path id="trailLine"/>
+<g fill="none" stroke="currentColor" stroke-width="3"><path d="M316 -830v-46m-9 14 9-17 9 17M318 -767h100m-100 -6v12m100 -12v12"/></g>
+<g fill="currentColor" font-size="24"><text x="306" y="-894">北</text><text x="333" y="-779">100 m</text></g>
+<circle id="fromAir" r="10" visibility="hidden"/><use id="walker" href="#pointerSymbol"/></svg>
+<div id="walkPad">
+<div class="planmodes" role="group" aria-label="选择步行路线">
+<button type="button" id="chooseEast" aria-pressed="true">东线 · 走到文一苑</button>
+<button type="button" id="chooseWest" aria-pressed="false">西线 · 走到田径场</button></div>
+<div id="crossing" hidden><span id="fromShot"></span>　<button type="button" id="returnFilm">回到看片位置 ↑</button></div>
+<label for="walkFrame" id="offset"></label>　<span id="direction"></span>
+<input type="range" id="walkFrame" step="1" aria-describedby="roadHint">
+<div class="numberCopy"><strong id="walkNumber"></strong> 帧　<button type="button" id="copyWalk">复制帧号</button></div>
+<select id="routeStops" aria-label="跳到步行取景点"></select>
+<p id="roadHint">点地图或拖动进度条选位置。把帧号粘贴到 Blender 漫游版 HDU 面板的搜索框，选择「在此帧自由观察」。方向箭头按视线转动。</p>
+<figure class="recorded">@TRAILVIEWS@<figcaption><button type="button" id="snapShot"></button></figcaption></figure>
+</div>
+</section>
+<div class="numbers"><div><b>@MESH@</b><span>独立网格</span></div><div><b>@INSTANCES@</b><span>网格对象</span></div><div><b>@VERTS@</b><span>独立网格顶点</span></div><div><b>@MATS@</b><span>材质</span></div></div>
+<div class="split">@CAMPUS@</div>
+@STUDY@
+<div class="split text"><div><h3>走读与自习</h3><p>东线从 1101 到 @EASTEND@ 帧，约 @WALK@ 米。西线从 26001 到 @WESTEND@ 帧，约 @WEST@ 米。两条路线共用校园和部分道路，沿路有 @STUDENTS@ 名背包学生。路面的坡度、树位、学生行程与动作均含推断。</p></div>
+<div><h3>离开摄影机</h3><p>运行 <code>scripts/open.sh</code>，从侧栏切换剪辑、季节、天气和书签。小键盘 0 退出镜头，按 Shift 与重音符键进入步行模式。漫游版自带相机和声音，编辑前建议另存一份。</p></div></div>
+<div class="split">@OPPOSITE@</div>
+<div class="split text"><div><h3>同一扇窗的里外</h3><p>信义楼南翼有 66 组窗洞、218 格玻璃和 32 扇上悬气窗。沿玻璃面中心穿过窗洞，检查砖墙、玻璃与后壁的先后关系。浅室内用于建立玻璃后的进深。家具、窗帘和开窗状态均为推断。</p></div>
+<div><h3>可信度的边界</h3><p>九至十二教的楼体、连桥和楼梯有航拍及照片约束，庭院下的种植、车位和护栏依据较少。图书馆前的林下座位和文一苑的树列保留可调整的摆放，便于用新实拍修订。</p></div></div>
+<div class="split">@WINDOWS@</div>
+</article>
+<article id="seasons"><div class="intro"><div><div class="tag">03　/　@PASSAGE@</div><h2>八秒走过四季</h2></div>
+<p>@TRANSIT@</p></div>
+<div class="four">@CALENDAR@</div>
+@SNOW@
+<div class="showcase"><figure><img loading="lazy" width="1440" height="810" src="@WINTERLIB@" alt="独立机位的冬季图书馆"><figcaption>冬日图书馆　/　同一季节状态下另取的角度</figcaption></figure>
+<div><h3>雪留在哪里</h3><p>@CROWN@</p><p class="fine">@SCOPE@</p></div></div>
+<div class="split">@WINTER@</div>
+</article>
+<article id="run"><div class="intro"><div><div class="tag">04　/　田径场</div><h2>入弯，起跑，越肩</h2></div>
+<p>第 66 秒入弯，第 70.5 秒蹬地，沿运动员的肩侧驶出，直到第 76 秒才切到湖面。下列画面取自同一个连续镜头。近肩时相机和肩部采样点的最小距离约 @SHOULDER@ 米。</p></div>
+<div class="four">@RACE@</div>
+@MARKS@
+<div class="split">@TRACK@</div>
+<div class="split text"><div><h3>肩背的动作</h3><p>主角使用 MakeHuman hm08 人体、运动装、跑鞋与 Rigify 骨架。真实的 CMU 104_53、104_54 记录来自站姿出发。离开起跑器后的动作参考这些角度与节奏，预备和首步采用接触约束、文献及手工编排。</p></div>
+<div><h3>快门内的动作</h3><p>起跑和加速阶段按 120 Hz 求解。每个输出帧检查开、中、闭三个时刻，共 720 次。鞋底、双手、肩和相机分别检查，仍可能有衣料贴合、发丝和肌肉形变的简化。人物均为虚构角色。</p></div></div>
+</article>
+<article id="light"><div class="intro"><div><div class="tag">05　/　天气与色彩</div><h2>看阳光穿过树冠</h2></div>
+<p>在 1001 至 1008 帧切换八套天空与照明。白昼用定向阳光、环境反弹和低亮度曲线保留层次。穿楼通道比藤廊得到更多补光，图书馆石材压住镜面高光，蓝调时刻保留水面和建筑的色温差。</p></div>
+<div class="four" id="weather">@WEATHER@</div>
+@LAKE@
+<p>影片使用 Cycles、居中 0.44 帧快门与固定采样种子。空间降噪之后，沿双向光流比较相邻三帧，只对同镜头内能对齐、色彩相近的区域作有限修正。遮挡交界、细叶、高光和水纹仍可能闪动。首尾帧直接保留。成片没有额外的文字图层。</p>
+@QUALITY@
+</article>
+<article id="reference"><div class="intro"><div><div class="tag">06　/　证据与偏差</div><h2>从实拍校正比例</h2></div>
+<div><p>@CAMERAS@ 组照片机位共记录 @POINTS@ 个复核点。先求每个机位的像素距离中位数，再除以各自图幅宽度。所得比例的中位数为 @MEDIAN@%，最大的是 @WORSTLINK@，为 @WORST@%。</p>
+<p>部分读点也参与过形状筛选，多个机位可能来自同一张照片。数值只描述图像中的投影偏差。近景遮挡、透视校正和年代差异尤其容易影响判断。</p></div></div>
+<p class="fine">打开逐点表可以查看射线首先遇到的表面，深度差为负表示它在预期目标之前。橙色标出提前超过 2.5 米的 @OCCLUDED@ 处，以及直到目标后方 4 米仍未命中的 @MISSED@ 处。树叶、台阶、轮廓边缘和简化的立面都可能产生这种情况。这些点保留在统计内。</p>
+<p>想从同一位置转身看校园，可以复制机位名，再粘贴到 Blender 的 HDU 面板搜索栏。点击搜索结果即可自由观察。视口沿用当前的天气和时刻，精确画幅和移轴以本页为准。</p>
+@RECOGNITION@
+<label for="locate">直接定位照片机位</label>
+<select id="locate"><option value="">选择建筑或角度</option></select></article>
+@LIBRARY@
+<article id="limits">
+<div class="tag">07　/　说明与出处</div><h2>哪些地方还需要实测</h2>
+<div class="split text"><div><h3>轮廓与高度</h3>
+<p>建筑基于 OpenStreetMap 选区、公开楼层、透视拟合和分类估算。3D-GloBFP 等参与周边建筑估计，也用于东教学区、宿舍和西看台等地的交叉核对。2018 年杭州高度分包存在年代、基准和匹配差异，未导入模型。方位图按主要判断方法着色，部分建筑同时使用多种资料，颜色不代表测量精度。</p>
+<p>缺少经许可的全校现状点云、逐栋立面和测绘级地形。地坪高差、远景、屋顶设备与宿舍背面有推断。建筑外观的核对范围大于内部空间，漫游以室外道路和庭院为主。</p></div>
+<div><h3>观看与再使用</h3>
+<p>画面取自可编辑的共用三维场景。照片、校园标识、音乐、地图衍生数据与通用组件的许可范围不同。含校园画面和真实地理资料的工程供本地使用，对外发布前请核对标识、地理资料、音乐与影像权利。</p>
+<p>另有独立的通用组件仓库，包含模型、材质、生成器与原创音轨。公开包不含校园选区、校徽、实拍或影片配乐。</p></div></div>
+<div class="actions"><a href="../SOURCES.md">资料记录</a><a href="../LICENSES.md">许可边界</a><a href="../TODO.md">待核实项</a><a href="../PROJECT_STATE.md">版本记录</a></div>
+</article>
+</main>
+<a id="returntop" href="#top" aria-label="回到顶部">↑</a>
+<footer><div class="wrap"><h3>HDU Through the Lens　/　逐光</h3>
+<p>独立三维研究作品。杭州电子科技大学名称及标识的相关权利归原权利人。</p>
+<p>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors</a> · ODbL 1.0　/
+<a href="https://doi.org/10.6084/m9.figshare.28906499.v3" rel="noreferrer">Che et al. · 3D-GloBFP v3</a> · CC BY 4.0　/　所选 MakeHuman、MPFB 人物资产与 Poly Haven 素材 · CC0</p>
+<p>'Born Of The Sky' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au<br>
+<a href="https://www.scottbuckley.com.au/library/born-of-the-sky/" rel="noreferrer">原曲与作者</a>　·　<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">许可全文</a>　·　剪辑、淡化、原创拟音及母带处理。<a href="@CREDITS@">随片署名</a></p>
+<p>部分校外建筑的高度经过筛选、分档和估算。另参考 <a href="https://doi.org/10.5281/zenodo.7064268" rel="noreferrer">Wanben Wu · CNBH-10m · CC BY 4.0</a> 与 <a href="https://doi.org/10.7910/DVN/3LTFEW" rel="noreferrer">Papini、Rao 和 Egger · CC0</a>。</p>
+<p>The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</p>
+<details><summary>母版文件的 SHA-256</summary><code>@FINGERPRINT@</code></details>
+</div></footer>
+<script type="application/json" id="paths">@TRACES@</script>
+<script>
+(()=>{
+  "use strict";
+  const one=s=>document.querySelector(s);
+  const all=s=>Array.from(document.querySelectorAll(s));
+  for(const pair of all(".fieldPair")){
+    const note=pair.closest("details");
+    note.addEventListener("toggle",()=>{
+      if(!note.open||pair.querySelector(".filmTarget img"))return;
+      const shot=pair.closest(".shot"), index=Number(pair.dataset.index);
+      const picture=shot.querySelectorAll(".triptych img")[index].cloneNode(false);
+      picture.loading="eager";
+      pair.querySelector(".filmTarget").append(picture);
+      const photo=pair.querySelector("template").content.firstElementChild.cloneNode(false);
+      photo.addEventListener("error",()=>{
+        pair.querySelector(".photoTarget").textContent="无法读取本机原图，请检查 references 目录。";
+      });
+      pair.querySelector(".photoTarget").append(photo);
+    });
+  }
+  const list=all("#tabs button"), panel=one("#tabs"), film=one("#film");
+  const walkLink=one("#walkFromFrame");
+  const walkPage=walkLink?.getAttribute("href").split("#")[0];
+  function linkView(n){
+    if(!walkLink)return;
+    const url=walkPage+"#frame-"+n;
+    if(walkLink.getAttribute("href")!==url)walkLink.setAttribute("href",url);
+  }
+  let chosen=list[0], end=Infinity;
+  const plan=one(".planbox");
+  function basisMode(show){
+    plan.classList.toggle("evidence",show);
+    one("#showRoute").setAttribute("aria-pressed",String(!show));
+    one("#showBasis").setAttribute("aria-pressed",String(show));
+    one("#basis").hidden=!show;
+    one(".legendplan").hidden=show;
+    one("#shotList").hidden=show;
+    one("#buildingInfo").hidden=!show;
+    const holder=show?one("#recordSlot"):one("#readout");
+    holder.append(one("#lookup"),one("#record"));
+    if(show)highlight(document.getElementById(blocks.value||"block-w502268388"));
+    else{one("#relatedFigure").hidden=true;one("#relatedThumb")?.remove()}
+  }
+  one("#showRoute").onclick=()=>basisMode(false);
+  one("#showBasis").onclick=()=>basisMode(true);
+  function choose(btn, reveal=false){
+    if(!btn)return;
+    chosen=btn;
+    if(walkLink&&!one("#playback").classList.contains("open")){
+      linkView(Number(one("#index").min)+Math.round(Number(btn.dataset.start)*Number(one("#seek").dataset.fps)));
+    }
+    for(const item of list) {
+      const show=item===chosen;
+      item.setAttribute("aria-pressed",String(show));
+      one("#shot"+item.dataset.id).hidden=!show;
+      one("#route"+item.dataset.id).classList.toggle("active",show);
+    }
+    if(reveal)panel.scrollTop=btn.offsetTop-list[0].offsetTop-(panel.clientHeight-btn.offsetHeight)/2;
+  }
+  for(const b of list)b.addEventListener("click",()=>{
+    if(film)film.pause();
+    end=Infinity;
+    basisMode(false);
+    choose(b);
+    history.replaceState(null,"","#D"+b.dataset.id);
+  });
+  function fromHash(){
+    const m=location.hash.match(/^#D(\d\d)$/);
+    if(m&&list[Number(m[1])-1]){
+      basisMode(false);
+      choose(list[Number(m[1])-1],true);
+      one("#edit").scrollIntoView();
+    }
+  }
+  choose(chosen);
+  for(const jump of all('#light a[href^="#D"]')){
+    jump.addEventListener("click",event=>{
+      event.preventDefault();
+      if(film)film.pause();
+      end=Infinity;
+      history.replaceState(null,"",jump.hash);
+      fromHash();
+    });
+  }
+  window.addEventListener("hashchange",fromHash);
+  fromHash();
+  const blocks=one("#blocks"), lookup=one("#lookup"), defaultHint=lookup.textContent;
+  for(const b of all(".building").sort((a,b)=>a.dataset.label.localeCompare(b.dataset.label,"zh-Hans"))){
+    blocks.add(new Option(b.dataset.label+"　"+b.id.slice(6),b.id));
+  }
+  let pinned="";
+  function highlight(el){
+    all(".building.active").forEach(x=>x.classList.remove("active"));
+    lookup.textContent=el?el.dataset.desc:defaultHint;
+    one("#record").hidden=!el;
+    one("#linked").replaceChildren();
+    one("#relatedFigure").hidden=true;
+    one("#recordTitle").textContent=el?el.dataset.label:"点击楼体查看记录";
+    if(!el)return;
+    blocks.value=el.id;
+    el.classList.add("active");
+    const item=el.dataset;
+    one("#basisLabel").textContent=item.basis;
+    one("#basisMeaning").textContent=item.meaning;
+    one("#method").textContent=item.ledger;
+    one("#sources").textContent=item.reference||"未列单独的影像编号";
+    one("#shape").textContent=item.correction||"此条没有单独的修订说明";
+    one("#areas").textContent="来源 "+item.source+" ㎡　模型输入 "+item.geometry+" ㎡";
+    if(item.views){
+      const heading=document.createElement("p");
+      heading.textContent="相关机位 · 可能包含相邻建筑";
+      one("#linked").append(heading);
+      for(const key of item.views.split(" ")){
+        const a=one('#camera-index a[href="#cam-'+key+'"]');
+        if(a)one("#linked").append(a.cloneNode(true));
+      }
+      if(!one("#buildingInfo").hidden){
+        const a=one("#linked a"),model=one(a.hash+" .compare img");
+        one("#relatedLink").href=a.hash;
+        const thumb=one("#relatedThumb")||new Image();
+        thumb.id="relatedThumb";
+        if(!thumb.isConnected)one("#relatedLink").prepend(thumb);
+        thumb.src=model.src;
+        thumb.alt=model.alt;
+        one("#relatedCaption").textContent=a.textContent+"　·　查看配准与遮挡 ↓";
+        one("#relatedFigure").hidden=false;
+      }
+    }
+  }
+  function pinBuilding(id){
+    pinned=id;blocks.value=id;
+    highlight(document.getElementById(id));
+    if(!id)one("#ledgerRaw").open=false;
+  }
+  blocks.addEventListener("change",()=>pinBuilding(blocks.value));
+  function locate(e){
+    const el=e.target.closest(".building");
+    if(e.type==="click")pinBuilding(el?el.id:"");
+    else if(el&&!pinned){blocks.value=el.id;highlight(el)}
+  }
+  for(const event of ["click","pointerover"])one(".planbox").addEventListener(event,locate);
+  const select=one("#locate");
+  for(const a of all("#camera-index a"))select.add(new Option(a.textContent+"　"+a.hash.slice(5),a.hash));
+  select.addEventListener("change",()=>{if(select.value)location.hash=select.value;});
+  for(const section of all(".studies section[id^='cam-']")){
+    const back=document.createElement("a");
+    back.className="backToPlan";
+    back.href="#campusmap";
+    back.textContent="回到校园方位图 ↑";
+    section.querySelector("aside").append(back);
+    const code=section.querySelector("aside code");
+    const key=section.id.slice(4), id=document.createElement("strong");
+    if(!code || !code.textContent.startsWith(key))continue;
+    id.textContent=key;
+    code.replaceChildren(id, code.textContent.slice(key.length));
+    const row=document.createElement("div"), btn=document.createElement("button");
+    row.className="cameraID";
+    code.before(row);
+    row.append(code,btn);
+    btn.type="button";
+    btn.textContent="复制机位名";
+    btn.setAttribute("aria-live","polite");
+    btn.addEventListener("click", async()=>{
+      try{
+        await navigator.clipboard.writeText(key);
+        btn.textContent="已复制";
+      }catch{
+        const range=document.createRange(), selection=window.getSelection();
+        range.selectNodeContents(id);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        btn.textContent="已选中，手动复制";
+      }
+      setTimeout(()=>{btn.textContent="复制机位名";},2400);
+    });
+  }
+  if(film){
+    const seek=one("#seek"), frame=one("#index"), fps=Number(seek.dataset.fps);
+    const base=Number(frame.min),last=Number(frame.max);
+    const nearest=()=>Math.min(last,base+Math.floor(film.currentTime*fps+1e-6));
+    let target;
+    function seekFrame(requested,scroll=true){
+      if(!Number.isInteger(requested))return;
+      if(!one("#buildingInfo").hidden)basisMode(false);
+      film.pause();
+      end=Infinity;
+      const n=Math.max(base,Math.min(requested,last));
+      const t=(n-base+.5)/fps;
+      frame.value=String(n);target=n;
+      choose(list.find(b=>Number(b.dataset.start)<=t&&t<Number(b.dataset.end)),true);
+      one("#playback").classList.add("open");
+      linkView(n);
+      if(film.readyState===0){
+        if(film.networkState!==film.NETWORK_LOADING)film.load();
+      }else film.currentTime=t;
+      if(scroll)film.scrollIntoView({block:"center"});
+    }
+    film.addEventListener("loadedmetadata",()=>{
+      if(target!==undefined)film.currentTime=(target-base+.5)/fps;
+    });
+    film.addEventListener("seeked",()=>{
+      if(target!==undefined&&target!==nearest())return;
+      target=undefined;
+      if(document.activeElement!==frame)frame.value=String(nearest());
+    });
+    film.addEventListener("error",()=>{one("#videoHint").hidden=false;});
+    film.addEventListener("timeupdate",()=>{
+      if(target===undefined&&document.activeElement!==frame)frame.value=String(nearest());
+    });
+    seek.addEventListener("submit",e=>{e.preventDefault();seekFrame(frame.valueAsNumber)});
+    one("#prevFrame").onclick=()=>seekFrame((target??nearest())-1,false);
+    one("#nextFrame").onclick=()=>seekFrame((target??nearest())+1,false);
+    one("#readLevels").onclick=()=>{
+      one("#levels").open=true;
+      one("#levels table").parentElement.scrollIntoView({block:"center"});
+    };
+    for(const el of all(".framejump"))el.onclick=()=>seekFrame(Number(el.dataset.frame));
+    function play(mode){
+      if(!one("#buildingInfo").hidden)basisMode(false);
+      const i=list.indexOf(chosen),span=mode==="neighbors"?1:0;
+      const first=mode==="full"?0:Number(list[Math.max(0,i-span)].dataset.start);
+      target=undefined;
+      end=mode==="full"?Infinity:Number(list[Math.min(list.length-1,i+span)].dataset.end);
+      one("#playback").classList.add("open");
+      linkView(base+Math.round(first*fps));
+      film.currentTime=first;
+      film.play().catch(()=>{});
+      film.scrollIntoView({block:"center"});
+    }
+    for(const id of ["watch","neighbors","full"])one("#"+id).onclick=()=>play(id);
+    let request=0;
+    function sync(){
+      if(film.paused)return;
+      const t=film.currentTime;
+      if(t>=end){
+        film.pause();
+        film.currentTime=end-.5/fps;
+        end=Infinity;
+        return;
+      }
+      const at=list.find(b=>Number(b.dataset.start)<=t&&t<Number(b.dataset.end));
+      if(at&&at!==chosen)choose(at,true);
+      request=requestAnimationFrame(sync);
+    }
+    film.addEventListener("play",()=>{target=undefined;cancelAnimationFrame(request);sync();});
+    film.addEventListener("pause",()=>cancelAnimationFrame(request));
+    film.addEventListener("seeking",()=>{if(film.currentTime>=end+.06)end=Infinity;});
+    if(walkLink)walkLink.addEventListener("click",()=>{
+      if(!one("#playback").classList.contains("open"))return;
+      film.pause();
+      linkView(target??nearest());
+    });
+  }
+  @TRACKSCRIPT@
+})();
+</script>
+</body>
+</html>

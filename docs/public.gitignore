@@ -1,0 +1,9 @@
+/.venv/
+/scratch/
+__pycache__/
+*.blend[0-9]*
+*.blend@
+/audio/new/
+*.log
+.idea/
+.DS_Store

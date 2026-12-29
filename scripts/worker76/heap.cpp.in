@@ -1,0 +1,49 @@
+// HDU: optional temporary backing for large Cycles allocations at render time.
+// The unmodified oneTBB fallback remains in use for every other request.
+#include <sys/mman.h>
+#include <errno.h>
+#include <atomic>
+#include <stdint.h>
+
+namespace {
+std::atomic<int> staging{-1};
+std::atomic<uint64_t> used{0};
+std::atomic<uint64_t> requested{0};
+std::atomic<uint64_t> mapped{0};
+std::atomic<uint64_t> failed{0};
+uint64_t lower=0, budget=0;
+static_assert(ATOMIC_LLONG_LOCK_FREE == 2, "requires lock free atomics");
+}
+extern "C" uint64_t campus_heap_stats(int i) {
+    if (i == 0) return requested;
+    if (i == 1) return mapped;
+    if (i == 2) return failed;
+    return budget-used.load();
+}
+extern "C" int campus_heap_begin(int fd, uint64_t limit, uint64_t minbytes) {
+    if (fd < 0 || limit == 0 || limit > (12ULL<<30) || minbytes < 65536 ||
+        staging.load() != -1) return -1;
+    lower=minbytes;
+    budget=limit;
+    staging.store(fd);
+    return 0;
+}
+extern "C" void *campus_block(size_t n) {
+    int fd=staging.load();
+    if(fd<0 || n<lower || n>budget) return nullptr;
+    requested.fetch_add(n);
+    uint64_t pos=used.load(), len=(n+4095ULL)&~4095ULL;
+    for (;;) {
+        if (pos+len>budget) return nullptr;
+        if (used.compare_exchange_weak(pos,pos+len)) break;
+    }
+    int saved=errno;
+    void *ptr=mmap(nullptr,n,PROT_READ|PROT_WRITE,MAP_SHARED,fd,(off_t)pos);
+    errno=saved;
+    if(ptr==MAP_FAILED) {
+        failed.fetch_add(1);
+        return nullptr;
+    }
+    mapped.fetch_add(n);
+    return ptr;
+}

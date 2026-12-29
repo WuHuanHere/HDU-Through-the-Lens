@@ -1,0 +1,41 @@
+[Script Info]
+Title: HDU Through the Lens · 风起下沙
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,Noto Sans CJK SC,43,&H00F2F6FF,&H00FFFFFF,&H80101820,&H90101820,0,0,0,0,100,100,1,0,1,2,1,7,0,0,0,1
+Style: Credit,Noto Sans,27,&H00DDE8F2,&H00FFFFFF,&HA0182028,&H90101820,0,0,0,0,100,100,1,0,1,1,1,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.18,0:00:04.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}长虹揽月 · 破晓
+Dialogue: 1,0:00:05.18,0:00:07.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}门塔 · 校徽
+Dialogue: 1,0:00:08.18,0:00:12.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}南门 · 穿越桁架
+Dialogue: 1,0:00:13.18,0:00:14.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}中心花坛 · 校名石
+Dialogue: 1,0:00:15.18,0:00:18.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}致远广场 · 中轴
+Dialogue: 1,0:00:19.18,0:00:21.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}信义楼 · 红砖
+Dialogue: 1,0:00:22.18,0:00:24.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}浅渠 · 贴水
+Dialogue: 1,0:00:25.18,0:00:29.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}问鼎广场 · 三省问天
+Dialogue: 1,0:00:30.18,0:00:33.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}东区 · 下穿连廊
+Dialogue: 1,0:00:34.18,0:00:36.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}九至十二教 · 天井
+Dialogue: 1,0:00:37.18,0:00:41.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}图书馆前 · 林下自习
+Dialogue: 1,0:00:42.18,0:00:46.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}图书馆 · 书页
+Dialogue: 1,0:00:47.18,0:00:48.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}图书馆 · 门楣
+Dialogue: 1,0:00:49.18,0:00:52.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}学林街 · 下课
+Dialogue: 1,0:00:53.18,0:00:56.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}文一苑 · 住在校园
+Dialogue: 1,0:00:57.18,0:01:01.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}文一苑 · 藤廊寄梦
+Dialogue: 1,0:01:02.18,0:01:06.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}体育馆 · 悬索
+Dialogue: 1,0:01:07.18,0:01:10.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}田径场 · 入弯
+Dialogue: 1,0:01:11.18,0:01:12.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}跑道 · 起跑
+Dialogue: 1,0:01:13.18,0:01:16.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}田径场 · 冲线
+Dialogue: 1,0:01:17.18,0:01:21.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}月雅湖 · 追光
+Dialogue: 1,0:01:22.18,0:01:25.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}蓝调 · 回望校园
+Dialogue: 1,0:01:26.18,0:01:29.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}三省问天 · 灯起
+Dialogue: 1,0:01:30.18,0:01:35.81,Caption,,0,0,0,,{\pos(90,900)\fad(240,220)\fs43}南门 · 留一盏灯
+Dialogue: 2,0:00:00.20,0:00:04.80,Caption,,0,0,0,,{\pos(90,85)\fad(500,450)\fs54}风起下沙　·　数字杭电
+Dialogue: 2,0:01:28.00,0:01:35.00,Credit,,0,0,0,,{\pos(90,85)\fad(450,450)\fs27}原创配乐《HDU FPV Pulse》　·　Cycles 原生渲染　·　24fps
+Dialogue: 2,0:01:28.00,0:01:35.00,Credit,,0,0,0,,{\pos(90,127)\fad(450,450)\fs25}© OpenStreetMap contributors　·　模型高度与植被含推断　·　本地研究

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline';">
+<title>从南门走起 · 杭电下沙三维漫游</title>
+<style>
+:root{color-scheme:dark;--night:#102321;--paper:#f8f6ea;--quiet:#b7cdc3;--ink:#132d26;--sun:#f7ce99;--plate:rgba(18,34,32,.94);--fine:#ffffff29;--shadow:0 6px 26px #071f2221;--sans:"Noto Sans CJK SC","PingFang SC","Microsoft Yahei",sans-serif}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--paper);font:14px/1.5 var(--sans)}
+h1,h2,h3,p{margin:0} h1,h2,h3{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:500}
+h1{font-size:clamp(2.4rem,5.1vw,4.3rem);letter-spacing:.1em}
+a{color:var(--sun);text-underline-offset:.24em}button,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{background:none;border:1px solid transparent;border-radius:5px;padding:7px 12px;min-height:39px;white-space:nowrap}
+option{background:var(--night);color:var(--paper)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:1px}
+button:hover,select:hover{background:#ffffff18}
+button[aria-pressed=true],.primary{background:var(--sun);color:var(--ink)}
+button[aria-pressed=true]:hover,.primary:hover{background:#ffe5c8}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+body.framed{background:#0c1416;display:flex;align-items:center;justify-content:center;flex-flow:column}
+body.framed canvas{width:min(100vw,calc((100dvh - 135px) * 16 / 9));height:auto;aspect-ratio:16/9;margin-bottom:75px}
+body.framed #chrome>*:not(#cue):not(#credit){display:none}
+#cue{display:none;width:min(100%,1080px);left:50%;transform:translateX(-50%);bottom:19px;gap:.8rem;padding:4px 7px;justify-content:space-between}
+body.framed #cue{display:flex;bottom:27px}
+@media(max-width:370px){body.framed #cue{bottom:42px}}
+#cue b{color:var(--sun);font-size:1rem}
+#cue span{color:var(--quiet);font-size:.91rem}
+#cue a{white-space:nowrap}
+#cue button{padding-inline:11px}
+#cue #cueMap{border-color:var(--fine)}
+#fromShot{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-top:.8rem}
+@media(max-width:720px){
+ #cue{flex-wrap:wrap;justify-content:center;gap:6px 12px;bottom:6vh;text-align:center}
+ #cue span{width:100%}
+ #cue b{display:block}
+ #cue button{padding-inline:.55em}
+ body.framed canvas{width:min(100vw,calc((100dvh - 205px) * 16 / 9));margin-bottom:155px}
+}
+@media(max-height:540px){
+ body.framed canvas{width:min(100vw,calc((100dvh - 104px) * 16 / 9));margin-bottom:88px}
+ #cue{bottom:15px;flex-wrap:nowrap;text-align:left;gap:8px}
+ #cue span{width:auto}
+ #cue b{display:inline}
+ #cue small{display:none}
+}
+@media(max-width:530px) and (max-height:540px){
+ #cue{bottom:5px;flex-wrap:wrap;gap:3px 9px;justify-content:center}
+ #cue span{width:100%;font-size:.8rem;text-align:center}
+ #cue b{font-size:.87rem}
+ body.framed canvas{width:min(100vw,calc((100dvh - 151px) * 16 / 9));margin-bottom:132px}
+}
+#splash{position:absolute;inset:0;z-index:15;display:grid;align-items:center;background:radial-gradient(ellipse at 65% 30%,#365950,#1b3331 59%,#122521)}
+#splash article{width:min(88vw,576px);margin:auto}
+#splash p{color:var(--quiet);font-size:1.04rem;line-height:1.9;margin:12px 0 22px}
+.wait{color:var(--sun);font-size:.86rem;letter-spacing:.19em}
+progress{width:100%;height:6px;border:0;accent-color:var(--sun);background:#ffffff2b;border-radius:4px}
+progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-value{background:var(--sun)}
+#report{display:flex;justify-content:space-between;color:var(--quiet);margin:.8rem 0 1.65rem;gap:12px}
+#chrome{--x:clamp(12px,2vw,30px);--y:clamp(12px,2.4vh,28px);position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);pointer-events:none}
+#chrome>*{position:absolute}#chrome>*:not(#credit):not(#notice){pointer-events:auto}
+.plate{box-shadow:var(--shadow);background:var(--plate);border:1px solid #ffffff27;border-radius:9px}
+.flex{display:flex;align-items:center;gap:.33rem}
+#header{top:var(--y);left:var(--x);padding:6px 9px 6px 15px;gap:14px;max-width:calc(100% - 2 * var(--x))}
+.seal{font-family:Georgia,serif;line-height:1.12;letter-spacing:.18em;color:var(--sun);font-size:.87rem}
+.seal small{display:block;font:500 .72rem var(--sans);letter-spacing:.19em;color:var(--quiet);margin-top:2px}
+#places{font-size:1.14rem;font-weight:500;min-width:0;max-width:20rem;border-left:1px solid var(--fine);border-radius:0}
+#utilities{top:var(--y);right:var(--x);padding:6px}
+#utilities a{text-decoration:none;padding:0 12px}
+#compass{position:absolute;right:var(--x);top:calc(87px + var(--y));display:flex;align-items:center;text-align:center;flex-direction:column;padding:10px 12px 9px;min-width:69px}
+#compass svg{display:block;width:42px;height:42px;overflow:visible}
+#bearing{color:var(--quiet);font-size:.83rem;font-variant-numeric:tabular-nums}
+#guide{left:var(--x);bottom:calc(var(--y) + 22px);padding:13px 15px 14px;width:min(448px,calc(100% - var(--x) * 2))}
+#guide nav{padding-bottom:9px;border-bottom:1px solid var(--fine);justify-content:space-between}
+#guide nav button{flex:auto;padding:6px 4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.72rem;flex-wrap:wrap}
+.mono{font:normal .86rem/1.55 "DejaVu Sans Mono",monospace;white-space:nowrap;letter-spacing:.025em;color:var(--sun)}
+#position{padding:11px 1px 0;gap:.45rem;color:var(--quiet);font-size:.92rem}
+#track{padding-top:.64rem}
+#track select{border-color:var(--fine);padding:4px 8px}
+#scrub{width:100%;margin:4px 0 8px;accent-color:var(--sun);height:1.55rem}
+#track .row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto}
+#turnBack:disabled{opacity:.45;cursor:default}
+#stops{min-width:0;width:100%}
+#notice{top:calc(var(--y) + 68px);left:50%;transform:translateX(-50%);margin:auto;max-width:94%;width:max-content;background:#152c29de;border:1px solid #fff3;border-radius:6px;text-align:center;padding:9px 14px;color:var(--paper)}
+#actions{right:var(--x);bottom:calc(var(--y) + 22px);padding:6px;gap:3px}
+#actions button{min-width:40px;padding:5px 9px}
+#credit{left:var(--x);bottom:3px;font-size:.75rem;letter-spacing:.035em;color:#fffde9;text-shadow:0 0 4px #000,0 1px 3px #000,0 0 8px #000}
+#pad{display:none;position:absolute;width:106px;height:106px;border-radius:50%;touch-action:none;right:var(--x);bottom:100px;border:1px solid #fff9;background:#15272177;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+#pad:after,#pad:before{content:"";position:absolute;background:#fff6;height:1px;width:78px}
+#pad:after{transform:rotate(90deg)}
+#handle{position:absolute;border:2px solid var(--sun);background:#122724b3;border-radius:50%;width:42px;height:42px;z-index:3}
+#restore{position:absolute;z-index:5;right:14px;top:14px;background:#142526b8;color:var(--paper);opacity:.4}
+#restore:hover{opacity:1}
+dialog{color:var(--paper);background:#162c29;border:1px solid var(--fine);padding:clamp(18px,3vw,34px);border-radius:12px;width:min(94vw,570px);max-height:92%;overflow:auto}
+dialog::backdrop{background:#07151282}
+dialog h2{font-size:1.71rem}
+dialog p{margin-top:.77rem;line-height:1.9;color:var(--quiet)}
+dialog .row{margin-bottom:10px}
+dialog button,dialog select{border-color:var(--fine)}
+dialog a{margin-right:.83rem}
+dialog kbd{font:inherit;font-size:.94em;color:var(--sun);display:inline-block}
+#atlasOpen{position:absolute;top:calc(180px + var(--y));right:var(--x);min-width:69px;padding:6px;font-size:.91rem}
+#atlas{width:min(96vw,968px);padding:clamp(13px,2.5vw,27px);overscroll-behavior:contain;max-height:96dvh}
+#sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,36%);gap:clamp(14px,2.4vw,26px)}
+#plan{display:block;width:100%;height:clamp(310px,66vh,630px);background:#e8e7df;cursor:crosshair;border-radius:6px;touch-action:manipulation}
+#plan .site{fill:#d1dec7;fill-rule:evenodd;stroke:#8b9f8c;stroke-width:1.5}
+#plan .water{fill:#77bcbf;fill-rule:evenodd}
+#plan .road{fill:none;stroke:#fffdf3;stroke-width:3}
+#plan .roof{fill:#97a599;fill-rule:evenodd;stroke:#5b7169;stroke-width:1.2}
+#plan .lane{fill:none;stroke-width:3.1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#plan text{font:600 13px var(--sans);paint-order:stroke;stroke:#faf8ec;stroke-width:4px;stroke-linejoin:round;fill:#112f29}
+#markers g{cursor:pointer}
+#markers circle{fill:#1e4138;stroke:#faf8ec;stroke-width:2.5px}
+#markers g:hover circle{fill:#dc6935}
+#markers .pad{fill:transparent;stroke:none}
+#fieldBox{position:relative}
+#fieldBox .stamp{position:absolute;top:12px;right:12px;color:#213e37;background:#fffef0bf;border-radius:4px;text-align:center;padding:6px 9px;font-weight:600;line-height:1.1}
+#key{display:flex;gap:15px;font-size:.83rem;color:var(--quiet);margin-top:9px;flex-wrap:wrap}
+#key span:before{content:"";display:inline-block;width:.72rem;height:.72rem;border-radius:50%;background:var(--tone);margin:0 6px 1px 0}
+#panes button{padding:5px 10px;flex-grow:1}
+#atlas h3{margin:14px 0 8px;font-size:1.17rem}
+#atlas p{font-size:.93rem;line-height:1.68;margin:8px 0 12px}
+#atlasHead button{min-width:56px}
+#atlasHead h2{font-size:1.49rem;letter-spacing:.055em}
+#localArea{color:var(--sun);font-size:.85rem}
+#nearby{display:grid;gap:6px}
+#nearby button{display:flex;justify-content:space-between;gap:5px;align-items:center}
+#nearby small{color:var(--quiet)}
+#point{width:100%;font:12px/1.65 monospace;letter-spacing:-.016em;color:var(--sun);background:#0c2320;border:1px solid var(--fine);border-radius:4px;padding:7px 8px;resize:none;overflow-wrap:anywhere;cursor:text}
+#atlas .note{font-size:.83rem;margin:.6rem 0;line-height:1.55}
+#blenderHelp{margin-top:16px;border-top:1px solid var(--fine);padding-top:8px}
+#blenderHelp label{font-weight:500}
+#blenderHelp button{font-size:.93rem;padding:4px 11px;min-height:35px}
+#blenderHelp .row{margin-bottom:6px}
+#panes{gap:5px}
+#helpMenu{margin-top:16px;padding-top:14px;border-top:1px solid var(--fine)}
+@media(pointer:coarse){#pad{display:flex} button,select{min-height:44px}select{font-size:16px}#scrub{height:32px}}
+@media(max-width:935px){#utilities a,#full{display:none}#header{gap:9px;padding:6px 7px 6px 11px}#places{font-size:1rem;max-width:184px;padding-left:8px}#guide{width:min(390px,100% - 2 * var(--x))}#guide nav{gap:.24rem}#actions{gap:1px}#actions button{min-width:36px}}
+@media(max-width:745px){
+ #atlasOpen{top:calc(137px + var(--y));min-width:54px;padding:3px}
+ #sheet{display:flex;flex-direction:column;gap:6px}#atlas{width:96vw}#plan{height:clamp(300px,46dvh,455px)}
+ #atlasHead h2{font-size:1.3rem}#atlas #key{margin:6px 0;gap:10px}#atlas p{margin:5px 0}
+ #localArea{display:none}#atlas h3{margin:8px 0 5px}#atlas #nearby small{font-size:.83rem}
+ #atlas #panes button{min-height:38px;padding:4px 8px}#atlas #nearby button{min-height:38px}
+ #panes{order:-1}
+
+ #compass{top:calc(58px + var(--y));padding:5px;min-width:54px}#compass svg{width:36px;height:36px}#bearing{font-size:.74rem}
+ #guide{padding:7px 10px 8px;width:min(424px,100% - var(--x)*2);bottom:calc(17px + var(--y))}
+ #position{font-size:.85rem;padding-top:6px}#guide nav{padding-bottom:6px}#track{padding-top:.28rem}
+ #actions{bottom:calc(160px + var(--y));right:var(--x);padding:3px}
+ .guided #actions{display:none}#header{max-width:calc(100% - 95px);padding:4px 6px 4px 9px}#utilities{padding:4px}
+ #utilities button{padding:4px 10px}#pad{left:var(--x);bottom:calc(146px + var(--y));width:92px;height:92px}#pad:after,#pad:before{width:66px}
+ .guided #pad{display:none}#notice{top:calc(68px + var(--y));max-width:60%;font-size:.85rem}
+ #credit{font-size:.62rem;bottom:5px}#places{max-width:100%;padding:4px 7px}
+}
+@media(max-width:478px){.seal{display:none}#header{padding:4px 5px}#places{border:none}#actions button{padding:4px 6px;min-width:37px}#guide .row{gap:.22rem}#guide nav{font-size:.94rem}#position .mono{font-size:.75rem}}
+@media(max-width:400px){#track :is(button,select){padding:4px 6px;font-size:.96rem}#guide nav button{font-size:.92rem}}
+@media(max-height:530px){
+ #atlasOpen{top:calc(59px + var(--y));min-width:56px;padding:3px}
+ #plan{height:70dvh}#sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(243px,42%);gap:12px}
+ #atlas #panes button{padding:4px 5px;font-size:.86rem}#atlas{padding:10px 14px}
+
+ #guide{bottom:24px;padding:5px 10px;max-width:57%}#guide nav{padding:0;border-bottom:none}#position{display:none}
+ #scrub{margin:0;height:27px}#actions{right:var(--x);bottom:24px}#pad{top:42%;right:var(--x);left:auto;width:80px;height:80px}
+ #header,#utilities{padding:2px 6px}#track{padding-top:.2rem}#compass{display:none}#guide button,#track select{padding:4px 6px;min-height:37px}
+ #notice{top:23%}#guide nav button{font-size:.88rem}.seal{display:none}#places{border:none}
+}
+</style>
+<body>
+<canvas id="campus" tabindex="-1" aria-label="杭电下沙三维模型。可用 W A S D 行走，通过右上角操作按钮了解其他控制。"></canvas>
+<main id="splash">
+ <article><span class="wait">HDU　 /　 THROUGH THE LENS</span>
+ <h1>从南门走起</h1>
+ <p>杭州电子科技大学下沙校区<br>第 @EDITION@ 版整校模型 · 浏览器简化预览</p>
+ <progress id="progress" max="100" value="1" aria-label="加载三维网格"></progress>
+ <div id="report" role="status"><span id="info">正在读取校区模型</span><span id="percent"></span></div>
+ <div class="flex"><a href="HDU-360-xiasha72.html">打开第 72 版渲染全景</a>　<a href="HDU-Through-the-Lens.html">回到影片</a></div>
+ <p class="wait">© OpenStreetMap contributors · 用于查看三维工程</p>
+ </article>
+</main>
+<div id="chrome" hidden>
+ <section id="cue" aria-label="从逐光的拍摄位置出发">
+  <span><b id="cueName"></b>　@EDITION@ 版白天模型<small> · 人物、天气停在第 57464 帧</small></span>
+  <a id="backToFilm" href="HDU-Through-the-Lens.html">返回影片</a>
+  <button id="cueMap">方位图</button>
+  <button id="unlock" class="primary">从这里自由飞行</button>
+ </section>
+ <header id="header" class="plate flex">
+  <div class="seal">HDU<small>漫游 @EDITION@</small></div>
+  <select id="places" aria-label="选择地标"></select>
+ </header>
+ <nav id="utilities" class="plate flex" aria-label="页面选项">
+  <a href="HDU-Through-the-Lens.html">正片</a>
+  <button id="full" type="button">全屏</button>
+  <button id="help" type="button">操作</button>
+ </nav>
+ <button id="compass" class="plate" aria-label="视线转向北方"><svg viewBox="-24 -24 48 48" aria-hidden="true">
+  <circle cx="0" cy="0" r="21" fill="none" stroke="#c4d9cf" stroke-opacity=".5"/>
+  <g id="needle"><path d="M0-18L6 5L0 2L-6 5Z" fill="#f7ce99"/><path d="M0 18L-6 5L0 2L6 5Z" fill="#9fb5ab"/></g>
+ </svg><span id="bearing"></span></button>
+ <button id="atlasOpen" class="plate" title="查看位置或复制视角，快捷键 M">方位图</button>
+ <section class="plate" id="guide" aria-label="移动方式">
+ <nav class="flex" aria-label="选择移动方式">
+ <button data-mode="walk">步行</button><button data-mode="fly">飞行</button>
+ <button data-mode="east">东线导览</button><button data-mode="west">西线导览</button>
+ </nav>
+ <div id="track" hidden>
+  <input id="scrub" type="range" min="0" max="1" value="0" step="1" aria-label="沿导览路线移动">
+  <div class="row"><button id="play" class="primary">出发</button>
+   <button id="turnBack" title="在原地切换往返方向">掉头</button>
+   <select id="stops" aria-label="沿途停靠点"></select>
+   <select id="pace" aria-label="导览速度"><option value="1">1×</option><option value="3">3×</option><option value="6">6×</option><option value="12">12×</option></select>
+  </div>
+ </div>
+ <div class="row" id="position"><span id="station"></span><span id="positionText" class="mono"></span></div>
+ </section>
+ <div id="actions" class="plate flex">
+  <button id="rise" aria-label="升高">升</button><button id="lower" aria-label="降低">降</button>
+  <button id="zoomOut" aria-label="拉远">−</button><button id="zoomIn" aria-label="拉近">＋</button>
+  <button id="quiet" aria-label="收起操作栏">收起</button>
+ </div>
+ <div id="pad" aria-hidden="true"><div id="handle"></div></div>
+ <div id="notice" role="status" hidden></div>
+ <div id="credit">HDU · 非官方简化模型　© OpenStreetMap contributors　·　ODbL</div>
+</div>
+<button id="restore" hidden>显示操作栏</button>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+ <div class="row" id="atlasHead"><h2 id="atlasTitle">校园方位图</h2><span id="localArea"></span><button id="dismiss" autofocus>返回</button></div>
+ <div id="sheet">
+  <div>
+   <div id="fieldBox">
+    <svg id="plan" viewBox="-480 -986 988 1110" aria-label="模型平面示意。选地标或彩色路线可到对应视角，北方朝上。" preserveAspectRatio="xMidYMid meet">
+     <g id="ground">@SITE@</g>
+     <path class="lane" id="west" stroke="#8e4878"/><path class="lane" id="east" stroke="#147698"/>
+     <g id="markers"></g>
+     <g id="me" pointer-events="none">
+      <path d="M0 -26 L14 12 L0 6 L-14 12Z" fill="#da4c23" stroke="#fff5dc" stroke-width="2.8"/>
+      <circle r="3.5" fill="#fff2cf"/>
+     </g>
+    </svg>
+    <div class="stamp" aria-hidden="true">↑<br>北</div>
+   </div>
+   <div id="key"><span style="--tone:#fa8555">当前视角</span><span style="--tone:#74cde6">东线</span><span style="--tone:#e79ccc">西线</span><span>© OpenStreetMap contributors</span></div>
+  </div>
+  <div id="placeTools">
+   <div class="flex" id="panes"><button data-zoom="main">主校区</button><button data-zoom="here">附近</button><button data-zoom="whole">全域</button></div>
+   <p id="mapNote" role="status">点地标进入场景。点彩色路线，从这里接着走。</p>
+   <h3>从当前位置接入导览</h3>
+   <div id="nearby"><button data-side="east"><span>东线</span><small></small></button><button data-side="west"><span>西线</span><small></small></button></div>
+   <p class="note">按平面直线距离找到最近帧。可以边走边转头。到终点后点「返程」沿路返回。</p>
+   <div id="blenderHelp">
+    <div class="row"><label for="point">带回 Blender</label><button class="primary" id="sendView">复制视角</button></div>
+    <textarea id="point" rows="2" readonly spellcheck="false"></textarea>
+    <p class="note" id="copied" role="status">用 scripts/open.sh xiasha@EDITION@ 进入漫游版。在 HDU 面板将整行粘贴到搜索栏，点「恢复三维漫游视角」。</p>
+   </div>
+   <p class="note">第 @EDITION@ 版模型平面，北向朝上。只供查看工程。轮廓经调整，不能作实地导航。</p>
+  </div>
+ </div>
+</dialog>
+<dialog id="manual">
+  <div class="row"><h2>沿着路走，也能自由飞行</h2><button id="close">关闭</button></div>
+  <div id="fromShot" hidden>
+   <button id="returnToCue" class="primary">恢复拍摄视角</button>
+   <a id="continueFilm" href="HDU-Through-the-Lens.html">回到正片</a>
+  </div>
+  <p><kbd>W A S D</kbd> 移动，拖动或按方向键转头。按住 <kbd>Shift</kbd> 加速，滚轮或双指缩放。手机上用圆盘移动，另一只手转头。</p>
+  <p><kbd>F</kbd> 切换步行和飞行。飞行中 <kbd>E</kbd> 上升，<kbd>Q</kbd> 下降。步行仅在模型地表与低台阶上模拟通行，挡住时请退后、绕行或飞过。用左上角地标回到熟悉的位置。按 <kbd>M</kbd> 查看方位图、就近接入导览或复制 Blender 视角。</p>
+  <p>东、西线沿 Blender 漫游相机前进。按空格播放或暂停，拖动进度条定位。点「掉头」可沿原路返回，帧号随之递减。按 <kbd>W A S D</kbd> 离开导览，按 <kbd>H</kbd> 收起操作栏。</p>
+  <div id="helpMenu" class="row">
+   <label for="quality">显示精度</label>
+   <select id="quality"><option value="normal">标准</option><option value="light">轻量</option></select>
+   <button id="centre">回南门</button>
+  </div>
+  <p>取自第 @EDITION@ 版漫游场景第 57464 帧。屋面、植被、人物、玻璃与灯光简化，动态物体停在这一帧。模型通行提示存在误差，不能用于实地导航。原生材质和可编辑网格请在 Blender 查看。</p>
+  <p><a href="HDU-Through-the-Lens.html">影片和工程</a><a href="HDU-360-xiasha72.html">72 版全景</a><a href="../LICENSES.md">数据许可</a></p>
+</dialog>
+<script>
+@SHADERS@
+@VIEW@
+</script>
+<script id="survey" type="application/json">@DATA@</script>
+<script id="relief" type="application/octet-stream">@FLOOR@</script>
+<script id="deck" type="application/octet-stream">@DECK@</script>
+<script id="sunMap" type="application/octet-stream">@SUN@</script>
+@BUNDLES@
+<script>
+@ATLAS@
+@INPUT@
+</script>
+</body>
+</html>

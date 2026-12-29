@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>逐光　/　原尺寸看片</title>
+<style>
+:root{color-scheme:dark;--ink:#e8e9df;--ash:#adb8b2;--ground:#101919;--rule:#354241;--light:#efbf78;--panel:#192524;--serif:"Noto Serif CJK SC","Songti SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.6 "Noto Sans CJK SC","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,1800px);margin:auto;padding:1.3rem 0}
+header,.tools,.meta,.cap,.foot,.switch,.jog,.row{display:flex;align-items:center;gap:1em;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding-bottom:1rem}
+h1,h2,p,figure{margin:0}
+h1{font:600 clamp(1.2rem,2.2vw,1.8rem)/1.4 var(--serif);letter-spacing:.06em}
+small,.meta,.cap,.foot,.fine{font-size:.82rem;color:var(--ash)}
+.id{color:var(--light);font:600 .79rem/1.6 ui-monospace,monospace;letter-spacing:.16em}
+h2{font:500 clamp(1.24rem,2.1vw,1.74rem)/1.5 var(--serif)}
+a{color:var(--light);text-underline-offset:.3em}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--light);max-width:100%}
+button,select{border:1px solid var(--rule);border-radius:3px;padding:.35em .76em;background:transparent}
+select{background:var(--panel);max-width:min(30em,100%)}
+button:hover:not(:disabled),select:hover{border-color:var(--light)}
+button:disabled{opacity:.38;cursor:default}
+button[aria-pressed=true]{color:var(--ground);border-color:var(--light);background:var(--light)}
+:focus-visible{outline:2px solid #fdf3cc;outline-offset:3px}
+.tools{margin:1rem 0}
+.meta{gap:.8rem}
+.controls{display:flex;overflow-x:auto;gap:.46rem;padding:4px 2px .52rem;scrollbar-width:thin;scrollbar-color:#526661 var(--ground)}
+.controls button{font:500 .9rem/1.4 ui-monospace,monospace;min-width:3.12rem;padding:.54em .7em}
+#spots button{white-space:nowrap;border:none;font:inherit;font-size:.85rem;background:var(--panel)}
+#spots button[aria-pressed=true]{background:#413b2b;color:#ffd297;box-shadow:inset 0 -2px var(--light)}
+#spots:empty{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(1rem,2.3vw,2.5rem);margin:.5rem 0 1rem}
+#plate,.sample{position:relative;aspect-ratio:16/9;background:#080e0e;overflow:hidden}
+#plate{cursor:crosshair;touch-action:none;user-select:none}
+#plate img{display:block;width:100%;height:100%;pointer-events:none}
+#outline{position:absolute;box-shadow:0 0 0 1px #2228,inset 0 0 0 2px #ffd688;pointer-events:none}
+[hidden]{display:none!important}
+.cap{padding:.58rem 0;gap:.4rem}
+.sample{aspect-ratio:2.21}
+.sample canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+.message{display:grid;place-items:center;text-align:center;position:absolute;inset:0;color:var(--ash);font-size:.91rem;padding:1rem}
+.message:empty{display:none}
+.switch,.jog{gap:.45rem;font-size:.86rem}
+.jog strong{min-width:4.2em;text-align:center;font:600 1rem/1.4 ui-monospace,monospace}
+.row{gap:1em;margin:.48rem 0}
+#pos{flex:1;min-width:7rem;margin:0}
+#notice{min-height:1.6rem}
+.fine{max-width:74em}
+.foot{border-top:1px solid var(--rule);padding:1.1rem 0;align-items:baseline;gap:.7rem}
+#location{font-family:ui-monospace,monospace}
+#play{font-weight:600;color:var(--light);border-color:#ac8854}
+#filmstrip{width:min(96%,1280px);max-width:96%;max-height:94dvh;overflow:auto;padding:clamp(.7rem,2vw,1.8rem);background:var(--ground);color:var(--ink);border:1px solid #576560}
+#filmstrip::backdrop{background:#040909e3}
+.stereo{display:flex;gap:1.2rem;justify-content:center;margin:1.1rem 0;align-items:center}
+.stereo canvas{display:block;max-width:100%;height:auto}
+#seek{width:100%;margin:1em 0 .3rem}
+#run{background:var(--light);color:var(--ground);min-width:5em}
+#lost{color:var(--light)}
+@media(max-width:870px){
+.stereo{flex-direction:column;gap:.5rem}
+.stereo canvas{max-height:26dvh;object-fit:contain}
+.grid{grid-template-columns:minmax(0,1fr);gap:.3rem}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.sample{aspect-ratio:1.5}
+.detail .fine{grid-column:1/-1}
+.cap{font-size:.78rem}
+header,.tools{gap:.46rem}
+}
+@media(max-width:550px){
+main{padding:.85rem 0}
+.meta{gap:.5rem;font-size:.72rem}
+#plate{cursor:default}
+.tools{margin:.8rem 0}
+h2{font-size:1.16rem}
+.detail{grid-template-columns:1fr;gap:0}
+.sample{aspect-ratio:2.45}
+#pos{min-width:100%}
+.row{gap:.6rem}
+button,select{min-height:2.28rem}
+#pick{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="id">HDU　 /　 THROUGH THE LENS</div><h1>逐光　<span style="color:var(--ash)">原尺寸看片</span></h1></div>
+ <div class="meta"><span id="edition"></span><span id="receipt"></span><span id="dimensions"></span></div>
+</header>
+<div class="tools">
+ <div><small id="stamp"></small><h2 id="name"></h2></div>
+ <select id="pick" aria-label="选择已核对的分镜"></select>
+</div>
+<nav class="controls" aria-label="分镜" id="cuts"></nav>
+<div class="grid">
+ <section>
+  <div id="plate" tabindex="0" role="group" aria-label="点按或拖动取景框。用 W A S D 微调取景位置">
+   <img id="picture" alt="整幅画面" draggable="false" hidden>
+   <div id="outline" hidden></div><div class="message" id="load"></div>
+  </div>
+  <div class="cap">
+    <div class="switch"><button id="before" type="button" aria-pressed="true">原片</button><button id="after" type="button" aria-pressed="false">降噪后</button></div>
+    <button id="play" type="button" hidden>连续局部 ▶</button>
+    <span id="location"></span>
+  </div>
+  <div class="row">
+    <div class="jog"><button id="prev" aria-label="前一张">←</button><strong id="number"></strong><button id="next" aria-label="后一张">→</button></div>
+    <input id="pos" type="range" min="0" max="0" value="0" aria-label="分镜内已通过核对的画面序号">
+    <label class="switch">倍率<select id="zoom" aria-label="局部放大倍率"><option value="1">1∶1</option><option value="2">2 倍</option><option value="4">4 倍</option></select></label>
+  </div>
+  <div class="controls" id="spots" aria-label="重点检查位置"></div>
+  <p id="notice" class="fine" role="status"></p>
+ </section>
+ <aside class="detail">
+  <figure><figcaption class="cap"><span>原片　/　Cycles + OIDN</span><a id="raw" target="_blank" rel="noopener">打开 PNG ↗</a></figcaption>
+   <div class="sample"><canvas id="original" aria-label="原片局部"></canvas><div class="message" id="firstHint"></div></div></figure>
+  <figure><figcaption class="cap"><span>同镜时域降噪后</span><a id="post" target="_blank" rel="noopener">打开 PNG ↗</a></figcaption>
+   <div class="sample"><canvas id="filtered" aria-label="对应的降噪后局部"></canvas><div class="message" id="secondHint"></div></div></figure>
+  <p class="fine" id="cropHint">点击或拖动画面，比较同一区域。1∶1 时按屏幕像素比取样，放大使用最近邻。</p>
+ </aside>
+</div>
+<div class="foot">
+ <p class="fine">← → 切换已收录的帧，遇到间隔会提示。W A S D 移动取景框，按住 Shift 加快。切换相邻帧时保持位置，点重点名称重新定位。判断闪烁和运镜节奏请看原速片段。</p>
+ <span id="counts"></span>
+</div>
+</main>
+<dialog id="filmstrip" aria-labelledby="loopTitle">
+ <div class="tools">
+   <div><small class="id">24 FPS　 /　 576 × 324　 /　 RGB</small><h2 id="loopTitle"></h2></div>
+   <div id="windows" class="switch" hidden><button id="fixed" aria-pressed="true">画面中央</button><button id="follow" aria-pressed="false">跟随肩部</button></div>
+   <button id="dismiss">关闭　×</button>
+ </div>
+ <div class="stereo">
+   <figure><canvas id="loopA" width="576" height="324" aria-label="原片连续局部"></canvas><figcaption class="cap">原片　/　Cycles + OIDN</figcaption></figure>
+   <figure id="pairB"><canvas id="loopB" width="576" height="324" aria-label="同一位置时域降噪后的连续局部"></canvas><figcaption class="cap">同镜时域降噪后</figcaption></figure>
+ </div>
+ <div id="transport">
+  <div class="row">
+   <div class="jog"><button id="run">播放</button><button id="back" aria-label="上一帧">←</button><strong id="counter"></strong><button id="forward" aria-label="下一帧">→</button></div>
+   <label class="switch">速度<select id="pace"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一</option></select></label>
+   <button id="reveal">查看这一帧</button>
+  </div>
+  <input type="range" id="seek" aria-label="连续片段帧号" min="0" step="1">
+ </div>
+ <p class="fine" id="clipHint"></p><p class="fine" id="lost"></p>
+</dialog>
+<script type="application/json" id="data">@DATA@</script>
+<script>
+(()=>{
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent), shots=data.shots;
+const W=data.width,H=data.height,plate=el("plate"),outline=el("outline");
+let current=0,at=0,ticket=0,x=W/2,y=H/2,showPost=false,src=null,dst=null;
+const shot=()=>shots[current], frame=()=>shot().frames[at];
+el("edition").textContent=data.version+"　·　"+(data.trial?"独立试拍":"正式序列");
+el("dimensions").textContent=W+" × "+H+"　·　"+data.fps+" fps";
+el("receipt").textContent="收录 "+data.count+" / "+data.selected+" 张";
+el("counts").textContent=shots.length+" 镜　·　"+data.paired+" 对原图";
+function button(label,action,parent){
+ const b=document.createElement("button");b.type="button";b.textContent=label;
+ b.addEventListener("click",action);el(parent).append(b);return b;
+}
+function pressed(b,value){b.setAttribute("aria-pressed",String(value))}
+function reveal(b){
+ const r=b.getBoundingClientRect(),p=b.parentElement.getBoundingClientRect();
+ if(r.left<p.left||r.right>p.right)b.parentElement.scrollLeft+=r.left-p.left-p.width/2+r.width/2;
+}
+const tabs=shots.map((s,i)=>{
+ const option=new Option(s.name+"　"+s.title,i);el("pick").add(option);
+ const tab=button(s.name,()=>select(i),"cuts");tab.title=s.title;return tab;
+});
+function draw(){
+ if(!src)return;
+ const ratio=devicePixelRatio||1,zoom=Number(el("zoom").value);
+ const area=el("original").parentElement.getBoundingClientRect();
+ const width=Math.min(W,Math.max(1,Math.round(area.width*ratio/zoom)));
+ const height=Math.min(H,Math.max(1,Math.round(area.height*ratio/zoom)));
+ const left=Math.min(W-width,Math.max(0,Math.round(x-width/2)));
+ const top=Math.min(H-height,Math.max(0,Math.round(y-height/2)));
+ for(const [id,image] of [["original",src],["filtered",dst]]){
+   const c=el(id);c.hidden=!image;if(!image)continue;
+   if(c.width!==width)c.width=width;if(c.height!==height)c.height=height;
+   const g=c.getContext("2d",{alpha:false});g.imageSmoothingEnabled=false;
+   g.drawImage(image,left,top,width,height,0,0,width,height);
+ }
+ Object.assign(outline.style,{left:(left/W*100)+"%",top:(top/H*100)+"%",width:(width/W*100)+"%",height:(height/H*100)+"%"});
+ outline.hidden=false;
+ el("location").textContent="X "+left+"　Y "+top+"　/　"+width+" × "+height;
+}
+function switchPlate(){
+ const after=Boolean(showPost&&dst),img=el("picture");
+ pressed(el("before"),!after);pressed(el("after"),after);el("after").disabled=!dst;
+ if(src){img.src=(after?dst:src).src;img.hidden=false}
+}
+function nativeImage(path){
+ const pic=new Image();pic.decoding="async";pic.src=path;
+ return pic.decode().then(()=>{if(pic.naturalWidth!==W||pic.naturalHeight!==H)throw Error("PNG");return pic});
+}
+async function load(focus=false){
+ const f=frame(),s=shot(),id=++ticket;
+ if(focus){const p=s.focus[f]||["",50,50];x=p[1]*W/100;y=p[2]*H/100}
+ const sec=(f-data.start)/data.fps;
+ el("stamp").textContent=s.name+"　/　"+s.samples+" 采样　·　"+sec.toFixed(3)+" 秒";
+ el("name").textContent=s.title;
+ el("number").textContent=f;
+ el("prev").disabled=at===0;el("next").disabled=at===s.frames.length-1;
+ el("pos").value=at;el("pos").setAttribute("aria-valuetext","第 "+f+" 帧");
+ for(const b of el("spots").children){const on=Number(b.dataset.frame)===f;pressed(b,on);if(on)reveal(b)}
+ history.replaceState(null,"","#"+f);
+ const prev=s.frames[at-1],next=s.frames[at+1];
+ let note=(at+1)+" / "+s.frames.length+" 张";
+ if(prev&&prev!==f-1)note+="　前一张相隔 "+(f-prev)+" 帧";
+ if(next&&next!==f+1)note+="　后一张相隔 "+(next-f)+" 帧";
+ el("notice").textContent=note;
+ src=dst=null;
+ for(const key of ["original","filtered","outline","picture"])el(key).hidden=true;
+ el("location").textContent="";
+ el("load").textContent="正在读取第 "+f+" 帧…";
+ el("firstHint").textContent="读取原片…";
+ el("secondHint").textContent=s.post?"读取同帧…":"这组画面尚无完整的后期记录";
+ el("raw").href=data.raw+f+".png";el("post").hidden=!s.post;el("after").disabled=true;
+ if(s.post)el("post").href=data.post+f+".png";else el("post").removeAttribute("href");
+ const pair=await Promise.allSettled([nativeImage(el("raw").href),s.post?nativeImage(el("post").href):null]);
+ if(id!==ticket)return;
+ src=pair[0].value;dst=pair[1].value;
+ if(!src){el("load").textContent="无法读取原尺寸文件，请检查本地序列。";el("firstHint").textContent=el("secondHint").textContent="文件未就绪";return}
+ el("load").textContent=el("firstHint").textContent="";
+ if(s.post)el("secondHint").textContent=dst?"":"无法读取降噪后的文件";
+ switchPlate();draw();
+}
+function go(k,focus=false,immediate=false){
+ at=Math.min(shot().frames.length-1,Math.max(0,k));
+ clearTimeout(go.delay);
+ if(focus||immediate)load(focus);else go.delay=setTimeout(()=>load(false),65);
+}
+function select(i,initial){
+ current=i;el("pick").value=String(i);
+ tabs.forEach((b,j)=>pressed(b,i===j));reveal(tabs[i]);
+ const s=shot(),idx=Object.keys(s.focus).map(Number);
+ el("play").hidden=!s.loop;
+ if(s.loop)el("play").textContent=s.loop.count+" 帧连续局部 ▶";
+ el("spots").replaceChildren();
+ for(const n of idx){
+   const b=button(s.focus[n][0],()=>go(s.frames.indexOf(n),true),"spots");b.dataset.frame=n;
+ }
+ el("pos").max=s.frames.length-1;el("pos").disabled=s.frames.length===1;
+ go(s.frames.indexOf(initial??idx[0]??s.frames[Math.floor(s.frames.length/2)]),true);
+}
+el("pick").onchange=e=>select(Number(e.target.value));
+el("prev").onclick=()=>go(at-1);el("next").onclick=()=>go(at+1);
+el("pos").oninput=e=>go(Number(e.target.value));el("zoom").onchange=draw;
+el("before").onclick=()=>{showPost=false;switchPlate()};
+el("after").onclick=()=>{showPost=true;switchPlate()};
+function point(e){
+ const rect=plate.getBoundingClientRect();
+ x=Math.max(0,Math.min(W,W*(e.clientX-rect.left)/rect.width));
+ y=Math.max(0,Math.min(H,H*(e.clientY-rect.top)/rect.height));draw();
+}
+plate.onpointerdown=e=>{if(e.button===0){plate.setPointerCapture(e.pointerId);point(e)}};
+plate.onpointermove=e=>{if(plate.hasPointerCapture(e.pointerId))point(e)};
+const dialog=el("filmstrip");
+let tiles=[],slot=0,handle=null,generation=0,skipped=0,following=false;
+function pause(){
+ if(handle!==null)cancelAnimationFrame(handle);
+ handle=null;el("run").textContent="播放";
+}
+function showSlot(n){
+ const clip=shot().loop;
+ slot=(n+clip.count)%clip.count;
+ tiles.forEach((tile,j)=>{
+   const w=clip.width,h=clip.height;
+   const ctx=el(j?"loopB":"loopA").getContext("2d",{alpha:false});
+   ctx.imageSmoothingEnabled=false;
+   ctx.drawImage(tile,slot%clip.cols*w,Math.floor(slot/clip.cols)*h,w,h,0,0,w,h);
+ });
+ el("counter").textContent=clip.first+slot;el("seek").value=slot;
+ el("seek").setAttribute("aria-valuetext","第 "+(clip.first+slot)+" 帧");
+}
+function playClip(){
+ pause();
+ if(!tiles.length||!dialog.open)return;
+ const initial=slot,fps=data.fps*Number(el("pace").value);
+ let start=null,last=0;
+ function tick(now){
+    if(start===null)start=now;
+    const n=Math.floor((now-start)*fps/1000);
+    if(n!==last){
+      if(n-last>1){
+        skipped+=n-last-1;
+        el("lost").textContent="浏览器本次跳过 "+skipped+" 帧。可换半速或暂停逐帧检查。";
+      }
+      showSlot(initial+n);last=n;
+    }
+    handle=requestAnimationFrame(tick);
+ }
+ el("run").textContent="暂停";handle=requestAnimationFrame(tick);
+}
+function step(by){if(tiles.length){pause();showSlot(slot+by)}}
+el("run").onclick=()=>handle===null?playClip():pause();
+el("back").onclick=()=>step(-1);el("forward").onclick=()=>step(1);
+el("pace").onchange=()=>{if(handle!==null)playClip()};
+el("seek").oninput=e=>{pause();showSlot(Number(e.target.value))};
+async function loadLoop(move,from,autoplay){
+ const clip=shot().loop,id=++generation;
+ const view=move?clip.follow:clip;
+ following=move;
+ pressed(el("fixed"),!move);pressed(el("follow"),move);
+ el("windows").hidden=!clip.follow;
+ pause();tiles=[];skipped=0;
+ el("lost").textContent="";
+ el("loopTitle").textContent=clip.title;
+ el("clipHint").textContent="正在读取连续局部…";
+ el("transport").hidden=true;el("pairB").hidden=!view.post;
+ for(const key of ["loopA","loopB"])el(key).width=clip.width;
+ if(!dialog.open)dialog.showModal();
+ try{
+    const pictures=await Promise.all([view.raw,view.post].filter(Boolean).map(async file=>{
+      const pic=new Image();pic.src=file;await pic.decode();
+      if(pic.naturalWidth!==clip.cols*clip.width||pic.naturalHeight!==clip.height*clip.count/clip.cols)throw Error();
+      return pic;
+    }));
+    if(id!==generation||!dialog.open)return;
+    tiles=pictures;
+    const mode=move?"取景框随运动员向左移动，判断画面抖动请切回固定位置。":"从原尺寸 PNG 固定位置取样。";
+    el("clipHint").textContent=clip.first+"–"+(clip.first+clip.count-1)+"　·　"+mode+"逐帧核对 RGB。循环回到起点时有一次跳切。";
+    el("transport").hidden=false;el("seek").max=clip.count-1;
+    showSlot(from);
+    if(autoplay)playClip();
+ }catch{
+    if(id===generation)el("clipHint").textContent="无法打开连续局部，请保留与本页配套的 loops 文件夹。";
+ }
+}
+el("play").onclick=()=>loadLoop(false,0,!matchMedia("(prefers-reduced-motion: reduce)").matches);
+el("fixed").onclick=()=>loadLoop(false,slot,handle!==null);
+el("follow").onclick=()=>loadLoop(true,slot,handle!==null);
+el("reveal").onclick=()=>{
+ const clip=shot().loop;
+ const [left,top]=following?clip.follow.xy[slot]:[clip.x,clip.y];
+ x=left+clip.width/2;y=top+clip.height/2;
+ dialog.close();go(shot().frames.indexOf(clip.first+slot),false,true);
+};
+el("dismiss").onclick=()=>dialog.close();
+dialog.addEventListener("close",()=>{pause();generation++;tiles=[]});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches("select,input"))return;
+ const k=e.key.toLowerCase(),step=e.shiftKey?45:4;
+ if(dialog.open){
+   if(k==="arrowleft")el("back").click();
+   else if(k==="arrowright")el("forward").click();
+   else return;
+   e.preventDefault();return;
+ }
+ if(k==="arrowleft")go(at-1);
+ else if(k==="arrowright")go(at+1);
+ else if(["a","d","s","w"].includes(k)){
+  x=Math.max(0,Math.min(W,x+(k==="a"?-step:k==="d"?step:0)));
+  y=Math.max(0,Math.min(H,y+(k==="w"?-step:k==="s"?step:0)));draw();
+ }else return;
+ e.preventDefault();
+});
+new ResizeObserver(draw).observe(el("original").parentElement);
+window.addEventListener("resize",draw);
+const initial=Number(location.hash.slice(1)),idx=shots.findIndex(s=>s.frames.includes(initial));
+if(idx>=0)select(idx,initial);else select(0);
+})();
+</script>
+</body>
+</html>

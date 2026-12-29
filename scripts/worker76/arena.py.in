@@ -1,0 +1,34 @@
+import ctypes as C, os, pathlib
+import bpy
+from bpy.app.handlers import persistent
+dest = pathlib.Path(os.environ['TMPDIR']).resolve(strict=True)
+assert dest.stat().st_uid==os.getuid() and dest.stat().st_mode&0o077==0
+lib=C.CDLL('libtbbmalloc.so.2',mode=os.RTLD_NOLOAD)
+label='HDU SCRATCH HEAP'
+begin=lib.campus_heap_begin
+begin.argtypes=[C.c_int,C.c_uint64,C.c_uint64];begin.restype=C.c_int
+usage=lib.campus_heap_stats
+usage.argtypes=[C.c_int];usage.restype=C.c_uint64
+limit=int(os.environ['HDU_HEAP_BUDGET'])<<20
+@persistent
+def start_heap(*a):
+ if getattr(start_heap,"active",False): return
+ if os.sysconf('SC_PAGESIZE')!=4096: raise RuntimeError("expected 4 KiB pages")
+ scratch_fd=os.open(str(dest),os.O_TMPFILE | os.O_RDWR | os.O_CLOEXEC,0o600)
+ os.ftruncate(scratch_fd,limit)
+ if begin(scratch_fd,limit,16<<20): raise RuntimeError("scratch allocation disabled")
+ start_heap.active=True
+ print("HDU RENDER BUFFERS",limit,flush=True)
+bpy.app.handlers.render_pre.append(start_heap)
+@persistent
+def stamp(*a):
+ print(label,"requested mapped errors remaining",*[usage(i) for i in range(4)],flush=True)
+ if usage(2):raise RuntimeError(label)
+for events in (bpy.app.handlers.load_post,bpy.app.handlers.render_pre,bpy.app.handlers.render_complete):
+ events.append(stamp)
+stamp()
+# Blender opts in to THP on startup. Use the standard page path in this worker.
+mode=lib.scalable_allocation_mode
+mode.argtypes=[C.c_int,C.c_ssize_t]
+if mode(0,0)!=0: raise RuntimeError("could not select regular pages")
+print('HDU REGULAR PAGES',flush=True)

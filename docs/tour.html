@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>转身看杭电 · HDU Through the Lens</title>
+<style>
+:root{--ink:#1b2826;--paper:#f5f2eb;--light:#fffef9;--faded:#52605d;--line:#d4d5cd;--rust:#9e402e;--serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.62 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-underline-offset:4px}
+button{background:none;color:inherit;border:0;padding:0;font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #da734f;outline-offset:-3px}
+#wrap{width:min(100% - 7.2vw,1850px);margin:auto;padding-bottom:2.5rem}
+header{height:90px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+h1{font:400 clamp(24px,2.4vw,40px)/1.14 Georgia,"Noto Serif Display",serif;margin:0;letter-spacing:-.03em}
+h1 i{font-weight:400}
+header p{margin:0;color:var(--faded);letter-spacing:.13em;font:500 14px/1.5 var(--serif)}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,24.5vw,425px);border-block:1px solid var(--line);background:var(--light)}
+#stage{isolation:isolate;position:relative;background:#131d1d;overflow:hidden;color:#fff;min-height:clamp(570px,70vh,930px)}
+#stage:fullscreen,#stage.expanded{min-height:100%;width:100%;height:100%}
+#stage.expanded{position:fixed;inset:0;z-index:20}
+#stage.clean .overlay,#stage.clean .skip{display:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.overlay{position:absolute;display:flex;z-index:2;gap:4px}
+#guide{bottom:0;left:0;right:0;align-items:flex-end;justify-content:space-between;background:linear-gradient(transparent,#08110d9e);padding:65px 25px 21px;pointer-events:none}
+#caption{font:500 21px/1.35 var(--serif);text-shadow:0 1px 8px #0d1914}
+#caption small{display:block;font:11px/1.9 "Noto Sans",sans-serif;letter-spacing:.14em}
+#tools{pointer-events:auto;display:flex;align-items:center;background:#17211eee;gap:0}
+#tools button,.skip{display:grid;place-content:center;min-width:42px;height:43px;font-size:22px;line-height:1;transition:background .15s}
+#tools button:hover,.skip:hover{background:#94402d}
+#tools svg,.skip svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;top:47%;min-width:34px;height:54px;background:#12201f9e}
+#lt{left:0}#rt{right:0}
+#bearing{top:18px;right:19px;padding:9px 14px;align-items:center;background:#15201ca8;font:12px/1.2 monospace}
+#bearing svg{width:17px;height:20px;transform-origin:50% 50%}
+#tip{top:17px;left:19px;padding:.48rem .8rem;background:#17211ed4;letter-spacing:.035em;font-size:13px;pointer-events:none;transition:opacity .22s}
+#moments{top:17px;left:19px;align-items:center;background:#132220d9;gap:0}
+#moments:not([hidden])~#tip{display:none}
+#moments button{font-size:14px;min-width:47px;padding:10px 15px;line-height:1.4}
+#moments button[aria-pressed=true]{background:#fffdf6;color:#72291a}
+#moments button:hover{box-shadow:inset 0 -3px 0 #ff976d}
+#loading{position:absolute;top:46%;left:50%;transform:translate(-50%);padding:.6em 1em;background:#14231fea}
+[hidden]{display:none!important}
+aside{padding:clamp(21px,2vw,38px);display:flex;flex-direction:column;gap:12px}
+#number{font:500 12px/1.4 monospace;color:var(--rust);letter-spacing:.09em}
+#place{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h2{font:600 clamp(23px,2vw,34px)/1.4 var(--serif);margin:0}
+#sky{font-size:13px;color:var(--faded);padding-left:12px;border-left:1px solid var(--line);flex:none}
+#words{margin:0;min-height:4.75em;line-height:1.66;color:#44524d}
+#mapbox{border-block:1px solid var(--line);display:flex;flex-direction:column;flex:1;position:relative;padding:9px 0}
+#figtop{display:flex;justify-content:space-between;font-size:12px;color:var(--faded)}
+#enlarge{font-size:12px;min-height:35px;color:var(--faded);text-decoration:underline;text-underline-offset:.24em}
+#atlas{width:min(740px,95vw);max-width:95vw;padding:clamp(14px,2.5vw,26px);max-height:95svh}
+#atlas .bar{margin-bottom:0}
+#atlas p{font-size:13px;color:var(--faded);margin:.4em 0 1em}
+#largePlan{display:block;width:100%;height:min(58svh,650px);min-height:215px;overflow:visible;margin:0 auto 15px;touch-action:manipulation}
+#largePlan .selected{fill:var(--rust);stroke:var(--light);stroke-width:2}
+#largePlan .locator{pointer-events:none;stroke:var(--rust);fill:none;stroke-width:3}
+#atlasControls{display:flex;gap:8px}
+#destination{font:inherit;min-width:0;flex:1;background:var(--light);border:1px solid var(--line);padding:6px;color:inherit}
+#enter{background:var(--ink);color:var(--light);padding:10px 16px}
+#enter:hover,#copy:hover{background:var(--rust)}
+#plan{width:100%;height:clamp(205px,30vh,435px);margin:auto;overflow:visible}
+.plots{fill:#e4e7da;stroke:#b6c3ad;stroke-width:2.4}
+.lakes{fill:#91b9ba}
+.streets{fill:#fffefa}
+.blocks{fill:#acb1a4}
+.walk{stroke:#16676a;fill:none;stroke-width:4;stroke-opacity:.86}.walk.west{stroke:#a1652d;stroke-dasharray:14 8}
+.pin{cursor:pointer;fill:#3f504c;stroke:#fffefa;stroke-width:3}
+.pin:hover,.pin:focus{fill:#a43722;stroke:#ffc4a7}
+#facing{pointer-events:none}
+#legend{display:flex;gap:12px;align-items:center;justify-content:center;font-size:11px;color:var(--faded)}
+#legend b{font-weight:400}
+#legend b::before{content:"";display:inline-block;width:15px;vertical-align:middle;margin-right:6px;border-top:2px solid #17666a}
+#legend b:last-child::before{border-top:2px dashed #a1652d}
+#meta{display:flex;justify-content:space-between;gap:5px;font:12px/1.65 monospace;color:var(--faded);overflow-wrap:anywhere}
+#bridge{font-size:14px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:36px;border-top:1px solid var(--line)}
+#bridge:hover,#enlarge:hover{color:var(--rust)}
+#bridge span{font-size:18px}
+dialog{max-width:min(93vw,540px);max-height:90svh;overflow:auto;padding:clamp(18px,4vw,34px);color:var(--ink);border:0;background:var(--paper);outline-offset:-3px}
+dialog::backdrop{background:#0c1a18ad}
+dialog h2{font-size:clamp(18px,3vw,25px)}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:15px}
+dialog .dismiss{min-width:44px;min-height:40px;font-size:14px}
+dialog .dismiss:hover{color:var(--rust);text-decoration:underline}
+#code{width:100%;padding:10px;border:1px solid var(--line);color:inherit;background:var(--light);font:14px/1.6 monospace;resize:none}
+#copy{padding:.65em 1.3em;background:#203936;color:var(--light)}
+#copied{font-size:14px;color:var(--faded);margin-top:10px;display:block}
+#transfer p:last-child{color:var(--faded);font-size:13px;margin-bottom:0}
+#next{display:flex;justify-content:space-between;background:#203936;color:var(--light);padding:12px 16px;gap:8px;align-items:center;font-size:14px}
+#next:hover{background:#32504b}
+#next span:last-child{font-family:var(--serif);font-size:16px}
+#directory{display:flex;align-items:baseline;gap:1.5rem;justify-content:space-between;margin:29px 0 16px}
+#directory h2{font-size:23px;font-weight:500}
+#help{color:var(--faded);font-size:13px;margin:0}
+#links{display:grid;grid-template-columns:repeat(5,1fr);gap:23px}
+#links > section{border-top:1px solid var(--line);padding-top:14px}
+#links h3{font-weight:600;font-size:14px;letter-spacing:.085em;margin:0 0 7px}
+#links button{display:flex;width:100%;align-items:center;text-align:left;gap:13px;padding:5px 6px;font-size:15px}
+#links button span{color:#69716a;font:12px/1.3 monospace}
+#links button:hover{background:#e5e7da}
+#links [aria-current=true],#links [aria-current=true]:hover{color:#fff;background:var(--rust)}
+#links [aria-current=true] span{color:#fff}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:13px;color:var(--faded);font-size:12px;line-height:1.85}
+footer p{margin:.26em 0}
+@media(max-width:1080px){
+#wrap{width:95%}#layout{grid-template-columns:minmax(0,1fr) 292px}aside{padding:18px}
+#links{grid-template-columns:repeat(3,1fr)}#tip{font-size:12px}#guide{padding-inline:16px}#caption{font-size:18px}#tools button{min-width:40px}
+}
+@media(max-width:800px){
+#wrap{width:100%}header{height:70px;padding:0 4.1%}header p{font-size:12px;letter-spacing:0}
+#layout{display:block}#stage{height:58svh;min-height:365px;max-height:670px}#stage:fullscreen,#stage.expanded{max-height:none}
+#guide{padding:45px 10px 13px}#caption{font-size:17px}#caption small{font-size:10px}
+#tools button{min-width:41px;height:41px}
+#bearing{top:11px;right:10px;padding:7px 10px}#tip{left:10px;top:11px;padding:6px 10px;max-width:70%}
+#moments{top:11px;left:10px}#moments button{font-size:13px;padding:10px 9px;min-width:43px}
+#directory,footer,#links{margin-inline:4.1%}#links{grid-template-columns:repeat(2,1fr);gap:18px 12px}
+#directory{display:block}#directory h2{font-size:20px}#help{margin-top:7px}
+aside{display:grid;grid-template-columns:1fr 42%;grid-template-rows:auto auto 1fr auto auto auto;gap:7px 14px;padding:18px 4.1%}
+#number,#place,#words,#meta,#bridge,#next{grid-column:1}#mapbox{grid-column:2;grid-row:1/-1;padding:0 0 0 11px;border-block:0;border-left:1px solid var(--line)}
+#plan{height:195px}#meta{font-size:11px}#words{min-height:0;font-size:14px}#next{padding:9px 11px}
+}
+@media(max-width:520px){
+header{height:62px}header p{font-size:11px}h1{font-size:21px}
+#stage{min-height:348px;height:56svh}aside{grid-template-columns:minmax(0,1fr) 35%;column-gap:10px}
+#mapbox{padding-left:5px}#plan{height:150px}#figtop{justify-content:center;font-size:11px}#figtop span:last-child,#legend{display:none}
+#words{font-size:13px}#place{gap:3px}#place h2{font-size:21px}#meta{display:block;font-size:10px}#meta span:last-child{display:none}
+#next{padding:9px;font-size:12px}#next span:last-child{font-size:13px}#links button{min-height:43px;font-size:14px}
+#bridge{font-size:13px}
+#number{font-size:11px}#sky{padding-left:6px;font-size:11px}#caption small{letter-spacing:.05em}
+}
+@media(max-width:360px){header p{display:none}#tip{max-width:63%}#tools button{min-width:36px}#caption{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header><h1>HDU <i>Through</i> the Lens</h1><p>下沙校区　全景漫游</p></header>
+<main>
+<div id="layout">
+<section id="stage" aria-label="校园全景，拖动视角或使用键盘方向键环视">
+<canvas tabindex="0" aria-label="左右键转头，上下键抬头或低头，加减号缩放，Home 键回正，H 键隐藏或显示控件"></canvas>
+<div id="moments" class="overlay" role="group" aria-label="在同一位置和朝向切换时刻" hidden></div>
+<div id="tip" class="overlay">拖动环视　滚轮或双指缩放</div>
+<div id="bearing" class="overlay"><svg viewBox="-10 -10 20 20"><path fill="#ff976d" d="M0 -10 L5 0 -5 0 Z"/><path fill="#fff" d="M0 10 L5 0 -5 0 Z"/></svg><span></span></div>
+<div id="loading" role="status">正在展开全景…</div>
+<button class="skip" id="lt" aria-label="上一站"><svg viewBox="0 0 24 24"><path d="M16 4L8 12l8 8"/></svg></button>
+<button class="skip" id="rt" aria-label="下一站"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></button>
+<div id="guide" class="overlay">
+<div id="caption"><small></small><span></span></div>
+<div id="tools">
+<button id="minus" title="缩小" aria-label="缩小">−</button><button id="plus" title="放大" aria-label="放大">+</button>
+<button id="reset" title="回到初始方向" aria-label="回到初始方向"><svg viewBox="0 0 24 24"><path d="M4 10A8.2 8.2 0 1 1 5 16M4 4v6h6"/></svg></button>
+<button id="expand" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</div>
+</div>
+</section>
+<aside>
+<div id="number"></div>
+<div id="place"><h2 aria-live="polite"></h2><span id="sky"></span></div>
+<p id="words"></p>
+<div id="mapbox">
+<div id="figtop"><span>模型方位图</span><span>北 ↑</span></div>
+<svg id="plan" role="group" aria-label="模型示意图，上北下南，选择圆点切换观景位置"></svg>
+<div id="legend"><b>东线</b><b>西线</b></div>
+<button id="enlarge" aria-haspopup="dialog" aria-label="放大模型方位图，选择全景位置">放大选站</button>
+</div>
+<div id="meta"><span></span><span></span></div>
+<button id="bridge" aria-haspopup="dialog" hidden>在 Blender 继续<span aria-hidden="true">↗</span></button>
+<button id="next"><span>下一站</span><span></span></button>
+</aside>
+</div>
+<div id="directory"><h2>选个地方走走</h2><p id="help">点站名或图中圆点换景。用方向键环视，按 Home 回正，按 [ 或 ] 换站。</p></div>
+<nav id="links" aria-label="全景目录"></nav>
+</main>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+<div class="bar"><h2 id="atlasTitle">在校园里选一站</h2><button class="dismiss" autofocus>关闭</button></div>
+<p id="atlasHelp"></p>
+<svg id="largePlan" role="img" aria-label="上北下南的模型图，圆环标出当前选中的观景点"></svg>
+<div id="atlasControls"><select id="destination" aria-label="按站名选择"></select><button id="enter">进入</button></div>
+</dialog>
+<dialog id="transfer" aria-labelledby="bridgeTitle">
+<div class="bar"><h2 id="bridgeTitle">从这里继续走</h2><button class="dismiss" autofocus>关闭</button></div>
+<p id="where"></p>
+<textarea id="code" rows="2" readonly aria-label="可粘贴到 HDU 面板的全景视角" spellcheck="false"></textarea>
+<button id="copy">复制视角</button>
+<span id="copied" role="status"></span>
+<p>在第 72 版漫游工程按 N，打开 HDU 面板，粘贴到机位搜索框。选「只恢复视角」保留当前时间，或连同时刻一起跳转。点「从此处自由行走」即可离开机位。</p>
+<p>需要先运行工程内的 scripts/navigate.py。视角沿画面长边计算，窗口比例不同会改变可见范围。部分机位在空中，进入行走模式时请留意高度。</p>
+</dialog>
+<footer>
+<p id="basis"></p>
+<p>地理轮廓经整理与修正，路径取自工程内两条漫游曲线。东侧研究生区另图展示。建筑高度、绿化和灯位含推断。仅供本地研究，不能用于实地导航。</p>
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0　高度参考与改编自 <a href="https://doi.org/10.6084/m9.figshare.28906499.v3">Che et al., 3D-GloBFP v3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>　天空与部分材质 <a href="https://polyhaven.com/license">Poly Haven</a> · CC0</p>
+<p>部分校外高度另参考 <a href="https://doi.org/10.5281/zenodo.7064268">Wanben Wu · CNBH-10m · CC BY 4.0</a> 以及 <a href="https://doi.org/10.7910/DVN/3LTFEW">Papini、Rao 和 Egger · CC0</a>。数值经筛选、统计和分档。</p>
+<p id="people" hidden>人物为虚构。所用 MakeHuman 和 MPFB 模型与服饰资产为 CC0。校名与标识归相关权利人。The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.</p>
+</footer>
+</div>
+@IMAGES@
+<script>
+"use strict";
+const data = @DATA@;
+const $=s=>document.querySelector(s), txt=(q,t)=>$(q).textContent=t, pad=i=>String(i).padStart(2,'0');
+const stage=$('#stage'), canvas=$('canvas'), spots=data.views, count=spots.length;
+const rad=Math.PI/180, clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
+let here=-1,yaw=0,tilt=0,fov=85,loaded=false,queued=0,latest=0,photo,pending,currentMoment;
+const hands=new Map();
+function fitImage(image,max){
+  if(image.width<=max)return image;
+  const off=document.createElement('canvas');
+  off.width=max;off.height=max/2;off.getContext('2d').drawImage(image,0,0,max,max/2);
+  return off;
+}
+function gpu(gl){
+  function shader(kind,src){
+    const s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  const program=gl.createProgram();
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es
+  void main(){
+    vec2 point=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+    gl_Position=vec4(2.*point-1.,0.,1.);
+  }`));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`#version 300 es
+    precision highp float;
+    uniform sampler2D sphere;
+    uniform vec3 forwardDir,dx,dy;
+    uniform vec2 screen;
+    out vec4 outColor;
+    void main(){
+      vec2 pos=gl_FragCoord.xy*2./screen-1.;
+      vec3 ray=normalize(forwardDir+pos.x*dx+pos.y*dy);
+      vec2 uv=vec2(0.5+atan(ray.x,ray.y)/6.28318530718,0.5-asin(clamp(ray.z,-1.,1.))/3.14159265359);
+      vec2 sx=dFdx(uv),sy=dFdy(uv);
+      sx.x-=round(sx.x);sy.x-=round(sy.x);
+      outColor=textureGrad(sphere,uv,sx,sy);
+    }`));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const u=Object.fromEntries(['forwardDir','dx','dy','screen'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const type=gl.TEXTURE_2D;
+  gl.bindTexture(type,gl.createTexture());
+  gl.texParameteri(type,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(type,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(type,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(type,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  return {
+    max:3300,
+    upload(img){
+      const plate=fitImage(img,Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),navigator.deviceMemory<4?4096:8192));
+      gl.texImage2D(type,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,plate);gl.generateMipmap(type);
+      if(gl.getError()!==gl.NO_ERROR)throw Error('GPU texture allocation failed');
+    },
+    paint(w,h,front,r,t){
+      gl.viewport(0,0,w,h);gl.uniform2f(u.screen,w,h);
+      gl.uniform3fv(u.forwardDir,front);gl.uniform3fv(u.dx,r);gl.uniform3fv(u.dy,t);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+  };
+}
+function cpu(surface){
+  // A software inverse projection keeps a file usable on machines without WebGL.
+  const c=surface.getContext('2d',{alpha:false});
+  let pixels,iw,ih,frame;
+  return {
+    get max(){return hands.size?600:1360},
+    upload(img){
+      iw=Math.min(4096,img.width);ih=iw/2;
+      const tmp=document.createElement('canvas'); tmp.width=iw;tmp.height=ih;
+      const src=tmp.getContext('2d');src.drawImage(img,0,0,iw,ih);
+      pixels=src.getImageData(0,0,iw,ih).data;
+    },
+    paint(w,h,f,r,t){
+      if(!frame||frame.width!==w||frame.height!==h)frame=c.createImageData(w,h);
+      const p=frame.data;
+      for(let y=0,i=0;y<h;y++){
+        const a=1-2*(y+.5)/h, bx=f[0]+a*t[0], by=f[1]+a*t[1], bz=f[2]+a*t[2];
+        for(let x=0;x<w;x++,i+=4){
+          const b=2*(x+.5)/w-1, X=bx+b*r[0],Y=by+b*r[1],Z=bz+b*r[2];
+          const u=(.5+Math.atan2(X,Y)/(2*Math.PI))*iw-.5;
+          const v=clamp((.5-Math.atan2(Z,Math.sqrt(X*X+Y*Y))/Math.PI)*ih-.5,0,ih-1);
+          const L=Math.floor(u),q=Math.floor(v),lo=(L+iw)%iw,hi=(lo+1)%iw,yy=Math.min(ih-1,q+1);
+          const r0=4*(q*iw+lo),r1=4*(q*iw+hi),r2=4*(yy*iw+lo),r3=4*(yy*iw+hi),fx=u-L,fy=v-q;
+          for(let k=0;k<3;k++)p[i+k]=(pixels[r0+k]*(1-fx)+pixels[r1+k]*fx)*(1-fy)+(pixels[r2+k]*(1-fx)+pixels[r3+k]*fx)*fy;
+          p[i+3]=255;
+        }
+      }
+      c.putImageData(frame,0,0);
+    }
+  }
+}
+let engine;
+function useFallback(){
+  if(canvas.getContext('2d')){engine=cpu(canvas);return}
+  const off=document.createElement('canvas');
+  off.style.cssText='pointer-events:none;z-index:-1';
+  stage.prepend(off);
+  canvas.style.opacity=.001;
+  engine=cpu(off);
+  engine.copy=off;
+}
+try{
+  const gl=new URLSearchParams(location.search).has('software')?null:canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true});
+  if(gl)engine=gpu(gl);else useFallback();
+}catch(e){useFallback()}
+canvas.addEventListener('webglcontextlost',ev=>{
+  ev.preventDefault();useFallback();if(photo&&loaded){engine.upload(photo);redraw()}
+});
+function redraw(){
+  if(!queued)queued=requestAnimationFrame(draw);
+}
+function draw(){
+  queued=0;
+  if(!loaded)return;
+  const target=engine.copy||canvas, ratio=canvas.clientWidth/canvas.clientHeight;
+  const factor=Math.min(devicePixelRatio||1,engine.max/Math.max(canvas.clientWidth,canvas.clientHeight),2);
+  const w=Math.max(2,Math.round(canvas.clientWidth*factor)),h=Math.max(2,Math.round(canvas.clientHeight*factor));
+  if(w!==target.width||h!==target.height){target.width=w;target.height=h}
+  const theta=yaw*rad,phi=tilt*rad,c=Math.cos(theta),s=Math.sin(theta),u=Math.cos(phi),v=Math.sin(phi);
+  const tx=Math.tan(fov*rad/2)*Math.min(1,ratio),ty=tx/ratio;
+  engine.paint(w,h,[s*u,c*u,v],[c*tx,-s*tx,0],[-s*v*ty,-c*v*ty,u*ty]);
+  const az=(Math.round(yaw)%360+360)%360;
+  $('#bearing svg').style.transform='rotate('+(-az)+'deg)';
+  txt('#bearing span',['北','东北','东','东南','南','西南','西','西北'][Math.round(az/45)%8]+' '+az+'°');
+  $('#facing').setAttribute('transform','rotate('+yaw+')');
+  const size=spots[here].side?18:76;
+  const ang=Math.atan(tx), a=size*Math.sin(ang), b=-size*Math.cos(ang);
+  $('#cone').setAttribute('d','M0,0 L'+(-a)+','+b+' A'+size+' '+size+' 0 0 1 '+a+','+b+' Z');
+}
+function back(){
+  const p=spots[here];
+  const tall=stage.clientWidth/stage.clientHeight<.91;
+  const extra=tall?(p.start?.portrait||0):0;
+  yaw=p.yaw+(p.start?.turn||0)+extra;tilt=clamp(p.tilt+(p.start?.lift||0),-60,60);
+  fov=(tall&&p.start?.portraitFov)||p.start?.fov||89;
+  redraw();
+}
+const svgNS='http://www.w3.org/2000/svg';
+function map(p){
+  const root=$('#plan'),panel=data.plans[p.side];
+  root.setAttribute('viewBox',panel.bounds.join(' '));
+  root.innerHTML=panel.body;
+  txt('#figtop span:first-child',p.side?'东侧片区 · 另图':'模型方位图');
+  $('#legend').hidden=!!p.side;
+  const r=p.side?4.4:16;
+  spots.forEach((q,i)=>{
+    if(p.side!==q.side||i===here)return;
+    const dot=document.createElementNS(svgNS,'circle');
+    const title=document.createElementNS(svgNS,'title');title.textContent=q.label;dot.append(title);
+    for(const [key,val] of Object.entries({cx:q.x,cy:q.y,r,class:'pin',role:'button',tabindex:'0','aria-label':'前往'+q.label}))dot.setAttribute(key,val);
+    dot.onclick=()=>go(i);
+    dot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}};
+    root.append(dot);
+  });
+  const pin=document.createElementNS(svgNS,'g');
+  pin.setAttribute('transform','translate('+p.x+' '+p.y+')');pin.style.pointerEvents="none";
+  pin.innerHTML='<g id="facing"><path id="cone" fill="#be4e27" opacity=".45"/></g><circle fill="#a33c23" stroke="white" stroke-width="'+r*.28+'" r="'+r*1.35+'"/><circle r="'+r*.38+'" fill="white"/>';
+  root.append(pin);
+}
+const atlas=$('#atlas'),largePlan=$('#largePlan'),destination=$('#destination');
+function choose(i){
+  const p=spots[i],panel=data.plans[p.side];
+  destination.value=String(i);
+  largePlan.setAttribute('viewBox',panel.bounds.join(' '));
+  largePlan.innerHTML=panel.body;
+  txt('#atlasHelp',p.side?'东侧研究生区另图 · 北 ↑　可在下方列表切换片区。':'教学区与文一苑 · 北 ↑　点地图圆点或在下方选站，实线为东线，虚线为西线。');
+  const r=p.side?4.4:13;
+  for(const [k,q] of spots.entries()){
+    if(q.side!==p.side)continue;
+    const dot=document.createElementNS(svgNS,'circle');
+    const title=document.createElementNS(svgNS,'title');title.textContent=q.label;dot.append(title);
+    for(const [key,val] of Object.entries({cx:q.x,cy:q.y,r,class:k===i?'pin selected':'pin'}))dot.setAttribute(key,val);
+    largePlan.append(dot);
+  }
+  const locate=document.createElementNS(svgNS,'circle');
+  for(const [key,val] of Object.entries({cx:p.x,cy:p.y,r:r*1.9,class:'locator'}))locate.setAttribute(key,val);
+  largePlan.append(locate);
+  $('#enter').textContent=i===here?'回到此处':'进入';
+}
+largePlan.onclick=e=>{
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(largePlan.getScreenCTM().inverse());
+  const side=spots[Number(destination.value)].side;
+  let range=side?9:40, loc=-1;
+  spots.forEach((p,i)=>{
+    const d=Math.hypot(p.x-pt.x,p.y-pt.y);
+    if(p.side===side&&d<range){range=d;loc=i}
+  });
+  if(loc>=0)choose(loc);
+};
+destination.onchange=()=>choose(Number(destination.value));
+$('#enlarge').onclick=()=>{choose(here);atlas.showModal()};
+$('#enter').onclick=()=>{
+  const i=Number(destination.value);
+  atlas.close();
+  if(i!==here)go(i);
+  if(stage.getBoundingClientRect().top<0)stage.scrollIntoView({block:'start'});
+  canvas.focus({preventScroll:true});
+};
+const links=[],sections=new Map();
+spots.forEach((p,i)=>{
+  destination.add(new Option(pad(i+1)+'　'+p.label,String(i)));
+  let block=sections.get(p.area);
+  if(!block){
+    block=document.createElement('section');const heading=document.createElement('h3');
+    heading.textContent=p.area;block.append(heading);$('#links').append(block);sections.set(p.area,block);
+  }
+  const item=document.createElement('button'),number=document.createElement('span');
+  number.textContent=pad(i+1);item.append(number,p.label);
+  item.onclick=()=>{go(i);if(stage.getBoundingClientRect().top<0)stage.scrollIntoView({block:'start'})};
+  block.append(item);links.push(item);
+});
+const choices=$('#moments');
+const transfer=$('#transfer'),code=$('#code');
+if(data.version==='xiasha72'&&!data.preview)$('#bridge').hidden=false;
+function visitCode(){
+  const az=Math.round(((yaw%360+360)%360)*1000)%360000/1000;
+  return ['HDU72',spots[here].key,currentMoment.native,az.toFixed(3),tilt.toFixed(3),fov.toFixed(3)].join(' ');
+}
+$('#bridge').onclick=()=>{
+  const v=currentMoment;
+  const extra=v.native===v.frame?'原始时刻':'相同光照预设，行人位置可能不同';
+  txt('#where',spots[here].label+' · '+v.label+'　'+extra+'，第 '+v.native+' 帧。');
+  code.value=visitCode();
+  txt('#copied','');
+  transfer.showModal();
+};
+$('#copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(code.value);
+    txt('#copied','已复制，粘贴到 HDU 面板即可。');
+  }catch(_){
+    code.focus();code.select();
+    txt('#copied','文字已选中，请按 Ctrl+C 或使用系统的复制功能。');
+  }
+};
+for(const close of document.querySelectorAll('.dismiss'))close.onclick=()=>close.closest('dialog').close();
+if(spots.some(p=>p.variants?.length>1)){
+  $('#people').hidden=false;
+  txt('#help','点站名或圆点换景。方向键环视，Home 回正，[ 和 ] 换站。轻点画面或按 H 隐藏和显示控件。');
+}
+function go(i,variant,keep=false){
+  i=(i+count)%count;
+  const p=spots[i], options=p.variants||[], index=++latest;
+  const selected=options[variant]||options[p.default]||{image:i,label:p.phase,plate:p.key};
+  currentMoment=selected;
+  const shift=keep&&i===here;
+  if(i!==here)stage.classList.remove('clean');
+  const phase=selected.label;
+  if(i!==here){
+    choices.replaceChildren();
+    choices.hidden=options.length<2;
+    if(!choices.hidden)options.forEach((choice,n)=>{
+      const b=document.createElement('button');
+      b.textContent=choice.label;
+      b.title=p.label+' · '+choice.label+' · 第 '+choice.frame+' 帧';
+      b.onclick=()=>go(i,n,true);
+      choices.append(b);
+    });
+  }
+  Array.from(choices.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(selected===options[n])));
+  here=i;
+  txt('#number',pad(i+1)+' / '+count+'　'+p.area);
+  txt('#place h2',p.label);txt('#words',p.note);txt('#sky',phase);
+  txt('#meta span:first-child',p.key+(options.length>1?'　'+selected.frame:''));txt('#meta span:last-child','Z '+p.z.toFixed(2)+' m');
+  txt('#caption small','HDU  /  '+pad(i+1)+'  ·  '+phase);txt('#caption span',p.label);
+  txt('#next span:last-child',spots[(i+1)%count].label+'  →');
+  links.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));
+  document.title=p.label+' · 杭电全景漫游';
+  if(!shift){map(p);back()}
+  try{history.replaceState(null,'','#'+selected.plate)}catch(e){}
+  if(pending){pending.onload=pending.onerror=null;pending.removeAttribute('src')}
+  const img=new Image();img.decoding='async';pending=img;
+  loaded=false;$('#loading').hidden=false;txt('#loading','正在展开全景…');
+  img.onload=()=>{
+    if(latest!==index)return;
+    photo=img;pending=null;
+    try{engine.upload(photo)}catch(e){useFallback();engine.upload(photo)}
+    loaded=true;$('#loading').hidden=true;redraw();
+  }
+  img.onerror=()=>{if(latest===index)txt('#loading','全景读取失败，请重新打开完整的 HTML 文件')};
+  img.src='data:image/webp;base64,'+$('#plate'+selected.image).textContent;
+}
+function start(){
+  const key=location.hash.slice(1);
+  const i=spots.findIndex(p=>p.key===key||p.variants?.some(v=>v.plate===key));
+  if(i<0)go(0);
+  else go(i,spots[i].variants?.findIndex(v=>v.plate===key),i===here);
+}
+function zoom(delta){fov=clamp(fov+delta,33,114);redraw()}
+function pan(x,y){yaw=(yaw+x)%360;tilt=clamp(tilt+y,-89.5,89.5);redraw()}
+function hideHelp(){$('#tip').hidden=true}
+let tap;
+canvas.onpointerdown=e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  hideHelp();canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
+  hands.set(e.pointerId,[e.clientX,e.clientY]);redraw();
+  tap=hands.size===1?[e.clientX,e.clientY,e.timeStamp,e.pointerId]:null;
+}
+function pinch(){
+  const [a,b]=hands.values();return Math.hypot(b[0]-a[0],b[1]-a[1]);
+}
+canvas.onpointermove=e=>{
+  if(!hands.has(e.pointerId))return;
+  if(tap&&Math.hypot(tap[0]-e.clientX,tap[1]-e.clientY)>5)tap=null;
+  const old=hands.get(e.pointerId),base=hands.size===2?pinch():0;
+  hands.set(e.pointerId,[e.clientX,e.clientY]);
+  if(hands.size===2)zoom((base-pinch())*.17);
+  if(hands.size!==1)return;
+  const scale=fov/Math.max(canvas.clientWidth,canvas.clientHeight);
+  pan((old[0]-e.clientX)*scale,(e.clientY-old[1])*scale);
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(e.type==='pointerup'&&tap&&e.pointerId===tap[3]&&e.timeStamp-tap[2]<500)stage.classList.toggle('clean');
+  tap=null;hands.delete(e.pointerId);redraw();
+};
+canvas.addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;
+  e.preventDefault();hideHelp();zoom(clamp(e.deltaY*(e.deltaMode?2:.04),-9,9))
+},{passive:false});
+canvas.ondblclick=back;
+$('#reset').onclick=back;$('#plus').onclick=()=>zoom(-9);$('#minus').onclick=()=>zoom(9);
+$('#lt').onclick=()=>go(here-1);$('#rt').onclick=$('#next').onclick=()=>go(here+1);
+function expanded(){
+  const on=Boolean(document.fullscreenElement||stage.classList.contains('expanded'));
+  if(!on)stage.classList.remove('clean');
+  ['title','aria-label'].forEach(key=>$('#expand').setAttribute(key,on?'退出全屏':'全屏'));
+  document.body.style.overflow=on?'hidden':'';
+  redraw();
+}
+$('#expand').onclick=async()=>{
+  if(document.fullscreenElement){await document.exitFullscreen();return}
+  if(stage.classList.contains('expanded'))stage.classList.remove('expanded');
+  else{try{await stage.requestFullscreen()}catch(e){stage.classList.add('expanded')}}
+  expanded()
+}
+document.addEventListener('fullscreenchange',expanded);
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]'))return;
+  if(e.key.toLowerCase()==='h'){if(!e.repeat){hideHelp();stage.classList.toggle('clean')}return}
+  if(e.key==='Escape'&&stage.classList.contains('clean')){stage.classList.remove('clean');return}
+  const actions={ArrowLeft:()=>pan(-6,0),ArrowRight:()=>pan(6,0),ArrowUp:()=>pan(0,5),ArrowDown:()=>pan(0,-5),'+':()=>zoom(-6),'=':()=>zoom(-6),'-':()=>zoom(6),'[':()=>go(here-1),']':()=>go(here+1),Home:back};
+  if(e.key==='Escape'&&stage.classList.contains('expanded')){stage.classList.remove('expanded');expanded();return}
+  if(Object.hasOwn(actions,e.key)){e.preventDefault();hideHelp();actions[e.key]()}
+});
+new ResizeObserver(redraw).observe(stage);
+window.addEventListener('hashchange',start);
+txt('#basis',(data.preview?'低采样预览 · ':'')+'杭州电子科技大学下沙校区 · '+count+' 处全景　'+data.version+' · 同一场景，Cycles '+data.width+' × '+data.width/2+'，'+data.samples+' 采样。可原地环视或切换观景点，连续行走请打开 Blender 漫游工程。Z 为相机相对场景基准面的高度。');
+start();
+</script>
+</body>
+</html>

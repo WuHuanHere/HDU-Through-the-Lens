@@ -1,0 +1,6 @@
+VERSION 1
+8d0da10e-2283-5eeb-b50a-ee2cdc782c17:Courtyard/Plants:Plants
+1bada48d-f032-5644-a571-d955b0b0945a:Courtyard/Furniture:Furniture
+93d00758-3e25-5fa6-ba0e-9a0d96aae2cc:Courtyard/Figures:Figures
+7d331887-0427-5422-8034-1c7fee79a7f9:Courtyard/Architecture:Architecture
+94413612-9bb0-5c96-be05-4d0dbc7fcff5:Courtyard/Materials:Materials

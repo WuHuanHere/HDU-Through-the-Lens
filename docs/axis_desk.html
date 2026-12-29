@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>逐光 · 杭州电子科技大学下沙校区 ｜ HDU Through the Lens</title>
+<style>
+:root{
+  --paper:#f6f4ed;--card:#ebece3;--ink:#162e2d;--muted:#586865;--line:#cbd0c5;
+  --rust:#a33e21;--deep:#112b2d;--gold:#de9462;--mono:ui-monospace,"JetBrains Mono",Consolas,"Liberation Mono",monospace;
+  --serif:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
+  font-family:"Noto Sans CJK SC","PingFang SC","Microsoft Yahei",system-ui,sans-serif;
+  color:var(--ink);background:var(--paper);font-synthesis:none;scroll-padding-top:1.2rem
+}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}
+body{font-size:15px;min-width:296px}
+a{color:inherit;text-decoration:none}a:hover{color:var(--rust)}
+button,input,select{font:inherit;color:inherit}button,a,select,input{touch-action:manipulation}
+button,select{cursor:pointer;border:0;background:none;padding:0}button:disabled{cursor:default}
+button:not(:disabled):hover{color:var(--rust)}
+:focus-visible{outline:3px solid #d36736;outline-offset:4px}button,input{margin:0}
+svg{display:block}svg.icon{width:1.23rem;height:1.23rem;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}.wrap{width:min(94%,1580px);margin:auto}
+.warning{text-align:center;background:#ffce8a;color:#452000;padding:.4rem}
+.visually{clip-path:inset(50%);height:1px;width:1px;overflow:hidden;position:absolute;white-space:nowrap}
+.mast{display:flex;justify-content:space-between;align-items:center;padding:clamp(15px,2vw,31px) 0;gap:1rem;border-bottom:1px solid var(--ink)}
+.sign{display:flex;align-items:center;gap:clamp(12px,1.3vw,21px)}
+.mark{height:clamp(43px,4.4vw,71px);width:auto;color:var(--rust)}
+h1,h2,.name,.season strong{font-family:var(--serif)}
+h1{font-size:clamp(30px,3.02vw,50px);font-weight:800;line-height:1.27;letter-spacing:.14em}
+.eyebrow{font:600 clamp(9px,.71vw,11px)/1.25 var(--mono);letter-spacing:.16em}
+.brandtext{display:grid;gap:.27rem}
+.campus{border-left:1px solid var(--line);padding-left:1.3rem;display:grid;gap:.28rem;font-size:14px;letter-spacing:.1em;font-weight:500}
+.campus small{font-size:12px;color:var(--muted);letter-spacing:.18em}
+.mast nav{display:flex;gap:clamp(18px,2.1vw,34px);align-items:center;font-size:14px;font-weight:500}
+.mast nav a{white-space:nowrap}
+.enter{display:inline-flex;align-items:center;justify-content:center;gap:.58rem;background:var(--deep);color:#f2f2e9;padding:12px 19px;border-radius:3px;transition:background .18s}
+.enter:hover{background:var(--rust);color:white}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;min-height:72px}
+#tabs{display:flex;gap:clamp(14px,2.2vw,38px);align-items:center}
+#tabs button{padding:.7rem 0;font-size:15px;display:inline-block;white-space:nowrap;position:relative;font-weight:500}
+#tabs small{font:12px var(--mono);color:var(--muted);margin-left:.6rem}
+#tabs button[aria-pressed=true],#tabs button[aria-pressed=true] small{color:var(--rust)}
+#tabs button[aria-pressed=true]:after{content:"";position:absolute;height:2px;inset:auto 0 0;background:var(--rust)}
+.edition{color:var(--muted);letter-spacing:.1em;font-size:12px;white-space:nowrap}
+#screen{display:grid;grid-template-columns:minmax(0,2.85fr) minmax(290px,1fr);align-items:stretch;gap:clamp(18px,2.1vw,38px)}
+#filmBox{min-width:0;align-self:start}
+#labels{display:grid;grid-template-columns:1fr 1fr;color:var(--paper);background:var(--deep);text-align:center;padding:.6rem;font-size:13px;letter-spacing:.1em}
+#labels span+span{border-left:1px solid #ffffff61}
+#monitor{display:block;background:#101c20;width:100%;aspect-ratio:16 / 9;object-fit:contain}
+#projection{position:relative}
+#hold{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#screen.duet{grid-template-columns:minmax(0,1fr)}
+#screen.duet #monitor{aspect-ratio:32/9}
+#monitor:fullscreen{height:100vh;aspect-ratio:auto}
+.control{padding:0 16px 5px;color:white;background:var(--deep)}
+.slider{position:relative;padding:6px 0 0}
+#rail{position:absolute;left:7px;right:7px;top:10px;pointer-events:none;height:12px;overflow:hidden}
+#rail i{position:absolute;width:1px;height:100%;background:#e9e9db88}
+#timebar{width:100%;position:relative;display:block;height:20px;appearance:none;background:transparent;cursor:pointer;accent-color:var(--gold)}
+#timebar::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--gold) var(--pos),#81908e91 var(--pos))}
+#timebar::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--gold) var(--pos),#81908e91 var(--pos))}
+#timebar::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#f8efe1;margin-top:-4.5px}
+#timebar::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#f8efe1;border:0}
+#timebar:focus-visible{outline-offset:1px}
+.controlRow,.actions{display:flex;align-items:center;justify-content:space-between;gap:clamp(5px,.8vw,15px)}
+.actions{gap:2px}.actions button{display:grid;place-items:center;width:39px;height:40px;color:var(--paper);border-radius:3px}
+.actions button:disabled{opacity:.4}
+.actions button:not(:disabled):hover,.actions button[aria-pressed=true]{color:#ffbd87;background:#ffffff11}
+#play .icon{width:24px;height:24px;stroke-width:1.4}
+#elapsed{font:13px var(--mono);white-space:nowrap;margin-left:7px;font-variant-numeric:tabular-nums}
+#length{color:#bdc7c1}
+#rate{font:13px var(--mono);border:1px solid transparent;margin:0 5px;appearance:auto;background:var(--deep);height:33px}
+#rate:focus{border-color:#c2d4cf}
+#message{padding:12px 0;color:var(--rust)}
+#ledger{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:15px 0 0}
+#shadeRow{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:6px}
+#shadeRow span{color:var(--muted)}
+#shadeRow button{color:var(--rust);padding:9px 0}
+#shadeRow button:hover{text-decoration:underline;text-underline-offset:4px}
+#shadeRow small{font:12px var(--mono);margin-right:.45rem}
+#shadeRow .swap{color:var(--ink);margin-left:auto}
+.choose{min-width:0;display:flex;align-items:center;gap:.65rem}
+.choose span{font-size:13px;color:var(--muted)}
+#chapters{font-size:14px;max-width:23em;min-width:0;letter-spacing:.01em;font-weight:500;padding:.38rem 0}
+#frameForm{display:flex;align-items:center;gap:.5rem;white-space:nowrap;font:13px var(--mono)}
+#frameForm label{display:flex;align-items:center;gap:.32rem}
+#frame{width:6.6ch;text-align:center;border:0;border-bottom:1px solid #808f86;font:15px var(--mono);background:transparent;padding:.25rem 0;border-radius:0}
+#frameForm button{font:500 13px "Noto Sans CJK SC",sans-serif;color:var(--rust);padding:5px 0 5px 4px}
+#instrument{min-width:0;display:flex;flex-direction:column}
+.readout{border-top:2px solid var(--ink);padding-top:16px}
+.routeTag{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font:12px var(--mono);letter-spacing:.055em}
+#shotId{color:var(--rust);font-weight:700}
+#name{font-size:clamp(22px,1.7vw,29px);line-height:1.48;font-weight:650;letter-spacing:.03em;margin:10px 0 14px;text-wrap:balance}
+#mapArea{min-height:195px;position:relative;flex:1;overflow:hidden;background:#e6eadd;border:1px solid #d3d9cd}
+#map{width:100%;height:100%;position:absolute;inset:0}
+#map path,#map circle{fill-rule:evenodd}
+.site path{fill:#e5eadc;stroke:#c1cbb8;stroke-width:2}
+.water{fill:#9fc5c3}.road{fill:none;stroke:#f6f6ee;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.roof{fill:#c4c9bc;stroke:#acb4a9;stroke-width:.9}
+.oval{fill:#d7dfc8;stroke:#c59782;stroke-width:8}
+.question{fill:#d1cbb7;stroke:#ac9784;stroke-width:.55}
+.pier{fill:#816354}
+.track{fill:none;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#route{stroke:#bd4c25;stroke-opacity:.53;stroke-dasharray:3 5}
+#done{stroke:#a73917}#previous{stroke:#326671;stroke-dasharray:5 4}
+#pointer{fill:var(--rust);stroke:#fffdf4;stroke-width:1.6}
+#sight{fill:#dd6927;opacity:.21}
+#names text{font-family:"Noto Sans CJK SC",sans-serif;font-weight:500;fill:#344b46;paint-order:stroke;stroke:#edf0e6;stroke-width:.27em;stroke-linejoin:round}
+#north{position:absolute;top:10px;right:10px;width:21px;color:#284943}
+#ruler{position:absolute;bottom:10px;left:11px;border:solid var(--muted);border-width:0 1px 1px;text-align:center;line-height:6px}
+#ruler span{position:relative;top:-5px;font:11px var(--mono);white-space:nowrap}
+.profile{padding:15px 0 12px;min-width:0}
+.metrics{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;white-space:nowrap;color:var(--muted);font-size:12px}
+.metrics b{color:var(--ink);font:600 clamp(14px,1.16vw,19px) var(--mono);margin:0 4px}
+#plot{display:block;width:100%;height:38px;overflow:visible;cursor:crosshair;margin-top:5px}
+#fill{fill:url(#fade)}
+#elevation{fill:none;stroke:#476b5d;stroke-width:1.6;vector-effect:non-scaling-stroke}
+#cursor{stroke:#a94727;stroke-width:2;vector-effect:non-scaling-stroke}
+.steps{text-align:center}.steps .enter{width:100%;font-weight:500;font-size:14px;padding:14px}
+.hint{color:var(--muted);font-size:12px;margin-top:.55rem;line-height:1.75}
+#screen.duet #instrument{display:grid;grid-template-columns:1fr 1.24fr 1fr;grid-template-rows:auto auto;gap:4px 2rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.duet .readout{border-top:0}
+.duet #mapArea{grid-column:2;grid-row:1/3;min-height:243px}
+.duet .profile{grid-column:1}.duet .steps{grid-column:3;grid-row:1/3;align-self:center}
+#moments,#work{margin-top:clamp(38px,5.2vw,86px);padding-top:22px;border-top:1px solid var(--ink)}
+.overline{display:flex;align-items:baseline;gap:1rem;justify-content:space-between;margin-bottom:24px}
+.overline h2{font-size:clamp(23px,2vw,33px);font-weight:700;letter-spacing:.04em}
+.overline small,.data{font:12px/1.7 var(--mono);color:var(--muted);letter-spacing:.05em}
+.line{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.5vw,24px)}
+.moment{text-align:left;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.moment img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--deep)}
+.moment:hover img,.moment:focus-visible img{outline:2px solid var(--rust);outline-offset:3px}
+.season{display:flex;align-items:center;gap:.65rem;margin:.72rem 0 .24rem}
+.season b{color:var(--rust);font-family:var(--serif);font-size:1.42rem;font-weight:600}
+.season strong{font-size:clamp(16px,1.28vw,21px);font-weight:650}
+.season small{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+.description{line-height:1.8;font-size:13px;color:var(--muted)}
+.filmnote{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding-top:26px}
+.filmnote p,.footer p{line-height:1.95;color:var(--muted);max-width:60em;font-size:14px}
+.filmnote a,.footlinks a,.footer a{white-space:nowrap;color:var(--rust);border-bottom:1px solid #a33e2155;padding-bottom:2px}
+.filmnote a:hover,.footer a:hover{border-color:currentColor}
+.filmnote .studies{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:flex-end}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,46px)}
+.files h3{font-size:14px;color:var(--muted);margin:0 0 .6rem;font-weight:500}
+.files a{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.files a span{color:var(--muted);font:12px var(--mono);text-align:right}
+.footer{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap;margin-top:2.6rem;padding:20px 0 42px;border-top:1px solid var(--line)}
+.footer p{font-size:12px;line-height:2}
+@media(min-width:1000px) and (max-height:815px){
+ .mast{padding:13px 0}.mark{height:46px}h1{font-size:30px}.modebar{min-height:61px}
+ .wrap{width:min(94%,calc(100vh * 2.24),1580px)}#name{font-size:23px}
+}
+@media(max-width:1180px){
+ #screen{grid-template-columns:minmax(0,2.35fr) minmax(265px,1fr);gap:20px}
+ #mapArea{min-height:176px}.profile{padding:12px 0}#plot{height:29px}.campus{display:none}.actions button{width:35px}
+ .actions button#full{width:31px}.readout{padding-top:11px}#name{margin:7px 0 10px;font-size:21px}
+ #tabs{gap:19px}#tabs button{gap:.42rem;font-size:14px}.stepText{display:none}
+ .description{font-size:12px}.files a{font-size:13px}
+}
+@media(max-width:940px){
+ #screen{display:flex;flex-direction:column}.edition{display:none}#filmBox{width:100%}
+ #instrument,#screen.duet #instrument{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto 1fr;gap:10px 24px;padding-top:0;border-top:0}
+ #mapArea,.duet #mapArea{grid-column:1;grid-row:1/4;min-height:248px}
+ .readout,.duet .readout{grid-column:2;grid-row:1;border-top:1px solid var(--ink)}.profile,.duet .profile{grid-column:2;grid-row:2;padding:4px 0}
+ .steps,.duet .steps{grid-column:2;grid-row:3;align-self:end}.steps .enter{padding:11px}
+ #name{margin-bottom:0}.overline small{font-size:11px}
+ .line{grid-template-columns:1fr 1fr;gap:20px}.files{grid-template-columns:1fr 1fr}.files>div:last-child{grid-column:1/-1}
+}
+@media(max-width:660px){
+ .wrap{width:92%}.mast{padding:14px 0;gap:.5rem}.mark{height:39px}.sign{gap:9px}.eyebrow{font-size:8px;letter-spacing:.08em}.mast h1{font-size:26px}
+ .mast nav{font-size:13px;gap:14px}.mast nav a:first-child{display:none}.mast .enter{padding:9px 11px;font-size:13px;gap:.36rem}
+ .mast .enter svg{width:.9rem}.modebar{min-height:54px;gap:0}#tabs{justify-content:space-between;width:100%;gap:5px}#tabs button{font-size:13px}#tabs small{display:none}
+ .control{padding:0 7px 4px}.actions button{width:33px;height:35px}#play .icon{width:20px;height:20px}
+ #elapsed{margin-left:3px;font-size:11px}#length{display:none}#rate{margin:0 1px;font-size:12px;width:3.9em}
+ #screen{gap:16px}.controlRow{gap:0}#ledger{gap:.25rem;padding-top:9px}
+ #shadeRow{gap:.8rem;font-size:12px;margin-top:3px}#shadeRow span,#shadeRow small{display:none}
+ .choose span{display:none}#chapters{font-size:13px;max-width:52vw}#frameForm{font-size:12px;gap:.2rem}#frame{font-size:13px}#frameForm button{font-size:12px}
+ #instrument,#screen.duet #instrument{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:9px 14px}
+ .readout,.duet .readout{grid-column:1/-1;grid-row:1;display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+ .routeTag{display:grid;gap:.32rem;font-size:11px;flex-shrink:0}#name{max-width:70%;font-size:17px;margin:0;text-align:right}
+ #mapArea,.duet #mapArea{grid-column:1;grid-row:2/4;min-height:168px}
+ .profile,.duet .profile{grid-column:2;grid-row:2}.steps,.duet .steps{grid-column:2;grid-row:3}.steps .enter{padding:9px;font-size:12px;gap:.3rem}
+ .steps .enter svg{width:14px}.hint{font-size:11px;margin-top:.4rem;line-height:1.6}#labels{font-size:11px;padding:.4rem;letter-spacing:0}
+ .metrics{display:grid;gap:5px}.metrics b{font-size:14px}#plot{height:26px}.overline{flex-wrap:wrap;margin-bottom:15px;gap:.32rem}
+ .overline small{width:100%;font-size:10px}#moments,#work{padding-top:16px;margin-top:32px}.line{gap:16px 11px}
+ .season{gap:.35rem;margin:.5rem 0 0;flex-wrap:wrap}.season b{font-size:1.12rem}.season strong{font-size:14px}.season small{font-size:10px}
+ .description{display:none}.filmnote{display:block;padding-top:16px}.filmnote p{font-size:13px}.filmnote a{display:inline-block;margin-top:.5rem;font-size:13px}
+ .files{grid-template-columns:1fr;gap:21px}.files a{padding:.75rem 0}.files h3{font-size:12px}.footer{margin-top:2rem;padding-bottom:28px}.footer p{font-size:11px}
+}
+@media(max-width:380px){.mast nav a:not(.enter){display:none}#rate{width:3.4em}.actions{gap:0}.actions button{width:29px}#tabs button{font-size:12px}#elapsed{font-size:10px}.steps .enter svg{display:none}}
+#detailRow{display:flex;align-items:center;flex-wrap:wrap;column-gap:1rem;font-size:13px;margin-top:6px}
+#detailRow span,#detailRow button:disabled{color:var(--muted)}
+#detailCues{display:flex;gap:1rem;flex-wrap:wrap}
+#detailCues button{color:var(--rust);padding:9px 0}
+#detailCues button[aria-current=true],#detailRow button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+#detailRow #swapDetail{margin-left:auto;padding:9px 0}
+@media(max-width:1130px){#tabs:has([data-source=detail]) small{display:none}}
+@media(max-width:660px){
+ #detailRow{font-size:12px}#detailRow span{display:none}#detailCues{gap:.85rem}
+ #tabs:has([data-source=detail]) button{font-size:clamp(11.5px,3.5vw,13px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#rhythm{margin-top:22px;border-top:1px solid var(--line)}
+#rhythm summary,.measurebar,.nudge,.scaleBar,.beatMarks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#rhythm summary{cursor:pointer;list-style:none;min-height:50px;color:var(--ink);font-size:14px;letter-spacing:.06em}
+#rhythm summary::-webkit-details-marker{display:none}
+#rhythm summary:after{content:"＋";color:var(--rust);font:21px var(--mono)}
+#rhythm[open] summary:after{content:"−"}
+#meterPosition,.scaleBar,#beatTime,.bandLabels b{font:13px var(--mono);letter-spacing:0;font-variant-numeric:tabular-nums}
+#meterPosition{margin-left:auto;color:var(--muted)}
+#beatGrid{padding:8px 0 2px}
+.measurebar,.scaleBar{justify-content:space-between}
+.measurebar{gap:8px;font-size:16px}
+.nudge{gap:6px}
+.nudge button,.beatMarks button{border:1px solid var(--line);min-height:38px;padding:6px 12px;font-size:13px;border-radius:4px}
+.nudge button:disabled{opacity:.44}
+.beatData{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;margin:12px 0 18px}
+.bandLabels{color:var(--rust);font-size:13px;line-height:1.7;display:grid;grid-template-rows:repeat(2,64px);align-items:center}
+.bandLabels div+div{color:#174c4a}
+.bandLabels b{display:block;font-size:14px;white-space:nowrap}
+.scaleBar{font-size:11px;margin-top:7px;color:var(--muted);gap:2px;flex-wrap:nowrap}
+.pulseLine{position:relative}
+.pulseLine:focus-within{outline:2px solid var(--rust);outline-offset:4px}
+#beatChart{width:100%;height:128px}
+#beatSelect{cursor:crosshair;position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y;appearance:none}
+#beatSelect::-webkit-slider-thumb{appearance:none;height:100%;width:calc(100% / 192)}
+#beatSelect::-moz-range-thumb{border:0;height:100%;width:calc(100% / 192)}
+.beatMarks{gap:6px}
+.beatMarks button{color:var(--ink);font-size:13px;padding:5px 10px}
+.beatMarks button:hover,.nudge button:enabled:hover{border-color:var(--rust);color:var(--rust)}
+#beatHelp{font-size:13px;line-height:1.75;color:var(--muted);max-width:86em;margin:12px 0 0}
+@media (max-width:760px){
+ #rhythm summary{gap:6px;font-size:13px}
+ .measurebar{font-size:14px}
+ .beatData{display:block}
+ .bandLabels{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 12px}
+ .bandLabels b{font-size:12px}
+ #beatGrid{padding:0}
+ #beatChart{height:105px}
+ #meterPosition{font-size:12px}
+ .nudge button{min-height:42px}
+}
+#tabs:has([data-source="master"]){gap:clamp(9px,1.7vw,30px)}
+@media(max-width:1340px){.modebar:has([data-source="span"]) .edition{display:none}}
+@media(max-width:1210px){#tabs:has([data-source="span"]) small{display:none}}
+@media(max-width:715px){#tabs:has([data-source="span"]) span{display:none}}
+@media(max-width:1180px){.modebar:has([data-source="master"]) .edition{display:none}}
+@media(max-width:850px){#tabs:has([data-source="master"]) small{display:none}}
+@media(max-width:560px){
+ #tabs:has([data-source="master"]){gap:4px}
+ #tabs:has([data-source="master"]) span{display:none}
+}
+.takeRack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 2.4rem}
+.takeRack:empty,.takeIntro:has(+ .takeRack:empty){display:none}
+.takeIntro{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 1rem}
+.takeIntro h3{font-size:15px;margin:0;font-weight:500}
+.takeIntro p{color:var(--muted);font-size:13px;line-height:1.75}
+.take{background:var(--card);border-top:2px solid #567a70;padding:12px 16px}
+.take a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;font:12px var(--mono)}
+.take small{color:var(--rust);font-size:13px}.take span{grid-column:2;grid-row:1}
+.take strong{grid-column:1/-1;font:600 17px var(--serif)}
+.take button{font-size:12px;color:var(--muted);padding:12px 0 5px;text-align:left;width:100%}
+.take button:hover{text-decoration:underline;color:var(--rust);text-underline-offset:4px}
+#sameFrame{color:var(--rust);font-size:13px;font-weight:500;white-space:nowrap;min-height:38px}
+#sameFrame:hover{color:var(--deep)}
+.cueGroup{display:flex;gap:clamp(.45rem,1.6vw,1.7rem);align-items:center;flex-wrap:wrap}
+html:has(#scope[open]){overflow:hidden}
+#scope{width:96vw;height:96vh;height:96dvh;max-width:none;max-height:none;padding:0;border:1px solid #445555;border-radius:5px;
+  color:#f4f4eb;background:#122526;font-size:14px;overflow:auto;overscroll-behavior:contain}
+#scope[open]{display:grid;grid-template-rows:auto minmax(130px,1fr) auto}
+#scope::backdrop{background:rgba(2,11,12,.86)}
+.scopeBar{display:flex;align-items:center;gap:8px 18px;justify-content:space-between;flex-wrap:wrap;padding:10px 18px}
+#scopeTitle{font:500 19px var(--serif);margin:0}#scopeFrame{font:15px var(--mono);color:#efbb8d}
+#scope button,#scopeFile{min-height:36px;padding:6px 11px;border:1px solid #526361;border-radius:3px;
+  display:inline-flex;align-items:center;justify-content:center;color:#ecf1e9;font-size:13px}
+#scope button:enabled:hover,#scopeFile:hover{background:#2a4745}
+#scope button[aria-pressed=true],#scope button[aria-current=true]{background:#e1ece4;color:var(--deep);border-color:#ecf7ee}
+#scope button:disabled{opacity:.48}#scope :focus-visible{outline-color:#efbb8d}
+.scopeTools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#scopeArea{min-height:0;min-width:0;position:relative;background:#071314}
+#scopeScreen{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;align-items:flex-start;scrollbar-color:#66736c #0a1716}
+#scopeScreen video,#scopeScreen img{flex:none;display:block;margin:auto;width:100%;height:100%;object-fit:contain;max-width:none;user-select:none}
+#scopeScreen[data-pixel] video,#scopeScreen[data-pixel] img{width:var(--width);height:var(--height);cursor:grab}
+#scopeScreen[data-pixel]:active video,#scopeScreen[data-pixel]:active img{cursor:grabbing}
+#scopeArea:has([aria-busy=true])::after{position:absolute;inset:0;content:"";background:#071314}
+#scopeError{position:absolute;inset:40% 6% auto;text-align:center;color:#f0ccb1;line-height:1.7;pointer-events:none}
+#scopeFoot{padding:10px 18px 14px;display:grid;gap:8px}
+#scopeScrub{display:flex;align-items:center;gap:12px}
+#scan{flex:1;min-width:0;height:26px;accent-color:#e6b085;cursor:pointer}
+#scopeMeta{display:flex;gap:8px 18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#scopeNote{font-size:12px;color:#b8cdc6;line-height:1.65}
+#scopePins{font-size:12px;color:#d4dfd7}#scopePins button{font:12px var(--mono)}
+@media(max-width:1180px){.takeRack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .takeRack{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .take{padding:10px 12px}.take strong{font-size:16px}
+ #scope{width:100vw;height:100vh;height:100dvh;border:none;border-radius:0}
+ .scopeBar,#scopeFoot{padding:9px 10px}.scopeBar{column-gap:7px}
+ #scopeTitle{font-size:16px}#scopeFrame{font-size:13px}
+ #scope button,#scopeFile{font-size:12px;padding:5px 8px;min-height:39px}
+ #scopePins button{padding:5px 6px;font-size:11px}
+ #scopePins{gap:4px}#scopeScrub{gap:6px}
+ #ledger:has(#sameFrame:not([hidden])){flex-wrap:wrap;gap:4px 12px}
+ #ledger:has(#sameFrame:not([hidden])) .choose{flex:1 0 100%}
+ #ledger:has(#sameFrame:not([hidden])) #chapters{max-width:100%}
+ #ledger:has(#sameFrame:not([hidden])) .cueGroup{justify-content:space-between;flex:1}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .scopeBar,#scopeFoot{padding:4px 12px;gap:4px}
+ #scope button,#scopeFile{min-height:29px;padding:3px 7px}
+ #scopeNote{max-width:44vw;font-size:11px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #scope[open]:not(:has([data-pixel])){
+   height:max-content;max-height:98dvh;inset:50% auto auto 0;margin:0;transform:translateY(-50%);
+   grid-template-rows:max-content auto max-content;align-content:start
+ }
+ #scope:not(:has([data-pixel])) #scopeArea{aspect-ratio:16/9;width:100%;min-height:0}
+}
+</style>
+</head>
+<body>
+@WARNING@
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5 M6 5h13v13"/></symbol>
+  <symbol id="start" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><path d="M7 5h3v14H7z M15 5h3v14h-3z" fill="currentColor"/></symbol>
+  <symbol id="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M16 8q4 4 0 8 M19 5q7 7 0 14"/></symbol>
+  <symbol id="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M17 10l5 5m-5 0 5-5"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header class="mast">
+ <div class="sign">
+  <svg class="mark" aria-hidden="true" viewBox="0 0 52 68" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M7 61V17l7-3v47m24 0V14l7 3v44M26 4v35m-3-10v21m6-21v21M2 62h48M11 66h30"/>
+    <ellipse cx="26" cy="21" rx="23" ry="8"/><path d="M3 21v5c0 4.4 10.3 8 23 8s23-3.6 23-8v-5"/>
+  </svg>
+  <div class="brandtext"><h1>逐光</h1><span class="eyebrow" lang="en">HDU THROUGH THE LENS</span></div>
+  <p class="campus">杭州电子科技大学<small>下沙校区 · 三维影像</small></p>
+ </div>
+ <nav aria-label="页面导航"><a href="#moments">四季分镜</a><a href="#work">工程与资料</a><a class="enter" href="HDU-walk-xiasha76.html#ArrivalWalk">入校漫游<svg class="icon"><use href="#arrow"/></svg></a></nav>
+</header>
+<main>
+ <div class="modebar">
+  <div id="tabs" role="group" aria-label="影片版本">
+   @MASTERTAB@
+   @SPANTAB@
+   <button type="button" data-source="film" aria-pressed="true">原光<span>比</span><small>01:36</small></button>
+   <button type="button" data-source="shade" aria-pressed="false">树荫<span>版</span><small>01:36</small></button>
+   @DETAILTAB@
+   <button type="button" data-source="seasons" aria-pressed="false">四季<span>穿越</span><small>00:08</small></button>
+   <button type="button" data-source="context" aria-pressed="false"><span>连看</span>前后<span>镜</span><small>00:13</small></button>
+   <button type="button" data-source="compare" aria-pressed="false"><span>同步</span>对照<small>74 / 76</small></button>
+  </div>
+  <span class="edition">第 76 版　/　24 帧每秒　/　无字幕</span>
+ </div>
+ <section id="screen" aria-label="影片与三维相机">
+  <div id="filmBox">
+   <div id="labels" hidden><span>74 版　历史学林街</span><span>76 版　校园中轴</span></div>
+   <div id="projection">
+    <video id="monitor" controls playsinline preload="metadata" tabindex="0" poster="@POSTER@" aria-label="逐光，校园三维影片"></video>
+    <canvas id="hold" hidden aria-hidden="true"></canvas>
+   </div>
+   <div class="control" id="controls" hidden>
+    <div class="slider"><div id="rail"></div><input type="range" id="timebar" min="56001" max="58304" step="1" value="56001" aria-label="影片进度" style="--pos:0%"></div>
+    <div class="controlRow">
+     <div class="actions">
+      <button type="button" id="play" aria-label="播放" title="播放或暂停（空格）"><svg class="icon"><use id="playIcon" href="#start"/></svg></button>
+      <button type="button" id="back" aria-label="上一帧" title="上一帧（左方向键）"><svg class="icon" viewBox="0 0 24 24"><path d="M6 5v14m12 0V5L8 12z"/></svg></button>
+      <button type="button" id="forward" aria-label="下一帧" title="下一帧（右方向键）"><svg class="icon" viewBox="0 0 24 24"><path d="M18 5v14M6 19V5l10 7z"/></svg></button>
+      <output id="elapsed"><span id="clock">00:00.00</span><span id="length"> / 01:36</span></output>
+     </div>
+     <div class="actions">
+      <button type="button" id="repeat" aria-label="循环播放" title="循环当前影片" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4m4-4H7a4 4 0 0 0-4 4m5 10-4-4 4-4M4 17h13a4 4 0 0 0 4-4"/></svg></button>
+      <select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+      <button type="button" id="mute" aria-label="静音" title="静音（M）"><svg class="icon"><use id="speaker" href="#on"/></svg></button>
+      <button type="button" id="full" aria-label="全屏" title="全屏（F）"><svg class="icon" viewBox="0 0 24 24"><path d="M9 4H4v5m16 0V4h-5m0 16h5v-5M4 15v5h5"/></svg></button>
+     </div>
+    </div>
+   </div>
+   <p id="message" role="status" hidden></p>
+   <div id="ledger">
+    <label class="choose"><span>跳至</span><select id="chapters" aria-label="跳至正片分镜">@CHAPTERS@</select></label>
+    <div class="cueGroup">
+     <button type="button" id="sameFrame" hidden aria-keyshortcuts="K" aria-haspopup="dialog">同帧 4K ↗</button>
+     <form id="frameForm"><label>F<input id="frame" inputmode="numeric" pattern="[0-9]{5}" required maxlength="5" value="56001" aria-label="三维帧号"></label><button>定位</button></form>
+    </div>
+   </div>
+   <div id="shadeRow" role="group" aria-label="只有这两镜的暗部经过微调，按 A 同帧切换" hidden>
+    <span>树荫微调</span>
+    <button type="button" data-shade="56809"><small>D08</small>教学楼出口</button>
+    <button type="button" data-shade="57463"><small>D15</small>藤廊光斑</button>
+    <button type="button" id="swapGrade" class="swap" aria-keyshortcuts="A">同帧看树荫版</button>
+   </div>
+   <div id="detailRow" role="group" aria-label="选择从原生 4K 画面重新取样的镜头，按 D 对照树荫版" hidden>
+    <span>4K 取样</span><div id="detailCues"></div>
+    <button type="button" id="swapDetail" aria-keyshortcuts="D">同帧看树荫版 · D</button>
+   </div>
+   <noscript><p class="hint">请从下方文件列表直接播放正片或四季片段。启用脚本可逐帧比较和查看地图。</p></noscript>
+  </div>
+  <aside id="instrument" aria-label="拍摄路径">
+   <div class="readout">
+    <div class="routeTag"><span id="shotId">D01 / 21</span><span id="optics"></span></div>
+    <h2 id="name">长虹揽月 · 破晓</h2>
+   </div>
+   <div id="mapArea">
+    <svg id="map" role="img" aria-label="三维模型平面，镜头位置与朝向，北向上" viewBox="-210 -200 420 380" preserveAspectRatio="xMidYMid meet">
+     <g id="campus">@PLAN@</g><g id="names"></g>
+     <path id="previous" class="track"/><path id="route" class="track"/><path id="done" class="track"/>
+     <g id="past"><circle r="4.6" fill="#326671" stroke="#fff" stroke-width="1.4"/></g>
+     <g id="ship"><path id="sight"/><path id="pointer" d="M0 -10 7 7 0 4 -7 7Z"/></g>
+    </svg>
+    <svg id="north" aria-hidden="true" viewBox="0 0 24 50"><path d="M9 10V3l6 7V3" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M12 15 5 40 12 35 19 40Z"/></svg>
+    <div id="ruler"><span>50 m</span></div>
+   </div>
+   <div class="profile">
+    <div class="metrics"><span>高度<b id="height">–</b>m</span><span>速度<b id="speed">–</b>m/s</span></div>
+    <svg id="plot" viewBox="0 0 300 45" preserveAspectRatio="none" role="img" aria-label="本镜头的高度变化，点击曲线可定位">
+     <defs><linearGradient id="fade" x2="0%" y2="100%"><stop offset="0" stop-color="#6e9381" stop-opacity=".33"/><stop offset="1" stop-color="#6e9381" stop-opacity="0"/></linearGradient></defs>
+     <path id="fill"/><path id="elevation"/><path id="cursor" d="M0 3V45"/>
+    </svg>
+   </div>
+   <div class="steps"><a id="into" class="enter" href="HDU-walk-xiasha76.html#frame-56001">从这一帧进入三维<svg class="icon"><use href="#arrow"/></svg></a>
+   <p class="hint" id="modelNote">白天简化模型 · 可转身或自由飞行</p></div>
+  </aside>
+ </section>
+ <details id="rhythm" hidden>
+  <summary><span>分镜与节奏</span><span id="meterPosition"></span></summary>
+  <div id="beatGrid">
+   <div class="measurebar">
+    <div><strong id="beatScene"></strong>　<span id="beatTime"></span></div>
+    <div class="nudge">
+     <button type="button" id="priorBeat">← 上一拍</button>
+     <button type="button" id="nextBeat">下一拍 →</button>
+    </div>
+   </div>
+   <div class="beatData">
+    <div class="bandLabels">
+     <div>混音电平 <b id="beatPower"></b></div>
+     <div>画面位移 <b id="beatMove"></b></div>
+    </div>
+    <div>
+     <div class="pulseLine">
+      <svg id="beatChart" viewBox="0 0 1152 126" preserveAspectRatio="none" aria-hidden="true">
+       <path d="M0 60H1152M0 125H1152" stroke="#c0c6bc"/>
+       <path id="mixBars" fill="#ac4c2a"/>
+       <path id="edgeBars" fill="#91b3a0"/>
+       <path id="flowBars" fill="#174c4a"/>
+       <path id="cutTicks" stroke="#586865" stroke-width="1" vector-effect="non-scaling-stroke"/>
+       <rect id="beatCursor" width="6" height="126" fill="#ecb44e" fill-opacity=".52"/>
+       <path id="beatNeedle" d="M0 0V126" stroke="#1b2522" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <input type="range" min="1" max="192" value="1" id="beatSelect" aria-label="定位到正片的节拍" aria-describedby="beatHelp">
+     </div>
+     <div class="scaleBar" aria-hidden="true"><span>00:00</span><span>00:24</span><span>00:48</span><span>01:12</span><span>01:36</span></div>
+    </div>
+   </div>
+   <div class="beatMarks" aria-label="快速回看">
+    <button type="button" data-stop="56793">连廊出口</button>
+    <button type="button" data-stop="57237">穿过石柱</button>
+    <button type="button" data-stop="57337">初雪</button>
+    <button type="button" data-stop="57409">窗格与近树</button>
+    <button type="button" data-stop="57429">藤廊树荫</button>
+    <button type="button" data-stop="57693">起跑</button>
+    <button type="button" data-stop="57825">湖面暮色</button>
+   </div>
+   <p id="beatHelp">拖动图表或按左右键逐拍定位。每拍 12 帧，按正片每分钟 120 拍的剪辑网格划分。上图是半秒内的混音均方根电平，显示范围为 −48 至 −12 dBFS。下图是画面缩至 480 × 270 后每帧的位移。深绿表示中位数，浅绿表示第 90 百分位。跨镜头的位移不计入。<span id="beatCoverage"></span></p>
+  </div>
+ </details>
+ <section id="moments">
+  <div class="overline"><h2>从春到冬，穿过三省问天</h2><small>00:48 — 00:56　/　241.3 m　/　16 拍</small></div>
+  <div class="line">@GALLERY@</div>
+  <div class="filmnote"><p>在第 51.5 秒穿过三省问天，图书馆的圆窗从柱后露出来。选一幅画面可回到对应帧，切到同步对照可看到旧版在同一拍的位置。</p><div class="studies">@STILLS@<a href="HDU-review-xiasha76.html#seasons">取景与积雪依据 ↗</a></div></div>
+ </section>
+ <section id="work">
+  <div class="overline"><h2>影片与工程</h2><small>BLENDER 5.3.1　/　CYCLES　/　48 kHz</small></div>
+  <div class="takeIntro"><h3>原生 4K 单镜 · 3840 × 2160</h3>
+   <p>@SPANNOTE@选片名播放，按 K 查看对应原图。藤廊单镜保留原光比。</p></div>
+  <div class="takeRack">@UHD@</div>
+  <div class="files">
+   <div><h3>放映文件</h3>
+    @MASTERFILE@
+    @SPANFILE@
+    <a href="xiasha76-sky/HDU%20Through%20the%20Lens%20-%20xiasha76%20-%201920.mp4">逐光 · 原光比 <span>1080p　96 秒</span></a>
+    <a href="xiasha76-axis/under-canopy.mp4">逐光 · 树荫版 <span>1080p　96 秒</span></a>
+    <a href="xiasha76-axis/four-seasons.mp4">四季穿越 <span>1080p　8 秒</span></a>
+    @DETAILFILE@
+    <a href="xiasha76-axis/library-to-residence.mp4">图书馆到文一苑 <span>1080p　13 秒</span></a>
+    <a href="xiasha76-axis/xiasha74-and-76.mp4">两条路线同步对照 <span>3840 × 1080</span></a>
+    <a href="xiasha76-axis/xiasha74-street.mp4">74 版历史学林街 <span>1080p　8 秒</span></a>
+   </div>
+   <div><h3>模型与剪辑</h3>
+    <a href="../scenes/xiasha76-explore.blend">校园漫游与编辑 <span>BLEND</span></a>
+    <a href="../scenes/xiasha76.blend">渲染母版 <span>BLEND</span></a>
+    @MASTEREDIT@
+    @SPANEDIT@
+    <a href="../scenes/xiasha76-cut.blend">原光比剪辑 <span>BLEND</span></a>
+    @DETAILEDIT@
+    <a href="xiasha76-sky/shots.csv">分镜与节拍 <span>CSV</span></a>
+    <a href="../audio/through-sky/master.wav">立体声母带 <span>WAV</span></a>
+    <a href="../docs/EXPLORE.md">从画面回到三维 <span>MD</span></a>
+    <a href="../docs/EDITING-76.md">无损剪辑与调色 <span>MD</span></a>
+    <a href="xiasha76-axis/CREDITS.txt">短片与混音署名 <span>TXT</span></a>
+   </div>
+   <div><h3>封面与资料</h3>
+    <a href="xiasha76-sky/cover.png">月雅湖塔影 <span>原生 4K</span></a>
+    <a href="xiasha76-sky/winter-library.png">雪中图书馆 <span>原生 4K</span></a>
+    <a id="shotLink" href="HDU-review-xiasha76.html#D01">当前镜头与取景依据 <span>手册 ↗</span></a>
+    <a href="../docs/LANDMARKS-76.html">换个方向看杭电 <span>14 个视角 ↗</span></a>
+    <a href="../docs/EVIDENCE-76.md">实拍对照与误差 <span>MD</span></a>
+    <a href="../docs/AXIS.md">航线与复查记录 <span>MD</span></a>
+    <a href="../docs/BUILD.md">离线重建方法 <span>MD</span></a>
+    <a href="../docs/PRODUCTION.md">渲染与剪辑方法 <span>MD</span></a>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="footer">
+ <p>杭州电子科技大学下沙校区 · 非官方三维重建　/　地图源自 © OpenStreetMap 贡献者<br>建筑高度、植被及天气含推断。相机高度以场景零面为基准。模型平面仅供查阅工程。</p>
+ <p>音乐　Scott Buckley · Born Of The Sky · CC BY 4.0<br><a href="xiasha76-sky/CREDITS.txt">完整署名</a>　<a href="../SOURCES.md">数据来源</a>　<a href="../LICENSES.md">许可与限制</a></p>
+</footer>
+</div>
+<dialog id="scope" aria-labelledby="scopeTitle">
+ <div class="scopeBar">
+  <div class="scopeTools"><h2 id="scopeTitle">原生 4K</h2><span id="scopeFrame"></span></div>
+  <div class="scopeTools">
+   <button type="button" id="scopeSwitch" aria-pressed="false">PNG 原图</button>
+   <button type="button" id="scopeZoom" aria-pressed="false" title="按原始像素查看，拖动画面移动">1∶1</button>
+   <a id="scopeFile" target="_blank" rel="noopener">打开文件 ↗</a>
+   <button type="button" id="scopeClose" autofocus>关闭</button>
+  </div>
+ </div>
+ <div id="scopeArea">
+  <div id="scopeScreen" aria-busy="false"></div>
+  <p id="scopeError" role="status" hidden></p>
+ </div>
+ <div id="scopeFoot">
+  <div id="scopeScrub">
+   <button type="button" id="scopeBack" aria-label="4K 上一帧">←</button>
+   <input type="range" id="scan" aria-label="单镜逐帧查看" step="1">
+   <button type="button" id="scopeNext" aria-label="4K 下一帧">→</button>
+   <button type="button" id="scopeLocate">定位至此</button>
+  </div>
+  <div id="scopeMeta"><div class="scopeTools" id="scopePins"></div><p id="scopeNote" aria-live="polite"></p></div>
+ </div>
+</dialog>
+<script id="data" type="application/json">@CONFIG@</script>
+<script>
+@CODE@
+</script>
+</body>
+</html>

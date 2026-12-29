@@ -1,0 +1,19 @@
+[Script Info]
+Title: HDU Through the Lens
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: English,Noto Serif Display,107,&H00E3F2FE,&H00FFFFFF,&H80808487,&H8016222B,0,0,0,0,100,100,0,0,1,0,2,7,0,0,0,1
+Style: Caption,Noto Serif CJK SC,41,&H00E7F4FB,&H00FFFFFF,&HB0131011,&H8016222B,0,0,0,0,100,100,8,0,1,0,1,7,0,0,0,1
+Style: Credit,Noto Sans,29,&H00E3ECEF,&H00FFFFFF,&HA0131011,&H9012100C,0,0,0,0,100,100,1,0,1,1,1,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.00,English,,0,0,0,,{\pos(104,94)\fs119\fsp0\bord0\shad0\1c&H322318&}HDU {\i1}Through{\i0} the Lens
+Dialogue: 1,0:00:00.00,0:00:02.00,Caption,,0,0,0,,{\pos(112,247)\fs43\fsp8\shad0\1c&H38281A&}杭州电子科技大学　下沙校区
+Dialogue: 1,0:00:00.00,0:00:02.00,Credit,,0,0,0,,{\pos(110,962)\fs25\fsp0.35\bord1.8\blur0.85\3a&H43&\shad1}3D CAMPUS STUDY     /     © OpenStreetMap contributors    ·    openstreetmap.org/copyright
+Dialogue: 1,0:00:00.00,0:00:02.00,Credit,,0,0,0,,{\pos(110,999)\fs25\fsp0.35\bord1.8\blur0.85\3a&H43&\shad1}Heights adapted from Che et al.    ·    3D-GloBFP    ·    CC BY 4.0    ·    doi.org/10.6084/m9.figshare.28906499.v3

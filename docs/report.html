@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下沙校区 · 影像与模型核对手册</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:#232f32;background:#f6f3ec;font:16px/1.85 "Noto Sans CJK SC",sans-serif}
+main{max-width:1250px;padding:0 5%;margin:auto}a{color:#93412d;text-underline-offset:4px}
+h1,h2,big{font-family:"Noto Serif CJK SC",serif;font-weight:600;line-height:1.35}
+h1{letter-spacing:.04em;font-size:clamp(30px,4vw,57px);margin:.25em 0}
+h2{font-size:clamp(24px,2.3vw,34px);margin:4px 0 25px}
+p{margin:.65em 0}header{padding:38px 0 18px}small,figcaption,footer{font-size:13px;color:#606560}
+.tag{font:600 12px/1.4 "Fira Sans",sans-serif;letter-spacing:.19em;color:#93412d}
+.hero{width:100%;aspect-ratio:16/6;object-fit:cover;object-position:50% 51%}
+nav{display:flex;flex-wrap:wrap;column-gap:22px;padding:20px 0}nav a{font-size:14px}
+section{display:grid;grid-template-columns:2fr 1fr;gap:4%;padding:36px 0;border-top:1px solid #bfb9ae}
+figure{margin:0;min-width:0}img{width:100%;display:block}
+input{position:absolute;width:1px;height:1px;opacity:0}label{border-bottom:2px solid transparent;display:inline-block;margin:0 18px 10px 0;padding:0 0 4px;font-size:14px;cursor:pointer;color:#545d59}
+input:checked+label{color:#963b2a;border-color:#963b2a;font-weight:bold}input:focus-visible+label{outline:2px dotted}
+figure img,figure figcaption{display:none}figcaption{padding:9px 0}
+input.v0:checked~.v0,input.v1:checked~.v1,input.v2:checked~.v2,input.v3:checked~.v3,input.v4:checked~.v4,input.v5:checked~.v5{display:block}
+aside p{font-size:15px}aside h2{margin:4px 0 16px}
+.callout{padding:28px 0;border-top:1px solid #bfb9ae}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.strip span{display:block;font-size:13px;margin:6px 0 14px}
+footer{padding:18px 0 42px;border-top:1px solid #bfb9ae}
+@media(max-width:850px){section{display:flex;flex-direction:column;gap:16px}aside{order:-1}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{aspect-ratio:16/9}label{margin-right:11px}header{padding-top:18px}}
+@media print{section{break-inside:avoid}nav{display:none}body{background:white}a{color:inherit}header{padding-top:0}}
+
+#camera-index summary{cursor:pointer;color:#7f392b;font-weight:600}
+#camera-index{margin:1.2rem 0;padding:1.2rem 1.4rem;background:#e9e5db}
+#camera-index nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));gap:.45rem 1rem}
+.return{font-size:13px;display:block;margin-top:1rem}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:1.7rem 1rem}
+.shots img{margin-bottom:.5rem;aspect-ratio:16/9}
+.shots small,.shots strong{display:block}
+section:target{border-top:2px solid #93412d}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:480px){.shots{grid-template-columns:1fr 1fr}.shots strong{font-size:14px}section{padding-block:22px}}
+</style>
+<main id="top">
+<header>
+<div class="tag">HDU THROUGH THE LENS　/　XIASHA　08</div>
+<h1>下沙校区影像与模型核对手册</h1>
+<p>切换图上方的视角查看同一模型。页内图均为 Cycles 实渲，校方原图通过链接单独查看。</p>
+<small>2026 年 12 月 13 日　 ·　94 个校内轮廓　 ·　2 条漫游　 ·　13 个镜头　 ·　外观研究版</small>
+</header>
+<img alt="雨后南门" class="hero" src="@HERO@">
+<nav>@NAV@</nav>
+<div class="callout">
+<h2>哪些差异可以量化</h2>
+<p>按校方两张航拍各选 7 个特征拟合理想针孔相机，另记 11 个对照点。以 800 × 450 图幅计算，对照点中位距离从 20.0 和 15.2 像素降低到 11.7 和 10.3 像素。这些图也参与了比例修正，不能用作独立精度检验。手工读点、裁剪和未知的镜头校正都会影响结果。</p>
+<p>三个片区的建筑输入轮廓曾有七处超过 0.1 ㎡ 的重叠。保留宿舍外轮廓，裁去两段商业房和食堂的重叠区后，复测未发现高于此阈值的交集。开间、遮阳、栏杆、屋顶构件和绿化仍可能发生局部交叠。</p>
+</div>
+@CHAPTERS@
+<div class="callout"><h2>同一角度的八种光照</h2><div class="strip">@WEATHER@</div>
+<p>天空来自两幅 CC0 环境贴图，太阳位置和曝光是美术设置。这里按同机位展示气象样板，雨天以局部雨丝和湿润路面表现，未作实际日期的气象重演。</p></div>
+<div class="callout"><h2>东线与西线</h2><div class="strip">@WALK@</div>
+<p>东线约 1,483 米，西线约 1,366 米，均为相机平滑后的路径长度。沿实际动画逐帧投射 45,267 段视点射线，另做 11,318 次向下检测。结果只约束模型内两条预定路径，无法判断校内现实通行权限或无障碍条件。</p></div>
+<div class="callout"><h2>仍需要现场证据</h2>
+<p>校内仅 3 个建筑有公开层数标签，17 个按照片比例估计，74 个按类型估计。87 个轮廓内读到 2020 年 10 米估算高度的有效像元。32 号宿舍的中位值约 22.9 米，与 21 层标签明显冲突，未自动采纳。未取得可核对的高精度 DTM、竣工图或现状点云。</p>
+<p>所有楼栋为外观模型。时间跨度从 2017 年发布的照片到较新的校方材料，部分翻新尚无同机位对照。教学区、宿舍、行政楼和背景楼群需要继续核对背立面、屋顶和入口。人员、植被及灯光均含示意。当前尚未通过本校使用者的辨认验收。</p>
+</div>
+<footer>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL　/　Poly Haven · CC0　/　高度诊断 <a href="https://doi.org/10.5281/zenodo.7064268">Wanben Wu · CNBH-10m</a> · CC BY 4.0，按轮廓计算分位数。非官方项目。 <a href="#top">返回页首</a></footer>
+</main></html>
