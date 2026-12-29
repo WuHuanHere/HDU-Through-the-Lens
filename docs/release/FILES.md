@@ -1,6 +1,6 @@
 # 发布文件索引
 
-58 项，共 3.35 GiB。每条下载链接对应一个发布附件。文件名可能不同，恢复目录时请按表中路径放置。
+71 项，共 6.19 GiB。每条下载链接对应一个发布附件。文件名可能不同，恢复目录时请按表中路径放置。
 
 [使用说明](../DISTRIBUTION.md) · [完整 SHA-256](SHA256SUMS) · [机器可读清单](manifest.json) · [影片与素材署名](../../LICENSES.md)
 
@@ -84,6 +84,26 @@
 | [`output/xiasha76-sky/HDU Through the Lens - xiasha76 - 1920.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-cinema/xiasha76-1920.mp4) | 253.39 MiB | `f87f589607ea` |
 | [`output/xiasha76-wind/HDU Through the Lens - 风起下沙.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-cinema/wind.mp4) | 245.04 MiB | `4c3af508de96` |
 | [`output/xiasha76-wind/风起下沙-开场20秒.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-cinema/wind-opening-20s.mp4) | 43.94 MiB | `bd6d7c990f84` |
+
+## 早期影片和运镜对照
+
+`--group archive` · 13 项 · 2905.2 MiB
+
+| 本地路径 · 点击下载 | 大小 | SHA-256 前 12 位 |
+| --- | ---: | --- |
+| [`output/HDU Through the Lens - xiasha08 - 1920.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha08-1920.mp4) | 67.06 MiB | `5c638f162327` |
+| [`output/HDU Through the Lens - xiasha65 - 1920.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha65-1920.mp4) | 109.93 MiB | `2a69c8622117` |
+| [`output/HDU Through the Lens - xiasha65 - 3840.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha65-3840.mp4) | 438.22 MiB | `c06384485f8a` |
+| [`output/HDU Through the Lens - xiasha68 - 1920.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha68-1920.mp4) | 223.97 MiB | `c06f8042be9f` |
+| [`output/compare-65-68/xiasha65-F19-49265-4K.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha65-F19-49265-4K.mp4) | 59.37 MiB | `6e4f16d7b6ef` |
+| [`output/compare-65-68/xiasha65-clean.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha65-clean.mp4) | 124.37 MiB | `77b90b8b7741` |
+| [`output/compare-65-68/xiasha68-clean.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha68-clean.mp4) | 239.49 MiB | `7bdc7084423d` |
+| [`output/xiasha72-preview/xiasha72-before-temporal-1080p.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha72-before-temporal-1080p.mp4) | 254.53 MiB | `4ae74a4d5453` |
+| [`output/xiasha72-sky/HDU Through the Lens - xiasha72 - 1920.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha72-1920.mp4) | 271.23 MiB | `5deebab8024b` |
+| [`output/xiasha72-sky/HDU Through the Lens - xiasha72 - 3840.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha72-3840.mp4) | 768.99 MiB | `a75245ca5eb6` |
+| [`output/xiasha73-arbor/D15-72-73.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/D15-72-73.mp4) | 35.24 MiB | `c78dfacd511b` |
+| [`output/xiasha73-arbor/HDU Through the Lens - xiasha73 - D15 - 3840.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha73-D15-3840.mp4) | 50.29 MiB | `4616e5b55cff` |
+| [`output/xiasha74-sky/HDU Through the Lens - xiasha74 - 1920.mp4`](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha74-1920.mp4) | 262.46 MiB | `98d5f02339fe` |
 
 ## 早期漫游、封面与分镜
 

@@ -26,6 +26,77 @@ MANIFEST = ROOT / "docs/release/manifest.json"
 LIMIT = 2**31
 CHUNK = 1 << 20
 
+# A profile selects exact release assets, with no implied downloads of
+# historical scenes, frame caches or unrelated soundtrack auditions.
+PROFILES = {
+    "screen": (
+        "campus-master.mp4",
+        "campus-detail.mp4",
+        "under-canopy.mp4",
+        "xiasha76-1920.mp4",
+        "four-seasons.mp4",
+        "library-to-residence.mp4",
+        "xiasha74-and-76.mp4",
+        "xiasha74-street.mp4",
+        "HDU-review-xiasha76.html",
+        "HDU-walk-xiasha76.html",
+        "xinyi-3840.mp4",
+        "four-seasons-3840.mp4",
+        "wenyi-3840.mp4",
+        "vine-walk-3840.mp4",
+        "sprint-3840.mp4",
+        "yueya-lake-3840.mp4",
+    ),
+    "lake": (
+        "xiasha65-F19-49265-4K.mp4",
+        "xiasha65-clean.mp4",
+        "xiasha68-clean.mp4",
+        "xiasha76-1920.mp4",
+        "yueya-lake-3840.mp4",
+    ),
+    "history": (
+        "xiasha72-1920.mp4",
+        "xiasha72-3840.mp4",
+        "xiasha73-D15-3840.mp4",
+        "xiasha74-1920.mp4",
+        "D15-72-73.mp4",
+        "HDU-360-xiasha72.html",
+        "HDU-review-xiasha72.html",
+        "HDU-review-xiasha74.html",
+        "HDU-walk-xiasha73.html",
+        "HDU-walk-xiasha74.html",
+    ),
+    "wind": (
+        "wind.mp4",
+        "wind-v04b.mp4",
+        "wind.wav",
+        "wind-mix.wav",
+        "wind-foley.wav",
+        "campus-master.mp4",
+    ),
+    "daybreak": (
+        "daybreak.mp4",
+        "daybreak-instrumental.wav",
+        "daybreak-foley-B.wav",
+        "daybreak-mix-B.wav",
+    ),
+    "master-edit": ("xiasha76-cut-master.blend", "campus-master.mp4"),
+    "wind-edit": ("xiasha76-cut-wind.blend", "wind.mp4"),
+    "daybreak-edit": ("xiasha76-cut-daybreak.blend", "daybreak.mp4"),
+}
+
+
+def available_profiles(rows):
+    counts = {}
+    for row in rows:
+        name = row["asset"]
+        counts[name] = counts.get(name, 0) + 1
+    return {
+        profile: names
+        for profile, names in PROFILES.items()
+        if all(counts.get(n) == 1 for n in names)
+    }
+
 
 def url(row):
     return f"https://github.com/{REPO}/releases/download/{row['tag']}/{row['asset']}"
@@ -222,6 +293,9 @@ def main():
     cli.add_argument("--dest", type=Path, default=ROOT, help="目标工程目录")
     cli.add_argument("--group", action="append", default=[], help="选择一组，可重复")
     cli.add_argument(
+        "--profile", action="append", default=[], help="按放映或编辑用途选择，可重复"
+    )
+    cli.add_argument(
         "--file", action="append", default=[], help="按完整相对路径或附件名选择，可重复"
     )
     cli.add_argument("--list", action="store_true", help="列出分组和大小")
@@ -231,7 +305,14 @@ def main():
     opt = cli.parse_args()
     rows = load()
     groups = sorted({r["group"] for r in rows})
-    if opt.list or not (opt.all or opt.group or opt.file):
+    profiles = available_profiles(rows)
+    if opt.list or not (opt.all or opt.group or opt.file or opt.profile):
+        if profiles:
+            print("按用途选择  --profile")
+            for name, files in profiles.items():
+                size = sum(r["bytes"] for r in rows if r["asset"] in files)
+                print(f"{name:<20} {len(files):3d} 项 {size / 2**20:9.1f} MiB")
+        print("按类型选择  --group")
         for g in groups:
             group = [r for r in rows if r["group"] == g]
             print(
@@ -240,6 +321,9 @@ def main():
         return
     if set(opt.group) - set(groups):
         cli.error("分组无效。请用 --list 查看可用分组")
+    if set(opt.profile) - set(profiles):
+        cli.error("当前清单没有此用途的完整附件。请用 --list 查看可用项")
+    selected = {name for key in opt.profile for name in profiles[key]}
     for item in opt.file:
         if sum(item in (r["asset"], r["path"]) for r in rows) != 1:
             cli.error(f"请指定唯一文件路径  {item}")
@@ -248,6 +332,7 @@ def main():
         for r in rows
         if opt.all
         or r["group"] in opt.group
+        or r["asset"] in selected
         or r["path"] in opt.file
         or r["asset"] in opt.file
     ]

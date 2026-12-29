@@ -299,6 +299,110 @@
       "sha256": "bd6d7c990f84da5eec052619ef41b3d03239ac8cda5a9915c195cb7ef44021ea"
     },
     {
+      "path": "output/HDU Through the Lens - xiasha08 - 1920.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha08-1920.mp4",
+      "group": "archive",
+      "bytes": 70320106,
+      "sha256": "5c638f1623270a10a34b3560818656892ad5c64af91813796e23ef439c88744a"
+    },
+    {
+      "path": "output/HDU Through the Lens - xiasha65 - 1920.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha65-1920.mp4",
+      "group": "archive",
+      "bytes": 115271343,
+      "sha256": "2a69c8622117d4ada6e6adf57a02a030c90d22726e293659419bbe28ebd0d0f7"
+    },
+    {
+      "path": "output/HDU Through the Lens - xiasha65 - 3840.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha65-3840.mp4",
+      "group": "archive",
+      "bytes": 459511310,
+      "sha256": "c06384485f8a203622360cc06352a76bed316cea13a78ae338b8537202f5af5c"
+    },
+    {
+      "path": "output/HDU Through the Lens - xiasha68 - 1920.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha68-1920.mp4",
+      "group": "archive",
+      "bytes": 234851372,
+      "sha256": "c06f8042be9f18ff09c03b07ce8d6a04aab63b3950c6712afcf85283d54d65c3"
+    },
+    {
+      "path": "output/compare-65-68/xiasha65-F19-49265-4K.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha65-F19-49265-4K.mp4",
+      "group": "archive",
+      "bytes": 62250809,
+      "sha256": "6e4f16d7b6efda48c50702063bcc808e406ff2734bc487a402ef708e2284397b"
+    },
+    {
+      "path": "output/compare-65-68/xiasha65-clean.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha65-clean.mp4",
+      "group": "archive",
+      "bytes": 130412300,
+      "sha256": "77b90b8b774116decf45661c391be32bde5620435cf1a4166d29405d993bca7a"
+    },
+    {
+      "path": "output/compare-65-68/xiasha68-clean.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha68-clean.mp4",
+      "group": "archive",
+      "bytes": 251125560,
+      "sha256": "7bdc7084423d4e8a312c7992bb3af892ee8c569f73faafb4194058e58d5d62fb"
+    },
+    {
+      "path": "output/xiasha72-preview/xiasha72-before-temporal-1080p.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha72-before-temporal-1080p.mp4",
+      "group": "archive",
+      "bytes": 266896517,
+      "sha256": "4ae74a4d545307ed844dd116c3cdb530bb1e952299275bf2a9ad1b79f97df4d9"
+    },
+    {
+      "path": "output/xiasha72-sky/HDU Through the Lens - xiasha72 - 1920.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha72-1920.mp4",
+      "group": "archive",
+      "bytes": 284406835,
+      "sha256": "5deebab8024b1d15299cefc41e64e41f6f6deaed3ef38918e557e7156f2607a3"
+    },
+    {
+      "path": "output/xiasha72-sky/HDU Through the Lens - xiasha72 - 3840.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha72-3840.mp4",
+      "group": "archive",
+      "bytes": 806344793,
+      "sha256": "a75245ca5eb6e0bb793b872d394c0ba3eb9b95ce9fc6dced55c68c3266dd4572"
+    },
+    {
+      "path": "output/xiasha73-arbor/D15-72-73.mp4",
+      "tag": "hdu76-archive",
+      "asset": "D15-72-73.mp4",
+      "group": "archive",
+      "bytes": 36946926,
+      "sha256": "c78dfacd511b23aed92629ec2899b8bda6cf8ea60b1cd667fdc60d363e76046e"
+    },
+    {
+      "path": "output/xiasha73-arbor/HDU Through the Lens - xiasha73 - D15 - 3840.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha73-D15-3840.mp4",
+      "group": "archive",
+      "bytes": 52730885,
+      "sha256": "4616e5b55cffcbfc66d767b390952175232524dde27339ad04b33e43513529fe"
+    },
+    {
+      "path": "output/xiasha74-sky/HDU Through the Lens - xiasha74 - 1920.mp4",
+      "tag": "hdu76-archive",
+      "asset": "xiasha74-1920.mp4",
+      "group": "archive",
+      "bytes": 275211767,
+      "sha256": "98d5f02339fed021c33cbf2582de3fd1d9a293cfdf45ec01f78a3f8fcb003132"
+    },
+    {
       "path": "output/HDU Through the Lens - xiasha08 - cover.png",
       "tag": "hdu76-gallery",
       "asset": "xiasha08-cover.png",

@@ -8,6 +8,8 @@
 
 ```bash
 python scripts/release/restore.py --list
+python scripts/release/restore.py --profile lake --dry-run
+python scripts/release/restore.py --profile screen
 python scripts/release/restore.py --group cinema --group uhd --dry-run
 python scripts/release/restore.py --file wind-v04b.mp4
 python scripts/release/restore.py --group cinema --group uhd
@@ -20,6 +22,19 @@ python scripts/release/workspace.py
 [manifest.json](release/manifest.json) 以下载后的工程相对路径为键，包含发布标签、附件名、字节数和 SHA-256。每期 Release 另附 `paths.json` 和按附件名校验的 `SHA256SUMS`。安装到工程目录后，使用 [工程校验表](release/SHA256SUMS) 或对应的 `--check`。校验清单只覆盖已发布附件。
 
 ## 选用合适的文件
+
+按用途恢复时可重复指定 `--profile`。同一附件只取一次。下表对应本地源码中的页面，需先克隆源码或解压源码 ZIP。某个用途的附件尚未全部发布时，`--list` 会省略该项。
+
+| 选项 | 在本地打开 | 对应内容 |
+| --- | --- | --- |
+| `--profile screen` | `output/HDU-axis-xiasha76.html` | 六镜终剪、历次中轴对照、六段原生 4K、漫游与分镜。四季画册另加 `--group gallery`。 |
+| `--profile lake` | `output/compare-65-68/xiasha76.html` | 65、68、76 的运镜与月雅湖 F49265 所在的 4K 片段。 |
+| `--profile history` | `output/HDU-Through-the-Lens.html` | 72 至 74 版正片、藤廊双画面、漫游与分镜。 |
+| `--profile wind` | `output/HDU-wind-xiasha76.html` | 《风起下沙》原混音对照页，另含可独立播放的 V04b。 |
+| `--profile daybreak` | `output/HDU-daybreak-xiasha76.html` | 《向光跑去》B 机位、演奏版、拟音与放映混音。 |
+| `--profile master-edit`、`wind-edit` 或 `daybreak-edit` | `scenes/` 中对应的 MP4 剪辑工程 | 剪辑文件与同版影片，分轨已打包。 |
+
+公开页面不读取生产原帧。图书馆、藤廊、道路与林荫对照使用按机位导出的模型预览。4K 放大查看的是对应视频帧，受编码压缩影响。取回地面和植被对比页只需克隆源码，入口为 `output/HDU-materials-xiasha65.html`。
 
 | 目标 | 需要的文件 |
 | --- | --- |

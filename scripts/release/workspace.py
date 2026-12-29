@@ -29,6 +29,7 @@ VIEWS = [
             ("逐光 · 六镜终剪", MOVIE),
             ("风起下沙 · V04b", WIND),
             ("向光跑去 · 终剪", DAY),
+            ("向光跑去 · 放映与分镜", "output/HDU-daybreak-xiasha76.html"),
             ("第 76 版放映室", "output/HDU-axis-xiasha76.html"),
             ("从南门出发 · 网页漫游", "output/HDU-walk-xiasha76.html"),
             ("分镜手册", "output/HDU-review-xiasha76.html"),
@@ -51,6 +52,11 @@ VIEWS = [
             ("风起下沙 · 摄影机", "scenes/xiasha76-wind.blend"),
             ("风起下沙 · 剪辑", "scenes/xiasha76-cut-wind.blend"),
             ("向光跑去 · B 机位", "scenes/xiasha76-daybreak-b.blend"),
+            ("向光跑去 · MP4 剪辑", "scenes/xiasha76-cut-daybreak.blend"),
+            (
+                "向光跑去 · PNG 剪辑（需本机帧库）",
+                "scenes/xiasha76-cut-daybreak-frames.blend",
+            ),
             ("向光跑去 · A 机位试验", "scenes/xiasha76-daybreak.blend"),
             ("Courtyard · 通用组件库", "assets/library/Courtyard-03.blend"),
             ("各版场景原件", "scenes"),
@@ -93,6 +99,8 @@ VIEWS = [
             ("65 · 原生 4K", "output/HDU Through the Lens - xiasha65 - 3840.mp4"),
             ("68 · 1080p", "output/HDU Through the Lens - xiasha68 - 1920.mp4"),
             ("65、68、76 · 运镜对照", "output/compare-65-68/xiasha76.html"),
+            ("62、65 · 沥青、树影与草地", "output/HDU-materials-xiasha65.html"),
+            ("72–74 · 历史放映室", "output/HDU-Through-the-Lens.html"),
             (
                 "72 · 原生 4K",
                 "output/xiasha72-sky/HDU Through the Lens - xiasha72 - 3840.mp4",
@@ -104,6 +112,10 @@ VIEWS = [
             ),
             ("76 · 树荫版", "output/xiasha76-axis/under-canopy.mp4"),
             ("76 · 四镜版", "output/xiasha76-axis/campus-detail.mp4"),
+            ("文一苑 · 藤廊六景", "output/HDU-arbor-xiasha73.html"),
+            ("图书馆 · 光线和立面", "output/HDU-library-xiasha74.html"),
+            ("从背面认校园", "docs/LANDMARKS-76.html"),
+            ("逐帧看运动", "output/HDU-pixels-xiasha72-original-motion.html"),
         ],
     ),
     (
@@ -111,6 +123,8 @@ VIEWS = [
         [
             ("工程说明", "README.md"),
             ("目录与恢复", "docs/WORKSPACE.md"),
+            ("已发布附件", "docs/release/FILES.md"),
+            ("下载与校验", "docs/DISTRIBUTION.md"),
             ("构建流程", "docs/BUILD.md"),
             ("来源", "SOURCES.md"),
             ("许可", "LICENSES.md"),
@@ -157,7 +171,7 @@ def format_size(n):
 
 
 def url(p):
-    return quote(os.path.relpath(p, HOME), safe="/-._~")
+    return quote(Path(os.path.relpath(p, HOME)).as_posix(), safe="/-._~")
 
 
 def content():
@@ -220,10 +234,12 @@ def content():
     return STAMP + "\n" + text, links
 
 
-def update(check=False):
+def update(check=False, html_only=False):
     if HOME.is_symlink() or HOME.exists() and not HOME.is_dir():
         raise ValueError(HOME)
     page, links = content()
+    if html_only:
+        links.clear()
     index, manifest = HOME / "index.html", HOME / ".links.json"
     if index.is_symlink() or manifest.is_symlink():
         raise ValueError("Invalid catalog destination")
@@ -247,7 +263,7 @@ def update(check=False):
         elif dest.exists() or check:
             raise ValueError(f"Missing or conflicting shortcut: {dest}")
     if manifest.exists():
-        old = json.loads(manifest.read_text())
+        old = json.loads(manifest.read_text(encoding="utf-8"))
         if set(old) - set(expected):
             raise ValueError(
                 "A previous target is missing. Inspect .links.json before refreshing."
@@ -283,4 +299,11 @@ if __name__ == "__main__":
         raise SystemExit("Run in the project root")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true")
-    update(cli.parse_args().check)
+    cli.add_argument(
+        "--html-only",
+        action="store_true",
+        default=os.name == "nt",
+        help="仅生成 HTML 索引，不创建文件快捷方式（Windows 默认）",
+    )
+    opt = cli.parse_args()
+    update(opt.check, opt.html_only)

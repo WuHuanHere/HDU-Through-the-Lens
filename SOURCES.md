@@ -395,3 +395,9 @@
 两份已交付的 96 秒原创器乐录音分别为《下课以后》和《向光跑去》。由 OpenAI Sound 生成，前者用于对照。出处、录音意图和剪辑研究见[第五稿](docs/BGM-PLAN-76-V05.md)、[第六稿](docs/BGM-PLAN-76-V06.md)与[新剪辑说明](docs/DAYBREAK-76.md)。发布范围见 docs/DISTRIBUTION.md，生成请求与服务记录保留在本机。《向光跑去》演奏版只对自己的第二首录音做响度与分频瞬态调整。电影环境音只读取已有的 flight、place、track 三份本项目干声。未使用网络曲库或其他外部音乐。另行测试用户指定的 [YC-Song 4.0](https://tokendance.space/models/yc-song-4.0) 纯器乐接口时，服务返回 HTTP 451，没有任务编号或音源，未将其列为成片曲源。
 
 先查[连续性剪辑](https://www.studiobinder.com/blog/what-is-continuity-editing-in-film/)与 [Blender 场景条带](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/scene.html)，在原机位上测相邻帧的双向光流，再用 Blender 5.3.1 读取真实相机和网格，调用已有的 Embree 4 预演器比较构图。预演器简化材质，不足以验收光照。候选画面另用 Cycles 试拍，均不入正式帧序列。
+
+### 2026-12-30 · 分发、校验与放映
+
+* 采用 [GitHub Releases 附件](https://docs.github.com/en/rest/releases/assets) 保存大文件，按单件大小、上传状态和 API 返回的 SHA-256 校验。实测 GitHub CLI 2.108.0。下载工具以 Python 标准库处理 HTTPS 重定向、分段续传和同名冲突，匿名实测恢复。源码和独立地理资料分库存放。
+* [Blender 相对路径](https://docs.blender.org/manual/en/latest/files/blend/open_save.html)与 [Zstandard 可寻址格式](https://github.com/facebook/zstd/blob/dev/contrib/seekable_format/zstd_seekable_compression_format.md)用于整校发布副本。实测 Blender 5.3.1、Python 3.14.10、Zstandard CLI 1.6.0。逐块检测制作机路径，遇未知字段保留原件并停止转换。压缩完整性、几何指纹和 Blender 重开分别检查。
+* 放映沿用本工程的对照方法与 [HTML 视频帧回调](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback)。公开预览只采用有模型机位记录的检查图和编码视频，保留来源与局限说明。原始相机校准、实拍、场外素材缓存和渲染序列不分发。

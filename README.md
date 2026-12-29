@@ -10,13 +10,15 @@
 
 **[《风起下沙》V04b](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-cinema/wind-v04b.mp4)**　·　[《逐光》六镜终剪](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-cinema/campus-master.mp4)　·　[六段原生 4K](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/tag/hdu76-cinema)　·　[全部下载和校验清单](docs/release/FILES.md)
 
+**[第 65 版原生 4K](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha65-3840.mp4)**　·　[第 68 版高清](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha68-1920.mp4)　·　[月雅湖 F49265 所在的四秒](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-archive/xiasha65-F19-49265-4K.mp4)　·　[历史影片](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/tag/hdu76-archive)
+
 大型文件放在 Releases，源码和组件可以直接克隆。下载影片时请保留 [《风起下沙》署名](output/xiasha76-wind/CREDITS.txt) 与 [《逐光》署名](output/xiasha76-axis/CREDITS.txt)。
 
 ```bash
 git clone https://github.com/WuHuanHere/HDU-Through-the-Lens.git
 cd HDU-Through-the-Lens
 python scripts/release/restore.py --list
-python scripts/release/restore.py --group cinema --group uhd --group walk
+python scripts/release/restore.py --profile screen
 python scripts/release/workspace.py
 ```
 
@@ -39,7 +41,10 @@ python scripts/release/workspace.py
 
 | 想看哪一处 | 在克隆目录中打开 | 下载选项 |
 | --- | --- | --- |
-| 穿过三省问天，检查藤廊和起跑越肩 | [第 76 版放映室](output/HDU-axis-xiasha76.html) | `--group cinema --group compare --group uhd --group walk --group review` |
+| 穿过三省问天，检查藤廊和起跑越肩 | [第 76 版放映室](output/HDU-axis-xiasha76.html) | `--profile screen` |
+| 同步看第 65、68、76 版的飞行 | [月雅湖运镜对照](output/compare-65-68/xiasha76.html#lake65) | `--profile lake` |
+| 柏油路颗粒、夕照与树下光影 | [62 与 65 版的七个角度](output/HDU-materials-xiasha65.html) | 模型预览随源码提供 |
+| 在藤廊对照两版植被 | [72 至 74 版放映室](output/HDU-Through-the-Lens.html#D15) | `--profile history` |
 | 从春天到初雪的光线 | [同机位看四季](output/HDU-seasons-xiasha76.html) | `--group gallery` |
 | 藤廊不同季节的树影 | [文一苑六个角度](output/HDU-arbor-xiasha73.html) | 模型预览随源码提供 |
 | 图书馆石墙和灯带 | [第 73 与 74 版对照](output/HDU-library-xiasha74.html) | 版本预览随源码提供，其他机位用 `--group archive-web` |

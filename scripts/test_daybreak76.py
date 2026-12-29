@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import daybreak_cut76 as cut
 import daybreak_edit76 as ed
 import daybreak_sources76 as source
 import numpy as np
@@ -16,6 +17,33 @@ from daybreak_reel76 import chain, sample_lag
 class Cut(unittest.TestCase):
     def setUp(self):
         self.shots = {t.key: t for t in ed.timeline()}
+
+    def test_editor_arguments(self):
+        base = ["blender", "-b", "--factory-startup", "-P", "scripts/daybreak_cut76.py"]
+        self.assertEqual(cut.options(base).action, "create")
+        for command in ("create", "sample", "record", "check"):
+            for args in (base + ["--"], ["daybreak_cut76.py"]):
+                self.assertEqual(cut.options([*args, command]).action, command)
+                self.assertFalse(cut.options([*args, command]).frames)
+                self.assertTrue(cut.options([*args, command, "--frames"]).frames)
+        self.assertEqual(cut.FILM, ed.FILM)
+        self.assertNotEqual(cut.blend(True), cut.blend(False))
+        self.assertNotEqual(cut.report(True), cut.report(False))
+
+    def test_editor_marks_and_samples(self):
+        marks = cut.marks()
+        self.assertEqual(len(marks), len(set(marks.values())))
+        stops = cut.stops()
+        self.assertEqual(stops, sorted(set(stops)))
+        self.assertEqual((stops[0], stops[-1]), (0, ed.TOTAL - 1))
+        self.assertLessEqual(set(ed.cues().values()), set(stops))
+        for t in self.shots.values():
+            self.assertEqual(marks[cut.marker(t)], t.start + 1)
+            self.assertLessEqual(
+                {t.start, (t.start + t.stop - 1) // 2, t.stop - 1}, set(stops)
+            )
+        arbor = self.shots["H15"]
+        self.assertLessEqual(set(range(arbor.start, arbor.stop, 12)), set(stops))
 
     def test_clock(self):
         runs = list(ed.frames())

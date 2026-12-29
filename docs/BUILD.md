@@ -660,3 +660,19 @@ blender -b --factory-startup "scenes/$v-explore.blend" --python-exit-code 1 -P s
     blender -b --factory-startup -t 4 -P scripts/wind_cut76.py -- create
 
 完成后用 scripts/check_wind_desk76.py 做本机离线浏览器检查。对照页和新版 Blender 工程只保留相对路径。原剪和 65、68 版文件继续保留在各自的历史目录，不能用新版缓存覆盖。
+
+## 第 76 版 B 机位的低内存续拍
+
+`scenes/xiasha76-daybreak-b.blend` 配合制作库同版 `renders/xiasha76-daybreak-1920/source.json` 使用。先查 [B 机位工作单](DAYBREAK-76.md)。公开下载副本经过相对路径处理，文件摘要会变化，不能直接套用原始生产回执。从公开下载开始请先读[恢复与分发](DISTRIBUTION.md)。
+
+本机实测环境为 Blender 5.3.1、单张 8 GB RTX 4060 Laptop、Linux 用户服务与 cgroup v2、Python 3.14。使用 `scripts/worker_buffers76.py` 已校验的单进程暂存映射。退出其他 Blender 作业，在具备同一制作环境、签名与历史校验文件时，从项目根目录用独立 Python 执行下列命令。
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+python scripts/daybreak_low_memory76.py
+python scripts/daybreak_capture76.py --verify
+python scripts/daybreak_trial76.py
+python scripts/daybreak_sources76.py original
+```
+
+一次只处理一帧，进程退出释放临时映射。启动检查可用物理内存、交换、显存和磁盘。只有在特定显存窗口内，短时辅助进程才会预留 570 MiB 促使可迁移缓存进入主存，并在采样开始后释放，留出 GPU 降噪的空间。显存条件不满足时不预留。继续使用 1920 × 1080、72 采样、GPU OIDN 和 CPU 全精度合成。失败批次不能手工拼进已验收序列。出现签名不一致时保留原有目录，核实源工程和脚本版本。

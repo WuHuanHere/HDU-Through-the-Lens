@@ -9,9 +9,11 @@ Run with Pillow and FFmpeg from the project root.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
+import sys
 from html import escape
 from pathlib import Path
 
@@ -42,8 +44,19 @@ VINE = [
     "VineScript",
 ]
 LIBRARY = ["Library25", "Library26", "StacksFront", "LabsStudy", "ParapetStudy"]
+SURFACES = [
+    "RoadLight",
+    "AsphaltEdge",
+    "AsphaltChip",
+    "RoadHead",
+    "GroveSouth",
+    "GroveBank",
+    "GroveHigh",
+]
 PAGES = (
     "docs/LANDMARKS-76.html",
+    "output/HDU-Through-the-Lens.html",
+    "output/HDU-materials-xiasha65.html",
     "output/HDU-arbor-xiasha73.html",
     "output/HDU-library-xiasha74.html",
     "output/HDU-axis-xiasha76.html",
@@ -56,6 +69,15 @@ PAGES = (
 
 
 def inputs():
+    for i, key in enumerate(SURFACES):
+        for version in (62, 65):
+            for phase in ("sun", "after") if i < 4 else ("sun",):
+                yield (
+                    f"xiasha{version}/surface/{phase}/{key}.png",
+                    version,
+                    key,
+                    "-" + phase,
+                )
     for key in BACK:
         yield f"xiasha76/reverse/{key}.png", 76, key, ""
     for key in LIBRARY:
@@ -294,9 +316,60 @@ def arbor(t, images):
     )
 
 
+def materials(template, images):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from material_book import VIEWS, VIEWS_USED
+
+    info = json.loads((ROOT / "data/metadata/xiasha65-materials.json").read_bytes())
+    if [v[0] for v in VIEWS_USED] != SURFACES or len(info["images"]) != 22:
+        raise ValueError("Unexpected look development manifest")
+    entries = []
+    for i, (camera, title, caption) in enumerate(VIEWS_USED):
+        view = {
+            "camera": camera,
+            "name": title,
+            "caption": caption,
+            "lens": VIEWS[camera][2],
+            "height": VIEWS[camera][0][2],
+        }
+        for phase in ("sun", "after") if i < 4 else ("sun",):
+            pair = []
+            for version in (62, 65):
+                src = f"renders/xiasha{version}/surface/{phase}/{camera}.png"
+                if (
+                    hashlib.sha256((ROOT / src).read_bytes()).hexdigest()
+                    != info["images"][src]
+                ):
+                    raise ValueError(f"Unverified diagnostic image {camera}")
+                pair.append("../" + images[src][0].as_posix())
+            view[phase] = pair
+        entries.append(view)
+    counts = info["counts"]
+    return (
+        template.replace("@EDITION@", "65")
+        .replace("@TREES@", str(counts["trees"]))
+        .replace("@SHRUBS@", str(counts["shrubs"]))
+        .replace("@TUFTS@", f"{counts['tufts']:,}")
+        .replace(
+            "@STUDIES@", json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
+        )
+        .replace("原始 PNG 来自 Cycles", "预览图来自 Cycles 校验图，原尺寸")
+        .replace("原始尺寸", "放大对照")
+    )
+
+
 def transform(name, t, images):
     if name.endswith("HDU-axis-xiasha76.html"):
         t = axis(t)
+    elif name.endswith("HDU-materials-xiasha65.html"):
+        t = materials(t, images)
+    elif name.endswith("HDU-Through-the-Lens.html"):
+        t = t.replace("HDU-review-xiasha73-draft.html#D15", "HDU-arbor-xiasha73.html#F")
+        t = t.replace("整校试帧", "廊下机位").replace(
+            "../docs/places.html", "../docs/LANDMARKS-76.html"
+        )
+        t = t.replace("认一认校园里的 12 个地方", "从 14 个方向辨认校园")
+        t = t.replace("分镜与路线", "分镜手册")
     elif "compare-65-68/" in name:
         t = replace_one(
             t,
@@ -394,7 +467,7 @@ def build(dest):
         write(dest / name, data)
         images["renders/" + rel] = name, size
     for name in PAGES:
-        source = ROOT / name
+        source = ROOT / ("docs/materials.html" if "HDU-materials-" in name else name)
         if source.resolve() != source:
             raise ValueError(name)
         page = transform(name, source.read_text(encoding="utf-8"), images)

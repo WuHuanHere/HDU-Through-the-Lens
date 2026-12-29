@@ -7,12 +7,15 @@ import os
 import sys
 import tempfile
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 
 if __package__:
-    from . import restore
+    from . import public_views, restore, workspace
 else:
+    import public_views
     import restore
+    import workspace
 
 if sys.version_info >= (3, 14):
     if __package__:
@@ -85,6 +88,59 @@ class Release(unittest.TestCase):
         ]:
             with self.subTest(key=key, bad=bad), self.assertRaises(ValueError):
                 self.manifest([{**self.r, key: bad}])
+
+    def test_profiles_only_when_complete(self):
+        for key, names in restore.PROFILES.items():
+            with self.subTest(key=key):
+                rows = [{"asset": name} for name in names]
+                self.assertIn(key, restore.available_profiles(rows))
+                self.assertNotIn(key, restore.available_profiles(rows[1:]))
+                self.assertNotIn(key, restore.available_profiles([*rows, rows[0]]))
+
+    def test_model_previews_only(self):
+        names = set()
+        for path, version, camera, light in public_views.inputs():
+            self.assertFalse(Path(path).stem.isnumeric())
+            self.assertFalse(Path(path).is_absolute())
+            self.assertNotIn("..", Path(path).parts)
+            self.assertNotIn("edit", Path(path).parts)
+            dest = public_views.output_name(version, camera, light)
+            self.assertEqual(dest.parent, public_views.REVIEW)
+            self.assertNotIn(dest, names)
+            names.add(dest)
+        self.assertEqual(len(names), 68)
+
+    @contextmanager
+    def checkout(self):
+        original = Path.cwd()
+        try:
+            os.chdir(self.base)
+            yield
+        finally:
+            os.chdir(original)
+
+    def test_partial_checkout(self):
+        with self.checkout():
+            Path("README.md").write_text("HDU", encoding="utf-8")
+            workspace.update(html_only=True)
+            workspace.update(check=True, html_only=True)
+            index = workspace.HOME / "index.html"
+            before = index.read_text(encoding="utf-8")
+            self.assertNotIn('class="play"', before)
+            self.assertNotIn("@COVER@", before)
+            self.assertNotIn("03　原生 4K 单镜", before)
+            movie = Path(workspace.MOVIE)
+            movie.parent.mkdir(parents=True)
+            movie.write_bytes(DATA)
+            with self.assertRaises(ValueError):
+                workspace.update(check=True, html_only=True)
+            workspace.update(html_only=True)
+            after = index.read_text(encoding="utf-8")
+            self.assertIn(workspace.MOVIE, after)
+            self.assertNotIn(workspace.DAY, after)
+            index.write_text("User-edited file", encoding="utf-8")
+            with self.assertRaises(FileExistsError):
+                workspace.update(html_only=True)
 
     def test_restart(self):
         for ignore_range in (True, False):
