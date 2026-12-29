@@ -30,7 +30,7 @@ python scripts/release/workspace.py
 | --- | --- |
 | 看《逐光》 | 六镜终剪 96 秒，21 镜，1920 × 1080，24 fps。六段原生 4K 合计 35 秒，含信义楼、校内四季、文一苑、藤廊、田径场和月雅湖。[剪辑记录](docs/EDITING-76.md) |
 | 看《风起下沙》 | V04b 调整了开场环境声，保留独立配乐与拟音。[制作流程](docs/ITERATION-76.md) |
-| 研究《向光跑去》 | [配乐设计](docs/BGM-PLAN-76-V06.md) · [分镜和摄影机](docs/DAYBREAK-76.md) |
+| 研究《向光跑去》 | [离线节奏桌](output/HDU-daybreak-xiasha76.html) · [配乐设计](docs/BGM-PLAN-76-V06.md) · [分镜和摄影机](docs/DAYBREAK-76.md) |
 | 自由探索 | 使用离线漫游或 Blender 5.3.1。空格接管镜头，鼠标转向，WASD 移动。[操作手册](docs/EXPLORE.md) |
 | 修改模型 | [构建步骤](docs/BUILD.md) · [摄影机](docs/CAMERA_NOTES.md) · [中轴四季](docs/AXIS.md) · [藤廊](docs/ARBOR.md) · [图书馆](docs/LIBRARY.md) |
 | 单独使用资产 | [Courtyard](docs/COURTYARD.md) 含 22 个网格资产与 45 个材质。另有[混音与分轨](audio/through-01/)。 |
@@ -45,6 +45,7 @@ python scripts/release/workspace.py
 | 同步看第 65、68、76 版的飞行 | [月雅湖运镜对照](output/compare-65-68/xiasha76.html#lake65) | `--profile lake` |
 | 柏油路颗粒、夕照与树下光影 | [62 与 65 版的七个角度](output/HDU-materials-xiasha65.html) | 模型预览随源码提供 |
 | 在藤廊对照两版植被 | [72 至 74 版放映室](output/HDU-Through-the-Lens.html#D15) | `--profile history` |
+| 复核《向光跑去》的 22 镜节奏 | [离线节奏桌](output/HDU-daybreak-xiasha76.html) | `--profile daybreak` |
 | 从春天到初雪的光线 | [同机位看四季](output/HDU-seasons-xiasha76.html) | `--group gallery` |
 | 藤廊不同季节的树影 | [文一苑六个角度](output/HDU-arbor-xiasha73.html) | 模型预览随源码提供 |
 | 图书馆石墙和灯带 | [第 73 与 74 版对照](output/HDU-library-xiasha74.html) | 版本预览随源码提供，其他机位用 `--group archive-web` |
