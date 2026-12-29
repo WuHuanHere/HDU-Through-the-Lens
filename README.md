@@ -6,7 +6,19 @@
 
 **[获取影片、整校工程与漫游](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases)**　·　[分发与版本说明](docs/DISTRIBUTION.md)　·　[独立组件库](assets/library/Courtyard-03.blend)
 
-第 76 版的影片、场景与网页正在分批发布。大型文件校验后会在 Releases 出现。源码和通用组件可直接克隆。
+**[《风起下沙》V04b](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-cinema/wind-v04b.mp4)**　·　[《逐光》六镜终剪](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-cinema/campus-master.mp4)　·　[六段原生 4K](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/tag/hdu76-cinema)　·　[全部下载和校验清单](docs/release/FILES.md)
+
+大型文件在 Releases 分批发布，源码和组件可以直接克隆。下载影片时请保留 [《风起下沙》署名](output/xiasha76-wind/CREDITS.txt) 与 [《逐光》署名](output/xiasha76-axis/CREDITS.txt)。
+
+```bash
+git clone https://github.com/WuHuanHere/HDU-Through-the-Lens.git
+cd HDU-Through-the-Lens
+python scripts/release/restore.py --list
+python scripts/release/restore.py --group cinema --group uhd
+python scripts/release/workspace.py
+```
+
+双击 `工作台/index.html` 浏览已经下载的文件。下载器支持断点续传与 SHA-256 校验，保留不同内容的同名文件。
 
 ## 先选一种体验
 

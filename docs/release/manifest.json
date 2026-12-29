@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "repo": "WuHuanHere/HDU-Through-the-Lens",
+  "files": [
+    {
+      "path": "output/xiasha76-axis/CREDITS.txt",
+      "tag": "hdu76-cinema",
+      "asset": "CREDITS.txt",
+      "group": "cinema",
+      "bytes": 2118,
+      "sha256": "20b497e07332a5d94047a6dcb2f1e4631edcf355fb98fbaa79feec375bc77d84"
+    },
+    {
+      "path": "output/xiasha76-axis/campus-master.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "campus-master.mp4",
+      "group": "cinema",
+      "bytes": 261499601,
+      "sha256": "4d133455d430361fda796d9aa477983ebbaa4dfdcdcdeb3de2ba3767ab06d9b9"
+    },
+    {
+      "path": "output/xiasha76-wind/HDU Through the Lens - 风起下沙-v04b.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "wind-v04b.mp4",
+      "group": "cinema",
+      "bytes": 256938260,
+      "sha256": "2bb62494c1b2a0fddda0e2c682b6d7bbd5de554dae8aa091d40eb147e6dd92ed"
+    },
+    {
+      "path": "output/xiasha76-axis/four-seasons-3840.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "four-seasons-3840.mp4",
+      "group": "uhd",
+      "bytes": 85734969,
+      "sha256": "baa06e724e9960a268108bc72ba806cd759024ec12a7c1670c0f21cf3fa1f55e"
+    },
+    {
+      "path": "output/xiasha76-axis/sprint-3840.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "sprint-3840.mp4",
+      "group": "uhd",
+      "bytes": 96552964,
+      "sha256": "1dade2d1a99f3263ff5fcfbe1706a6a38218bbc5ef5b4d13e3308fcb1cb58ca7"
+    },
+    {
+      "path": "output/xiasha76-axis/vine-walk-3840.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "vine-walk-3840.mp4",
+      "group": "uhd",
+      "bytes": 51576887,
+      "sha256": "cb7b7632db81f15a615cf879dbbbeef5aedad130e794a6416d5b73b4e6676109"
+    },
+    {
+      "path": "output/xiasha76-axis/wenyi-3840.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "wenyi-3840.mp4",
+      "group": "uhd",
+      "bytes": 69065944,
+      "sha256": "e560bb0a28e7b002064914f183916c9eded1cee479364e59e52ed14fe178217b"
+    },
+    {
+      "path": "output/xiasha76-axis/xinyi-3840.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "xinyi-3840.mp4",
+      "group": "uhd",
+      "bytes": 29579701,
+      "sha256": "1608c3be07edb1ab559f966de747fff1ad5a86c7e651c8f91f7c2daaf7bb75ad"
+    },
+    {
+      "path": "output/xiasha76-axis/yueya-lake-3840.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "yueya-lake-3840.mp4",
+      "group": "uhd",
+      "bytes": 52755125,
+      "sha256": "8b55dca814afc16fa0b7edeb3f17b692f62fa0c13ec7fd2cdd0c5533db7156f3"
+    },
+    {
+      "path": "output/xiasha76-axis/campus-detail.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "campus-detail.mp4",
+      "group": "compare",
+      "bytes": 264383122,
+      "sha256": "df9c37fab2353bb1f86671cfdf459ee8fd565d2dc3862553c6ca9233565b9a80"
+    },
+    {
+      "path": "output/xiasha76-axis/campus-master-bgm-organic-v02-preview.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "campus-master-bgm-organic-v02-preview.mp4",
+      "group": "compare",
+      "bytes": 261503664,
+      "sha256": "c465c91b7af70f83758e84044516c700596f8a5de604a422c11cb7c8785caee8"
+    },
+    {
+      "path": "output/xiasha76-axis/campus-master-bgm-v01-preview.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "campus-master-bgm-v01-preview.mp4",
+      "group": "compare",
+      "bytes": 261499420,
+      "sha256": "7da1cc424559760997801df6fc2b9147a22d21cc0cad02da033ad8cca66ecd51"
+    },
+    {
+      "path": "output/xiasha76-axis/four-seasons.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "four-seasons.mp4",
+      "group": "compare",
+      "bytes": 27041950,
+      "sha256": "59edebcef6579f9ec1770b6402ec306e450fada0c9617283da990ee40cb696ad"
+    },
+    {
+      "path": "output/xiasha76-axis/library-to-residence.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "library-to-residence.mp4",
+      "group": "compare",
+      "bytes": 54084974,
+      "sha256": "0a84be852dda2d55d74907571342f9649de63de083197d8ad79f78fa91483552"
+    },
+    {
+      "path": "output/xiasha76-axis/under-canopy.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "under-canopy.mp4",
+      "group": "compare",
+      "bytes": 265120787,
+      "sha256": "26226925322bc1f76a751eb71bfa0830eaa98b075e98e01fec0bdfe9e29ebc41"
+    },
+    {
+      "path": "output/xiasha76-axis/xiasha74-and-76.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "xiasha74-and-76.mp4",
+      "group": "compare",
+      "bytes": 58329580,
+      "sha256": "54b0f540ebf0c26eb164d75feb02897290a8b25b7d404dacd446373ecba32d01"
+    },
+    {
+      "path": "output/xiasha76-axis/xiasha74-street.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "xiasha74-street.mp4",
+      "group": "compare",
+      "bytes": 37393355,
+      "sha256": "3e08369d8a99e299102fd51bde0adcc7ce587e7619518de50b6e0f5596a6b95a"
+    },
+    {
+      "path": "output/xiasha76-sky/HDU Through the Lens - xiasha76 - 1920.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "xiasha76-1920.mp4",
+      "group": "compare",
+      "bytes": 265700691,
+      "sha256": "f87f589607ea3d9965844bb3d15cf7c4470619b43ed799d77f6ee674bced0fc5"
+    },
+    {
+      "path": "output/xiasha76-wind/HDU Through the Lens - 风起下沙.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "wind.mp4",
+      "group": "compare",
+      "bytes": 256938348,
+      "sha256": "4c3af508de9633493e3ef49672875db48710443e82183fc691e12c0b798fa121"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙-开场20秒.mp4",
+      "tag": "hdu76-cinema",
+      "asset": "wind-opening-20s.mp4",
+      "group": "compare",
+      "bytes": 46069792,
+      "sha256": "bd6d7c990f84da5eec052619ef41b3d03239ac8cda5a9915c195cb7ef44021ea"
+    }
+  ]
+}

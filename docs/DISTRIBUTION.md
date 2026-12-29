@@ -2,6 +2,23 @@
 
 [HDU Through the Lens](https://github.com/WuHuanHere/HDU-Through-the-Lens) 为非官方三维研究。公开版包含源码、技术档案、通用组件、经核验的校园场景、离线漫游、影片、音轨和封面。成片不含地理数据库附件。校园模型及漫游保留可辨认的建筑布局、标识和模型空间信息。
 
+## 下载与检查
+
+在[发布文件索引](release/FILES.md)点击附件可直接保存。GitHub 下载源码的 ZIP 不含大型附件。若希望网页、剪辑与模型之间的链接正常工作，在干净的源码目录执行以下命令。只需 Python 3.10 或更高版本，公开下载无需令牌。
+
+```bash
+python scripts/release/restore.py --list
+python scripts/release/restore.py --group cinema --group uhd --dry-run
+python scripts/release/restore.py --file wind-v04b.mp4
+python scripts/release/restore.py --group cinema --group uhd
+python scripts/release/restore.py --group cinema --group uhd --check
+python scripts/release/workspace.py
+```
+
+打开生成的 `工作台/index.html`。每个分组的文件数与容量请以 `--list` 为准。可用 `--dest` 单独指定下载位置，或用 `--all --dry-run` 检查完整档案所需的空间。下载中断后重复同一命令即可续传。已存在的同名文件若与发布摘要不同，程序会保留该文件并报告冲突。建议使用独立下载目录，以免和生产机上带有原始路径的场景冲突。
+
+[manifest.json](release/manifest.json) 以下载后的工程相对路径为键，包含发布标签、附件名、字节数和 SHA-256。每期 Release 另附 `paths.json` 和按附件名校验的 `SHA256SUMS`。安装到工程目录后，使用 [工程校验表](release/SHA256SUMS) 或对应的 `--check`。校验清单只覆盖已发布附件。
+
 ## 选用合适的文件
 
 | 目标 | 需要的文件 |

@@ -5,6 +5,7 @@ NUL-terminated fixed-width path fields in this project's seekable Zstandard
 layout are eligible. Unknown paths or a different format stop the operation.
 Work from the project root. Always open and check the result in Blender too.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -14,16 +15,27 @@ import os
 import re
 import struct
 import tempfile
-from compression import zstd
 from pathlib import Path, PurePosixPath
+
+from compression import zstd
 
 FOOTER = struct.Struct("<IBI")
 PAIR = struct.Struct("<II")
 MAGIC = 0x8F92EAB1
 TABLE = 0x184D2A5E
-PRIVATE = (b"/home/", b"/Users/", b"/.codex/", b"/references/", b"/data/raw/",
-           b"codex-clipboard-", b"IMG2026", b".heic", b"BEGIN OPENSSH",
-           b"github_pat_", b"Authorization: Bearer")
+PRIVATE = (
+    b"/home/",
+    b"/Users/",
+    b"/.codex/",
+    b"/references/",
+    b"/data/raw/",
+    b"codex-clipboard-",
+    b"IMG2026",
+    b".heic",
+    b"BEGIN OPENSSH",
+    b"github_pat_",
+    b"Authorization: Bearer",
+)
 PREFIXES = ("assets/cache/", "assets/props/", "audio/through-", "output/xiasha")
 MAX_BLOCK = 16 * 1024 * 1024
 
@@ -52,9 +64,11 @@ def read_table(stream):
 
 
 def encode_table(rows):
-    return (PAIR.pack(TABLE, FOOTER.size + PAIR.size * len(rows))
-            + b"".join(PAIR.pack(*v) for v in rows)
-            + FOOTER.pack(len(rows), 0, MAGIC))
+    return (
+        PAIR.pack(TABLE, FOOTER.size + PAIR.size * len(rows))
+        + b"".join(PAIR.pack(*v) for v in rows)
+        + FOOTER.pack(len(rows), 0, MAGIC)
+    )
 
 
 def relocate(block, root, home):
@@ -63,16 +77,20 @@ def relocate(block, root, home):
     for m in re.finditer(rb"/home/|/Users/", block):
         offset = m.start()
         end = block.find(b"\0", offset, offset + 1024)
-        if offset < 2 or block[offset-2:offset] != b"\0\0" or end < 0:
+        if offset < 2 or block[offset - 2 : offset] != b"\0\0" or end < 0:
             raise ValueError("Unexpected or split path field")
         old = block[offset:end]
         if old == home:
             new = b"//"
         elif old.startswith(root + b"/"):
-            value = old[len(root)+1:].decode("utf-8")
+            value = old[len(root) + 1 :].decode("utf-8")
             value = value.removeprefix("scratch/v65keep/")
-            if (not value.startswith(PREFIXES) or any(t in value for t in ("..", "\\", ":", "//"))
-                    or not value.isprintable() or PurePosixPath(value).is_absolute()):
+            if (
+                not value.startswith(PREFIXES)
+                or any(t in value for t in ("..", "\\", ":", "//"))
+                or not value.isprintable()
+                or PurePosixPath(value).is_absolute()
+            ):
                 raise ValueError("Non-release project path")
             new = b"//../" + value.encode("utf-8")
         else:
@@ -88,11 +106,19 @@ def relocate(block, root, home):
 
 def portable(src, dst, expected):
     src, dst = Path(src), Path(dst)
-    if (src.resolve() != Path.cwd() / src or src.is_symlink() or src.suffix != ".blend"
-            or src.resolve().parent != Path.cwd() / "scenes" or dst.exists()
-            or dst.is_symlink() or dst.suffix != ".blend"
-            or dst.resolve().is_relative_to(Path.cwd() / "scenes")):
-        raise ValueError("Use a source directly under scenes and a new release destination")
+    if (
+        src.resolve() != Path.cwd() / src
+        or src.is_symlink()
+        or src.suffix != ".blend"
+        or src.resolve().parent != Path.cwd() / "scenes"
+        or dst.exists()
+        or dst.is_symlink()
+        or dst.suffix != ".blend"
+        or dst.resolve().is_relative_to(Path.cwd() / "scenes")
+    ):
+        raise ValueError(
+            "Use a source directly under scenes and a new release destination"
+        )
     if not re.fullmatch(r"[a-f0-9]{64}", expected):
         raise ValueError("Require a recorded SHA-256")
     root, home = os.fsencode(Path.cwd()), os.fsencode(Path.home())
@@ -100,7 +126,10 @@ def portable(src, dst, expected):
     modified, fields, rows = 0, [], []
     source, output = hashlib.sha256(), hashlib.sha256()
     last = b""
-    with tempfile.NamedTemporaryFile(dir=dst.parent, suffix=".partial") as out, src.open("rb") as inp:
+    with (
+        tempfile.NamedTemporaryFile(dir=dst.parent, suffix=".partial") as out,
+        src.open("rb") as inp,
+    ):
         layout = read_table(inp)
         for i, (n, size) in enumerate(layout):
             old = inp.read(n)
@@ -109,7 +138,9 @@ def portable(src, dst, expected):
             if len(raw) != size or i == 0 and not raw.startswith(b"BLENDER"):
                 raise ValueError("Unexpected Blender block")
             block, updates = relocate(raw, root, home)
-            if len(block) != size or any(marker in last + block[:96] or marker in block for marker in PRIVATE):
+            if len(block) != size or any(
+                marker in last + block[:96] or marker in block for marker in PRIVATE
+            ):
                 raise ValueError(f"Unresolved workstation data at block {i}")
             last = block[-96:]
             if updates:
@@ -137,8 +168,15 @@ def portable(src, dst, expected):
                 raise ValueError("Invalid output table or disk digest")
         # Hard linking fails on collision. The production input is never opened for writing.
         os.link(temp, dst)
-    return dict(path=src.as_posix(), original=expected, sha256=output.hexdigest(),
-                bytes=dst.stat().st_size, changed_blocks=modified, blocks=len(rows), paths=fields)
+    return {
+        "path": src.as_posix(),
+        "original": expected,
+        "sha256": output.hexdigest(),
+        "bytes": dst.stat().st_size,
+        "changed_blocks": modified,
+        "blocks": len(rows),
+        "paths": fields,
+    }
 
 
 if __name__ == "__main__":
@@ -147,4 +185,8 @@ if __name__ == "__main__":
     cli.add_argument("destination", type=Path)
     cli.add_argument("--sha256", required=True)
     args = cli.parse_args()
-    print(json.dumps(portable(args.source, args.destination, args.sha256), ensure_ascii=False))
+    print(
+        json.dumps(
+            portable(args.source, args.destination, args.sha256), ensure_ascii=False
+        )
+    )
