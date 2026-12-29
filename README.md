@@ -27,7 +27,7 @@
 
 **封面**　[月雅湖塔影](output/xiasha76-sky/cover.png)　·　[雪中图书馆](output/xiasha76-sky/winter-library.png)　·　[暮色门塔](output/xiasha76-sky/lake-alternate.png)　·　[读书园初雪](output/xiasha76-sky/winter-alternate.png)
 
-**对照校园**　[实拍对照与误差](docs/EVIDENCE-76.md)汇总 86 个机位的目视结果、留检点与未证实的细节。[换个方向看杭电](docs/LANDMARKS-76.html)提供 14 个隐去地名的取景。原工作机可打开[实拍叠合手册](output/HDU-inspect-xiasha76.html)，该页和照片不随包提供。
+**对照校园**　[实拍对照与误差](docs/EVIDENCE-76.md)汇总 86 个机位的目视结果、留检点与未证实的细节。[换个方向看杭电](docs/LANDMARKS-76.html)提供 14 个隐去地名的取景。原工作机可打开实拍叠合手册（本机），该页和照片不随包提供。
 
 **月雅湖**　[原生 4K 单镜](output/xiasha76-axis/yueya-lake-3840.mp4)　·　[与第 65 版的纹理比较](docs/AXIS.md#月雅湖的水纹和暮色)　·　[原机对照第 65 和 68 版运镜](output/compare-65-68/xiasha76.html#lake65)
 
@@ -64,7 +64,7 @@
 
 **第 72 版定点环视**　[从南门开始](output/HDU-360-xiasha72.html)　·　[靠近起跑线](output/HDU-360-xiasha72.html#TakeYourMarks-Set)　·　[逐镜看影片和路线](output/HDU-review-xiasha72.html)　·　[连前后镜头看四季](output/HDU-review-xiasha72.html#D13)
 
-下载后用桌面或手机浏览器打开本地 HTML。全景可拖动转头，在 27 个位置之间跳转。要自由移动，用下方的漫游工程。原工作机另有[实拍对照](output/HDU-inspect-xiasha72.html)、[三个版本的运镜](output/compare-65-68/xiasha72.html)与[降闪前后原尺寸循环](output/HDU-pixels-xiasha72-original-motion.html)。
+下载后用桌面或手机浏览器打开本地 HTML。全景可拖动转头，在 27 个位置之间跳转。要自由移动，用下方的漫游工程。原工作机另有实拍对照（本机）、[三个版本的运镜](output/compare-65-68/xiasha72.html)与[降闪前后原尺寸循环](output/HDU-pixels-xiasha72-original-motion.html)。
 
 **第 72 版剪辑**　[视频版](scenes/xiasha72-cut.blend)使用 4K MP4，[逐帧版](scenes/xiasha72-cut-frames.blend)使用全套稳定化 PNG，后者需要单独的无损编辑包。两版都内嵌立体声母带，第三、四轨留给后期。
 
@@ -86,7 +86,7 @@
 bash scripts/open.sh xiasha76
 ```
 
-在 HDU 侧栏的[查找与选择建筑](docs/EXPLORE.md#从楼名找到可编辑网格)中输入楼名、宿舍号或 OSM 编号，可单独选择主体，也可以带上窗框、屋面等关联构件。参看[轮廓取样图](docs/FOOTPRINTS-76.svg)。
+在 HDU 侧栏的[查找与选择建筑](docs/EXPLORE.md#从楼名找到可编辑网格)中输入楼名、宿舍号或 OSM 编号，可单独选择主体，也可以带上窗框、屋面等关联构件。参看轮廓取样图（本机）。
 
 在 HDU 导航面板搜「南廊」查看八个建筑机位，搜「藤廊」切换现场参考角度。把网页复制的 `HDU76` 视角粘贴到搜索框。旧版视角要在同版场景中打开，例如 `HDU74` 对应 `bash scripts/open.sh xiasha74`。也可按下面的帧号定位。
 
@@ -113,10 +113,10 @@ bash scripts/open.sh xiasha76
 
 | 入口 | 用途 |
 | --- | --- |
-| [建筑清单](data/metadata/buildings-xiasha76.csv) | 校内和周边建筑、局部坐标、估算依据与已知偏差 |
+| 建筑清单（本机） | 校内和周边建筑、局部坐标、估算依据与已知偏差 |
 | [生成器](scripts/build.py) · [组装](scripts/assemble.py) · [浏览工程](scripts/studio.py) | 地理与拓扑预处理、原生网格与节点装配、相机和音轨 |
 | [基础分镜](scripts/campus_edit.py) · [第 76 版运镜](scripts/axis_edit.py) · [配乐及拟音](scripts/score_sky.py) · [混音](audio/through-sky/master.wav) | 片内帧号从 1 算起，加 56000 对应三维时间轴。每帧 2,000 个音频采样 |
-| [测点复核](data/metadata/xiasha76-explore-reproject.json) · [检查入口](scripts/qa.sh) | 86 组同角度机位，1,019 个复核点，含未命中与遮挡 |
+| 测点复核（本机） · [检查入口](scripts/qa.sh) | 86 组同角度机位，1,019 个复核点，含未命中与遮挡 |
 | [Courtyard 组件库](assets/library/Courtyard-03.blend) · [使用与许可](docs/COURTYARD.md) | 22 件通用资产和 45 个材质。公开分发请使用独立打包版本。 |
 
 Git 保存代码、文档、校验结果和小型地理快照。场景、媒体和核准的离线构建输入在本地工作包。原始参考图和视频、用户的杭州数据分包、旧版场景及原始成帧保留在原工作机。历史 [65 与 68 运镜对照](output/compare-65-68/index.html) 同样只在原机提供。文件名里的 xiasha 表示场景版本，避免跨版混用。
