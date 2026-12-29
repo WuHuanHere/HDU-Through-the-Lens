@@ -83,6 +83,550 @@
       "sha256": "a77b7570ac56114f1be604e5894932986ad632fdbb77ee2d34f7b9999c31b6b4"
     },
     {
+      "path": "scenes/xiasha76-explore.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-explore.blend",
+      "group": "campus",
+      "bytes": 808762087,
+      "sha256": "ca2c80fedc6637d4c1c2db0aeeb92545bdd104121c02bc39e1d8fb97d6cee30a"
+    },
+    {
+      "path": "scenes/xiasha76.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76.blend",
+      "group": "campus",
+      "bytes": 754840291,
+      "sha256": "70eba02a2f6378e6d5856d8f6451d19c4dcbbf9c19a41d080c7a6264d35e64ac"
+    },
+    {
+      "path": "scenes/xiasha76-daybreak-b.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-daybreak-b.blend",
+      "group": "cameras",
+      "bytes": 843616861,
+      "sha256": "44aa0282271cf48230f93549e4237bfef8c5631c867d2961b2c259025157e535"
+    },
+    {
+      "path": "scenes/xiasha76-daybreak.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-daybreak.blend",
+      "group": "cameras",
+      "bytes": 843602762,
+      "sha256": "c3f634453dffae7e8dce83cda66c689a0f1f2c22e611701c310249f98d252ba1"
+    },
+    {
+      "path": "scenes/xiasha76-wind.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-wind.blend",
+      "group": "cameras",
+      "bytes": 794982037,
+      "sha256": "54596fdc578afbf8b360e30351d892b6daf5064e7f1228780f355607caebe991"
+    },
+    {
+      "path": "scenes/xiasha76-cut-detail.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-cut-detail.blend",
+      "group": "edits",
+      "bytes": 26919369,
+      "sha256": "6c6f37cc2d2f54b46b62dee04bf68d8b5c06d17477d45660b46180e78ac5f191"
+    },
+    {
+      "path": "scenes/xiasha76-cut-master.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-cut-master.blend",
+      "group": "edits",
+      "bytes": 26919388,
+      "sha256": "dc934526d6564fc56ee9e36ef18c743f6f355f9a78951c6d18164976d83b13b6"
+    },
+    {
+      "path": "scenes/xiasha76-cut-wind.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-cut-wind.blend",
+      "group": "edits",
+      "bytes": 40140854,
+      "sha256": "b75cccdf152585769a11b2054cf0f269e75c4d09d4d8add9faf3a6628dd608b1"
+    },
+    {
+      "path": "scenes/xiasha76-cut.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-cut.blend",
+      "group": "edits",
+      "bytes": 26919114,
+      "sha256": "2c2df25b585289c9d0cc922500a7095e51101a4adcce2edec180dc501aca981e"
+    },
+    {
+      "path": "scenes/xiasha76-cut-detail-frames.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-cut-detail-frames.blend",
+      "group": "edits-frames",
+      "bytes": 26976370,
+      "sha256": "4cd7b9d56a3b79a13a21a2bcff62a4e183f4a945009d4caa2b4b6d62c2e9c3fb"
+    },
+    {
+      "path": "scenes/xiasha76-cut-frames.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-cut-frames.blend",
+      "group": "edits-frames",
+      "bytes": 26970208,
+      "sha256": "d33ead7ec7bfdadf86a907356c7e84269b9af38ab4502d373be611990bfe8b44"
+    },
+    {
+      "path": "scenes/xiasha76-cut-master-frames.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-cut-master-frames.blend",
+      "group": "edits-frames",
+      "bytes": 26976774,
+      "sha256": "511e6f488f23c6f004b299565391ce579f691b4afbf53a225eb27216d8d63505"
+    },
+    {
+      "path": "scenes/xiasha76-cut-wind-frames.blend",
+      "tag": "hdu76-studio",
+      "asset": "xiasha76-cut-wind-frames.blend",
+      "group": "edits-frames",
+      "bytes": 40200208,
+      "sha256": "0ff5caa282c3cb4362e74c05becbb35c40add4f3cb998321c9cb146dd6abe554"
+    },
+    {
+      "path": "audio/generated/hdu76-band-v05.wav",
+      "tag": "hdu76-sound",
+      "asset": "hdu76-band-v05.wav",
+      "group": "sound",
+      "bytes": 18432044,
+      "sha256": "1975e955ea057f76ca4d002def7daca143e19f246005c3b8388e8caa5f15f464"
+    },
+    {
+      "path": "audio/generated/hdu76-bgm-audiogen-v01.mp3",
+      "tag": "hdu76-sound",
+      "asset": "hdu76-bgm-audiogen-v01.mp3",
+      "group": "sound",
+      "bytes": 2129277,
+      "sha256": "243460008feb721e03dab674baf0098199ef3e1a0a9ddce68970d38c0e646b31"
+    },
+    {
+      "path": "audio/generated/hdu76-bgm-audiogen-v01.wav",
+      "tag": "hdu76-sound",
+      "asset": "hdu76-bgm-audiogen-v01.wav",
+      "group": "sound",
+      "bytes": 18432044,
+      "sha256": "a44d424c0f6c0fa00c624a09b8c00f9ebca501d7e611f167b3f608f942664797"
+    },
+    {
+      "path": "audio/generated/hdu76-bgm-organic-v02.mp3",
+      "tag": "hdu76-sound",
+      "asset": "hdu76-bgm-organic-v02.mp3",
+      "group": "sound",
+      "bytes": 2217549,
+      "sha256": "1325fe81c7cbba40437320778cf4605ed8039724fcf9f8b91c3e42d0240574cb"
+    },
+    {
+      "path": "audio/generated/hdu76-bgm-organic-v02.wav",
+      "tag": "hdu76-sound",
+      "asset": "hdu76-bgm-organic-v02.wav",
+      "group": "sound",
+      "bytes": 18432044,
+      "sha256": "237b0c45af8afc0bbc0784de3d180bae1ddac9c764c482e646061ffeead29a10"
+    },
+    {
+      "path": "audio/generated/hdu76-daybreak-v06.wav",
+      "tag": "hdu76-sound",
+      "asset": "hdu76-daybreak-v06.wav",
+      "group": "sound",
+      "bytes": 18432044,
+      "sha256": "ce6ad6c8cffc75ced57520f1294f6405a09465c93c62639e5f65d298b5c99e0c"
+    },
+    {
+      "path": "audio/generated/hdu76-wind-v03.wav",
+      "tag": "hdu76-sound",
+      "asset": "hdu76-wind-v03.wav",
+      "group": "sound",
+      "bytes": 18432044,
+      "sha256": "10ee854bc964973bc73fc61cb41c2bf72c0a973057adf167f843d852ad4276b0"
+    },
+    {
+      "path": "audio/through-02/ambience.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-02-ambience.wav",
+      "group": "sound",
+      "bytes": 24576058,
+      "sha256": "6e6c422dc45cb039856529a5e6b6576817f36cd0e7ae4497f012730ee5ffe80f"
+    },
+    {
+      "path": "audio/through-02/felt.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-02-felt.wav",
+      "group": "sound",
+      "bytes": 24576058,
+      "sha256": "8619773c069c9dd242355acc7ffea18d6c1af4afc46a2607d379baedeb15ac26"
+    },
+    {
+      "path": "audio/through-02/foley.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-02-foley.wav",
+      "group": "sound",
+      "bytes": 24576058,
+      "sha256": "0c36fc4a829d73a98153c9349d283112eaca34c73804e5199f549c6f5d5ef491"
+    },
+    {
+      "path": "audio/through-02/hall.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-02-hall.wav",
+      "group": "sound",
+      "bytes": 24576058,
+      "sha256": "107adffdadbb6826d0d37e48f760a92f91ceb508c974c6f7876bba775fdbd8db"
+    },
+    {
+      "path": "audio/through-02/master.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-02-master.wav",
+      "group": "sound",
+      "bytes": 18432102,
+      "sha256": "7938781cb7a88d7e5f6c5a3c1c18d778380592e29ce4afcd0e68bc68e805b1f2"
+    },
+    {
+      "path": "audio/through-02/premix.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-02-premix.wav",
+      "group": "sound",
+      "bytes": 24576058,
+      "sha256": "3e10dbf51bb6612aabcaa8e744de5150d4606f69330023daf3711a5fb2722a40"
+    },
+    {
+      "path": "audio/through-02/strings.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-02-strings.wav",
+      "group": "sound",
+      "bytes": 24576058,
+      "sha256": "98ece5f55e2b19706d63ea9b8bdae304864ada7b98e93cbef6078eeafef2f5e4"
+    },
+    {
+      "path": "audio/through-66/bass.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-66-bass.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "5533096e1c929ffbc286501d7d4207d81f946c8d6c6632df6198320a430610de"
+    },
+    {
+      "path": "audio/through-66/beat.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-66-beat.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "692df38970301ff09fe58074927fadcb3f408fee71b1d9daf26110d311bff14c"
+    },
+    {
+      "path": "audio/through-66/foley.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-66-foley.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "d9a11fe89336cb80cb0c41909e78072077e481949638d80099cac2e9163b2cdb"
+    },
+    {
+      "path": "audio/through-66/master.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-66-master.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "b3d0971c8c230a87739e2820cdadb2901d4e4f14e88673a172fe01440b448d73"
+    },
+    {
+      "path": "audio/through-66/synth.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-66-synth.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "e7dd7d99bbe40c822914f396f5e115acad59bcc65d8a97061b0de8ca9d3fe88c"
+    },
+    {
+      "path": "audio/through-flight/bass.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-flight-bass.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "403e9808c3ba1434b386a68ca687f5edd38908314494dca7e092fd49cbe22b8d"
+    },
+    {
+      "path": "audio/through-flight/beat.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-flight-beat.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "b1daea5d1e494042a6521b3edc85e835fc7574b219a467584767c8c38149d79f"
+    },
+    {
+      "path": "audio/through-flight/foley.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-flight-foley.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "96bd5de94a1d966a6136a5234b8b721e97a969f42c3ecb201787ab87900354bb"
+    },
+    {
+      "path": "audio/through-flight/master.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-flight-master.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "232959b2b87f6f4cd1133644f80f147a25df1e95dc8c39b829245ca162e898f8"
+    },
+    {
+      "path": "audio/through-flight/synth.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-flight-synth.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "33421e24e2f54cc97d43f0e519183bbce3bf06c891abe3f0f27f4abf7eb84891"
+    },
+    {
+      "path": "audio/through-rise/air.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-rise-air.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "fadff08d2e34aea49c696eee07d796240751f9fae73df810b507c74303b70dca"
+    },
+    {
+      "path": "audio/through-rise/drive.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-rise-drive.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "497c5796cae81f08fea59cc7fde5cbfadf39450225e0f9da081f65047a5c5323"
+    },
+    {
+      "path": "audio/through-rise/keys.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-rise-keys.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "3e1a3c57fcc86a2b7d39efb479e69b56fe579031bfbcc957abc3098c0339f15a"
+    },
+    {
+      "path": "audio/through-rise/kit.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-rise-kit.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "503c2c51f32c82edccc726ebe28ac7b4e1e9530b5130c356c70e5490546ed7d5"
+    },
+    {
+      "path": "audio/through-rise/lead.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-rise-lead.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "9b909a1a2ef43cb67bb6ecea57052c80327d33c3016fbce12cd64a04cf5745d0"
+    },
+    {
+      "path": "audio/through-rise/master.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-rise-master.wav",
+      "group": "sound",
+      "bytes": 27648102,
+      "sha256": "d876a01c00e87700514e0ca3fc625de60c66c8e7000b75076fd7139cd52d00f0"
+    },
+    {
+      "path": "audio/through-rise/mix.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-rise-mix.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "2dcf71e8bd2cd78014f0577e6b6e6da69600f64941ff231daf16b9c533290938"
+    },
+    {
+      "path": "audio/through-rise/place.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-rise-place.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "6edc4a6fbe4ea40ec43f350bbbff80a3292300859ec8e94c105ca3709829db2a"
+    },
+    {
+      "path": "audio/through-sky/flight.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-sky-flight.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "b1ba4ade5b0efb76140dba3e8bebe3f621288716485276e297a7b5453e43437f"
+    },
+    {
+      "path": "audio/through-sky/master.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-sky-master.wav",
+      "group": "sound",
+      "bytes": 27648282,
+      "sha256": "2478dd4b91998f9bf166baed89a08ecdd6935012aa837c57e5e7531e92c098c2"
+    },
+    {
+      "path": "audio/through-sky/place.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-sky-place.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "a14bacdd2c679b0fc926920718ae1436691463f5b9539d57ac92e488bf750b43"
+    },
+    {
+      "path": "audio/through-sky/track.wav",
+      "tag": "hdu76-sound",
+      "asset": "through-sky-track.wav",
+      "group": "sound",
+      "bytes": 36864058,
+      "sha256": "9aa8cbb4ace77c264c43a9700d8aa65510726f7d66c5b52c97445a1b79eb35b6"
+    },
+    {
+      "path": "output/xiasha76-band/下课以后.mp3",
+      "tag": "hdu76-sound",
+      "asset": "after-class.mp3",
+      "group": "sound",
+      "bytes": 2517029,
+      "sha256": "f04b75f89b4e9fe3bc0c38b6e1dc1e1a62e99d6e9e256a3ad8aef12bef9430ee"
+    },
+    {
+      "path": "output/xiasha76-band/下课以后.wav",
+      "tag": "hdu76-sound",
+      "asset": "after-class.wav",
+      "group": "sound",
+      "bytes": 18432044,
+      "sha256": "e1b2098a6c3e9a41c54d73f77b5e1151a40405cfdc2fd4d1d720a1ed256dd158"
+    },
+    {
+      "path": "output/xiasha76-daybreak/向光跑去-拟音-B.wav",
+      "tag": "hdu76-sound",
+      "asset": "daybreak-foley-B.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "9bb917557e4f441e1da1ec4b720af401782e2bc92bf13d8b4262736ceb7c16d4"
+    },
+    {
+      "path": "output/xiasha76-daybreak/向光跑去-拟音.wav",
+      "tag": "hdu76-sound",
+      "asset": "daybreak-foley.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "3abe2f4f3cbec6ffeca8133dd158266eb93f207a7b0218bd82e0364cafa1e947"
+    },
+    {
+      "path": "output/xiasha76-daybreak/向光跑去-放映混音-B.wav",
+      "tag": "hdu76-sound",
+      "asset": "daybreak-mix-B.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "d7f0a3c11a255cf646b979ede5c6b3e33b8566f6da0d8df2a753f5ab0ac4db01"
+    },
+    {
+      "path": "output/xiasha76-daybreak/向光跑去-放映混音.wav",
+      "tag": "hdu76-sound",
+      "asset": "daybreak-mix.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "9df80854f1860aaaf3500d5a88bc1497077beba656c1a4d8f73fe4181d7579f3"
+    },
+    {
+      "path": "output/xiasha76-daybreak/向光跑去-演奏版.mp3",
+      "tag": "hdu76-sound",
+      "asset": "daybreak-instrumental.mp3",
+      "group": "sound",
+      "bytes": 2768274,
+      "sha256": "b7e92f930fb52aeb11201a3d22ff14dd8dce8402f7e613b5962b6802a9324122"
+    },
+    {
+      "path": "output/xiasha76-daybreak/向光跑去-演奏版.wav",
+      "tag": "hdu76-sound",
+      "asset": "daybreak-instrumental.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "b0b405a5e88b131e9e0942f47b49fc6601b207037ffb86aa7cb34e3921b6a1be"
+    },
+    {
+      "path": "output/xiasha76-daybreak/向光跑去.mp3",
+      "tag": "hdu76-sound",
+      "asset": "daybreak.mp3",
+      "group": "sound",
+      "bytes": 2765189,
+      "sha256": "8ef3695c9d9089ec76729cc8cf5a6c63e94457c5a19cc5e5f50a2634577dbff9"
+    },
+    {
+      "path": "output/xiasha76-daybreak/向光跑去.wav",
+      "tag": "hdu76-sound",
+      "asset": "daybreak.wav",
+      "group": "sound",
+      "bytes": 18432044,
+      "sha256": "0336bfb79d24b47546ab6d976080d5ba1220fac811896077daf8c858359df282"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙-开场20秒-v04b.wav",
+      "tag": "hdu76-sound",
+      "asset": "wind-opening-20s-v04b.wav",
+      "group": "sound",
+      "bytes": 5760102,
+      "sha256": "b1743dbf366b3e61d131c96e7480af5486848f643f744413c7656b5668dbcdbd"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙-拟音-v04.wav",
+      "tag": "hdu76-sound",
+      "asset": "wind-foley-v04.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "96adc18195b889b5076a273f2381d8dff22fa99ab3ec29c7d3bd3f2ba411921a"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙-拟音-v04b.wav",
+      "tag": "hdu76-sound",
+      "asset": "wind-foley-v04b.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "96adc18195b889b5076a273f2381d8dff22fa99ab3ec29c7d3bd3f2ba411921a"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙-拟音.wav",
+      "tag": "hdu76-sound",
+      "asset": "wind-foley.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "6a8315bce7e5aede67424db2c1043114394628c0f7c25772e807dd30fb40d671"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙-放映混音-v04.wav",
+      "tag": "hdu76-sound",
+      "asset": "wind-mix-v04.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "6e95aa32a8f96702e90a462095ab4c98d99dcc5ec5a5bde17c737d6aa8ef34f0"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙-放映混音-v04b.wav",
+      "tag": "hdu76-sound",
+      "asset": "wind-mix-v04b.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "143ca46a228aaa62577d9accc75229f9452ab2c0a49c64aa3eacf40ded5ad170"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙-放映混音.wav",
+      "tag": "hdu76-sound",
+      "asset": "wind-mix.wav",
+      "group": "sound",
+      "bytes": 27648044,
+      "sha256": "d3a0e9a7dffbbc471c963c59e46576912edaf2afd5a3b78ef289fa501578a0a9"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙.mp3",
+      "tag": "hdu76-sound",
+      "asset": "wind.mp3",
+      "group": "sound",
+      "bytes": 2287125,
+      "sha256": "3c43b905b2bf4a1ebfff1e2970ae9dc3de3123370069d035f15b3bd2582891e5"
+    },
+    {
+      "path": "output/xiasha76-wind/风起下沙.wav",
+      "tag": "hdu76-sound",
+      "asset": "wind.wav",
+      "group": "sound",
+      "bytes": 18432044,
+      "sha256": "bf0fe0014499f6be0c4eb2ee63f5bb00e779d9dd53eb5d2886e191a397c46b00"
+    },
+    {
       "path": "output/xiasha76-axis/seasonal/garden-autumn.png",
       "tag": "hdu76-gallery",
       "asset": "seasonal-garden-autumn.png",
@@ -569,6 +1113,262 @@
       "group": "archive-web",
       "bytes": 15127844,
       "sha256": "8bbd638afa0910efabe20cf13a4b1631c1fc1e725d75e9e359316129618ff5cd"
+    },
+    {
+      "path": "scenes/Courtyard-02.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "Courtyard-02.blend",
+      "group": "archive-studio",
+      "bytes": 21923244,
+      "sha256": "d0ee7ace5f44d04189cb278d31eb1313d6af75253303904a7d1393178c79bc9f"
+    },
+    {
+      "path": "scenes/Courtyard-v1.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "Courtyard-v1.blend",
+      "group": "archive-studio",
+      "bytes": 21920828,
+      "sha256": "2e77d54c62244dee43eaf95d42a41203c528977c8da0b2f578521289c91328db"
+    },
+    {
+      "path": "scenes/sim70.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "sim70.blend",
+      "group": "archive-studio",
+      "bytes": 653948659,
+      "sha256": "0d47d40bfda8abfa80e3d23131928b00b5200bcd5f9f96b05af42779683214c3"
+    },
+    {
+      "path": "scenes/study01.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "study01.blend",
+      "group": "archive-studio",
+      "bytes": 41605727,
+      "sha256": "1800c6c251369935f1dc9ba94f7e84c753c6ca8c00a9591f49baa5870b86eb8a"
+    },
+    {
+      "path": "scenes/white00.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "white00.blend",
+      "group": "archive-studio",
+      "bytes": 290952,
+      "sha256": "3620bbf013c3f4b7294a7a779b482b97e3bd502828a1c122140003299e7b5e8e"
+    },
+    {
+      "path": "scenes/white01.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "white01.blend",
+      "group": "archive-studio",
+      "bytes": 1051748,
+      "sha256": "73f1e9f8b7b87e094116ed2015beaf6a73dd635ee9655081bea3ffa0d2512b59"
+    },
+    {
+      "path": "scenes/xiasha01.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha01.blend",
+      "group": "archive-studio",
+      "bytes": 64660885,
+      "sha256": "074016fa49e2168ec7aeb0809a6ece40f55745d56f0e387b3240b800ab5c7d78"
+    },
+    {
+      "path": "scenes/xiasha02.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha02.blend",
+      "group": "archive-studio",
+      "bytes": 68987611,
+      "sha256": "9fbee1a572c7dec54690feb9eb5e1b811b6c2ec0ae1d40ee30160bad72780a2b"
+    },
+    {
+      "path": "scenes/xiasha03.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha03.blend",
+      "group": "archive-studio",
+      "bytes": 74498965,
+      "sha256": "7a5755875802b05a54770995c06ed22c0d970f8e4a8b3ae0baa2967668b1b124"
+    },
+    {
+      "path": "scenes/xiasha04.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha04.blend",
+      "group": "archive-studio",
+      "bytes": 77301594,
+      "sha256": "3f903a831339a8fd62f2f844fb8ce18d2bbf0d16ab95922e51b3c77b5f544d5e"
+    },
+    {
+      "path": "scenes/xiasha05.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha05.blend",
+      "group": "archive-studio",
+      "bytes": 77438470,
+      "sha256": "0fd2b63fc569cf10bb875d88ba0a88ac51396d944a87f64523417dd2f25bea87"
+    },
+    {
+      "path": "scenes/xiasha06.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha06.blend",
+      "group": "archive-studio",
+      "bytes": 78727581,
+      "sha256": "be6d7313e1e212553de6921ebdc8de5c7f4929c7f897b4ff696ef17cc53f5dbe"
+    },
+    {
+      "path": "scenes/xiasha07.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha07.blend",
+      "group": "archive-studio",
+      "bytes": 78730960,
+      "sha256": "b193cb4b02b8a41c9c38f4a1a57ebcf42175b97b4061a4c1acb4e1f0f2588c92"
+    },
+    {
+      "path": "scenes/xiasha08-explore.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha08-explore.blend",
+      "group": "archive-studio",
+      "bytes": 87822958,
+      "sha256": "44d3f82d926a10f2db4270dd4d79081f89399ea8f26f86021da7d9c6652d92e9"
+    },
+    {
+      "path": "scenes/xiasha08-studio.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha08-studio.blend",
+      "group": "archive-studio",
+      "bytes": 87823203,
+      "sha256": "6b80922c437fd243dfe22a5132f6f7358fe43a380682abad2dd44a98bc77283b"
+    },
+    {
+      "path": "scenes/xiasha08.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha08.blend",
+      "group": "archive-studio",
+      "bytes": 78737530,
+      "sha256": "3b2a69f1f441432b38a1c09f630a5c48ce112635a59332d7d47384c23715a521"
+    },
+    {
+      "path": "scenes/xiasha09-explore.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha09-explore.blend",
+      "group": "archive-studio",
+      "bytes": 89808569,
+      "sha256": "c6c32e7d62af4a33a137503a573d0a90cc1fd402e6bd7411ccfbf2c1383429a4"
+    },
+    {
+      "path": "scenes/xiasha09.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha09.blend",
+      "group": "archive-studio",
+      "bytes": 80725979,
+      "sha256": "f4efe74ecc2674aa05e6182ffbeb1091f70a13b35d06b8c0a2b08d001e2fbe94"
+    },
+    {
+      "path": "scenes/xiasha10-explore.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha10-explore.blend",
+      "group": "archive-studio",
+      "bytes": 89951737,
+      "sha256": "67eb52ec884df81359295aacb23b7c9f0bb324065e4a67cdbafa4105b8ecf2e7"
+    },
+    {
+      "path": "scenes/xiasha10.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha10.blend",
+      "group": "archive-studio",
+      "bytes": 80867433,
+      "sha256": "3482e8cdf6da2bf5b84b4f93ccca89e7f43f8b703f7af459f91a03c1b4ff3bfe"
+    },
+    {
+      "path": "scenes/xiasha11-explore.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha11-explore.blend",
+      "group": "archive-studio",
+      "bytes": 90322233,
+      "sha256": "b1fb48de86bdef7d3f414aa547a4b8785196f5515912a897798533c0ce4b81e0"
+    },
+    {
+      "path": "scenes/xiasha11.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha11.blend",
+      "group": "archive-studio",
+      "bytes": 81237348,
+      "sha256": "11ebc6b7b1b8b7eb83ce028a1e6c14a9124d17eecee77770b493260db4573c16"
+    },
+    {
+      "path": "scenes/xiasha12-explore.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha12-explore.blend",
+      "group": "archive-studio",
+      "bytes": 90397462,
+      "sha256": "a1274a5ebb6704516f629b7aac74dd43a4419b8193119878847c590fb4e56492"
+    },
+    {
+      "path": "scenes/xiasha12.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha12.blend",
+      "group": "archive-studio",
+      "bytes": 81312416,
+      "sha256": "420fc63805b30b9ee1d57b0507e0cad54f1cedb3e184faec56f9ab523a0febc0"
+    },
+    {
+      "path": "scenes/xiasha13-explore.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha13-explore.blend",
+      "group": "archive-studio",
+      "bytes": 91512926,
+      "sha256": "7adea9324563d00e4f44fb1b146de36184869cfcc0c1802ef9508f1823776561"
+    },
+    {
+      "path": "scenes/xiasha13.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha13.blend",
+      "group": "archive-studio",
+      "bytes": 82429808,
+      "sha256": "52372f8e0454b73ee2a7755ebd7ad7d84ac0f4b01d7a08bdd42584b306987d99"
+    },
+    {
+      "path": "scenes/xiasha17-explore.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha17-explore.blend",
+      "group": "archive-studio",
+      "bytes": 81232731,
+      "sha256": "cca95bcb784aaf8321fe16d0019cc66963cf3ec2ecae3c595f9d56fcbc46d094"
+    },
+    {
+      "path": "scenes/xiasha17.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha17.blend",
+      "group": "archive-studio",
+      "bytes": 72147520,
+      "sha256": "ff6e2b75be50fc3aff9e163104411bbcdeea69e2ba5b184c1df5f41d4b9af805"
+    },
+    {
+      "path": "scenes/xiasha18-explore.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha18-explore.blend",
+      "group": "archive-studio",
+      "bytes": 98004553,
+      "sha256": "abb29716c97029e1f0e1f4e6ecb7fb4c0254adb77ce2e7fc549fe35bbfd7426d"
+    },
+    {
+      "path": "scenes/xiasha18.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha18.blend",
+      "group": "archive-studio",
+      "bytes": 88920195,
+      "sha256": "24b1adb3c67b52b79ee8ba366559122d16fa7070221c01a388bd3d80834bf92a"
+    },
+    {
+      "path": "scenes/xiasha19-explore.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha19-explore.blend",
+      "group": "archive-studio",
+      "bytes": 102750871,
+      "sha256": "cf9501d618a1f78fcc7678bacd2561af6ea3475744f201baecc8a22f956352a3"
+    },
+    {
+      "path": "scenes/xiasha19.blend",
+      "tag": "hdu01-19-studio",
+      "asset": "xiasha19.blend",
+      "group": "archive-studio",
+      "bytes": 93660361,
+      "sha256": "a5a91c86b6ffc74cc005ecc2c6ed71c569f1de59dcf6de8c08d0f1da12b4bcbe"
     }
   ]
 }
