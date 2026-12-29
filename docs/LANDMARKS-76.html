@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>换个方向看杭电 · 校园辨认</title>
+<style>
+:root{--ink:#163634;--paper:#f5f2e9;--sub:#49605b;--line:#c2c9bc;--accent:#a33b22;--pale:#e2e9dd;
+ font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;color:var(--ink);
+ background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.6}
+[hidden]{display:none!important}
+main{max-width:1380px;padding:0 clamp(14px,4vw,62px);margin:0 auto}
+header,aside,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:24px 0 18px;border-bottom:1px solid var(--line)}
+h1,h2,h3,em,strong,b,input,p,figure{margin:0}
+h1,h2,h3{font-family:"Noto Serif CJK SC","Songti SC",serif;letter-spacing:.035em;line-height:1.4}
+h1{font-size:clamp(21px,3vw,33px)}
+h2{font-size:clamp(22px,2.55vw,32px)}
+h3{font-size:22px}
+#brand{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:3px}
+small,.muted,aside{font-size:14px;color:var(--sub)}
+nav{justify-content:start;gap:10px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.3em}
+button,input{font:inherit;border-radius:5px;color:inherit;background:transparent}
+button{border:1px solid var(--line);padding:10px 17px;min-height:46px;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.43}
+button:enabled:hover,button[aria-pressed="true"]{background:var(--pale);border-color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #b35a21;outline-offset:4px}
+button.main{background:var(--ink);color:white;border-color:var(--ink)}
+button.main:enabled:hover{background:#20534c}
+figure{background:#162523;border-radius:6px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center}
+img{width:100%;display:block;object-fit:contain;aspect-ratio:16/9}
+#fail{color:white;padding:1.5rem;overflow-wrap:anywhere}
+#progress{min-width:min(204px,100%);text-align:right;font-variant-numeric:tabular-nums}
+#meter{display:flex;gap:4px;margin:10px 0 0}
+#meter i{height:4px;background:#c1c9be;flex:1;border-radius:2px}
+#meter .done{background:var(--ink)}
+#meter .current{background:var(--accent)}
+.work{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(298px,1fr);align-items:center;gap:clamp(18px,3.4vw,52px);padding:clamp(22px,4vw,62px) 0}
+section p{margin-top:10px}
+label{display:block;margin-top:1.4em;font-size:14px;font-weight:700}
+input{display:block;width:100%;background:#fffdf8;padding:12px;border:1px solid #93a499;margin:7px 0 12px}
+form nav button{flex:auto}
+#back{margin-top:15px;border:0;padding:0;color:var(--sub);text-decoration:underline;text-underline-offset:.32em}
+aside{border-top:1px solid var(--line);padding:20px 0 32px}
+aside p{max-width:68ch}
+#results{padding-top:26px}
+#summary{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:18px;color:var(--accent);font-variant-numeric:tabular-nums;margin:15px 0}
+#summary span{white-space:nowrap}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:25px 0}
+article{padding-bottom:22px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+article img{border-radius:4px;margin-bottom:15px}
+article nav{margin-top:14px}
+article small{display:block;margin:8px 0}
+article button{padding:7px 14px;font-size:15px}
+.answer{font-weight:600;white-space:pre-wrap}
+#finish{padding:8px 0 26px}
+@media (max-width:860px){
+ .work,#grid{grid-template-columns:1fr}
+ .work{gap:18px;padding:20px 0}
+ main{max-width:740px}
+ header{padding:16px 0 13px;gap:7px}
+ #progress{min-width:100%;text-align:left;font-size:14px;display:flex;align-items:center;gap:16px}
+ #meter{margin:0;flex:1}
+ label{margin-top:14px}
+ #back{margin-top:8px;min-height:36px}
+ #grid{gap:24px}
+ aside{gap:12px}
+}
+@media (max-width:380px){nav{gap:6px}button{padding:10px 12px}article button{padding:7px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div id="brand">HDU　/　逐光　·　76</div><h1>换个方向看杭电</h1></div>
+<div id="progress"><span id="counter" aria-live="polite"></span><div id="meter" aria-hidden="true"></div></div>
+</header>
+<div class="work" id="trial">
+<figure id="screen">
+<img id="photo" alt="校园反向取景" hidden>
+<div id="fail" role="alert" hidden>无法读取取景图。请把本页放回工程的 docs 目录，并确认同级的 renders 目录完整。</div>
+</figure>
+<section>
+<h2>你认出这里了吗？</h2>
+<p class="muted">看一眼建筑的侧面、屋顶或远处的轮廓，写下你想到的地方。14 张图全部答完后，再对照模型。</p>
+<form id="form" autocomplete="off">
+<label for="guess">地名、楼名或熟悉的叫法</label>
+<input id="guess" maxlength="64" placeholder="只写地点即可" autocapitalize="off" spellcheck="false">
+<nav><button id="pass" type="button">看不出来</button><button class="main" id="next" disabled>下一张</button></nav>
+<button type="button" id="back" disabled>回到上一张</button>
+</form>
+</section>
+</div>
+<section id="results" hidden>
+<div class="row">
+<h2 tabindex="-1" id="endTitle">对照你的第一印象</h2>
+<button id="reset">重新开始</button>
+</div>
+<p>请逐张自评。可按实际俗称判断，拿不准时选「不确定」。可从每张图进入相关建筑的另一处机位。</p>
+<div id="summary" role="status"></div>
+<div id="grid"></div>
+<nav id="finish"><button id="save" class="main" disabled>保存这次记录</button><small>存为本机 JSON，包含你写下的地名。不会联网提交。</small></nav>
+</section>
+<aside>
+<p>14 个方向，6 组地点。图片均取自同一座三维校园。页面只在本次打开时保留作答，刷新会清空。首次作答与看过答案后的练习请分开记录。</p>
+<a href="EVIDENCE-76.md">实拍对照与误差</a>
+</aside>
+<noscript>打开 JavaScript 后可使用本页。</noscript>
+</main>
+<script id="places" type="application/json">
+[
+ ["GateBack","gateway","南门","从校内回看红色桁架与钟塔","Gateway06","Gateway"],
+ ["GateSide","gateway","南门","从桁架东侧看钟塔和水岸","Gateway04","Tower"],
+ ["LakeEast","gateway","月雅湖与南门","从东岸回看门塔与湖面","Gateway17","Lake"],
+ ["LibraryBack","library","图书馆","从北侧看主楼凹槽和裙楼屋顶","StacksRear","NorthNotch"],
+ ["LibrarySide","library","图书馆","从东侧看窗带与绿色屋面","StacksEast","GlassEye"],
+ ["DingNW","forum","问鼎广场","从西北侧看三省问天、浅池与轴线","ForumNorth","Square"],
+ ["DingEast","forum","问鼎广场","从东侧树梢看石柱与铜环","ForumEast","Bronze"],
+ ["Alley","forum","问鼎广场","从台阶前仰看三省问天和后方的信智楼","ForumSouth","Bronze"],
+ ["GymBack","arena","体育馆","从北侧看圆形屋面和三角形天窗","Arena07","Gym"],
+ ["GymSide","arena","体育馆","从东北侧看挑檐和斜杆","Arena26","ArenaStairs"],
+ ["Faculties","east_labs","东区教研楼群","从林带上方远眺红砖楼群和玻璃梯间","LabsStudy","EastSchool"],
+ ["East","east_labs","东区教研楼群","从东面看教学楼内院与连廊","ParapetStudy","EastBack"],
+ ["Wenyi","residence","文一苑","从南面看低层宿舍、道路和屋顶支架","Wenyi4S","Residence"],
+ ["DormHigh","residence","文一苑","从东侧看高层宿舍和北面的宿舍楼群","Wenyi32","Tower32"]
+]
+</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const sources=JSON.parse(byId("places").textContent);
+const markers=["认出","不确定","看错了"];
+const guess=byId("guess"), photo=byId("photo");
+let rows=[], index=0, ready=false, finished=false, starts=0;
+function node(tag,text,klass){
+ const el=document.createElement(tag);
+ if(text!==undefined)el.textContent=text;
+ if(klass)el.className=klass;
+ return el;
+}
+function initialize(){
+ rows=sources.map(source=>({source,answer:null,mark:null}));
+ for(let i=rows.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [rows[i],rows[j]]=[rows[j],rows[i]];
+ }
+ starts++;
+ index=0;finished=false;
+ byId("grid").replaceChildren();
+ byId("results").hidden=true;
+ byId("trial").hidden=false;
+ byId("progress").hidden=false;
+ show();
+}
+function buttons(){
+ byId("pass").disabled=!ready;
+ byId("next").disabled=!ready||!guess.value.trim();
+ byId("back").disabled=!index;
+}
+function show(){
+ const item=rows[index];
+ ready=false;photo.hidden=true;
+ byId("fail").hidden=true;
+ byId("counter").textContent="第 "+(index+1)+" 张　/　"+rows.length;
+ byId("meter").replaceChildren(...rows.map((r,i)=>node("i",undefined,i===index?"current":r.answer!==null?"done":"")));
+ byId("next").textContent=index===rows.length-1?"看对照":"下一张";
+ guess.value=item.answer||"";
+ buttons();
+ photo.alt="校园反向取景，第 "+(index+1)+" 张";
+ photo.onload=()=>{ready=photo.naturalWidth>0;photo.hidden=!ready;buttons()};
+ photo.onerror=()=>{byId("fail").hidden=false;ready=false;buttons()};
+ photo.src="../renders/xiasha76/reverse/"+item.source[0]+".png";
+}
+function accept(skip){
+ if(finished||!ready)return;
+ const value=guess.value.trim();
+ if(!skip&&!value)return;
+ rows[index].answer=skip?"":value;
+ if(index===rows.length-1){review();return}
+ index++;show();
+}
+byId("form").addEventListener("submit",e=>{e.preventDefault();accept(false)});
+guess.addEventListener("input",buttons);
+byId("pass").onclick=()=>accept(true);
+byId("back").onclick=()=>{if(index>0){index--;show()}};
+function tally(){
+ const counts=markers.map((_,i)=>rows.filter(r=>r.mark===i).length);
+ const unknown=rows.filter(r=>!r.answer).length;
+ const left=rows.filter(r=>r.answer&&r.mark===null).length;
+ const values=[...markers.map((m,i)=>m+" "+counts[i]),"未认出 "+unknown,"待自评 "+left];
+ byId("summary").replaceChildren(...values.map(v=>node("span",v)));
+ byId("save").disabled=left>0;
+}
+function review(){
+ finished=true;
+ byId("trial").hidden=true;
+ byId("progress").hidden=true;
+ byId("results").hidden=false;
+ const grid=byId("grid");
+ for(const [i,entry] of rows.entries()){
+  const [key,,name,point,ref,walk]=entry.source;
+  const tile=node("article");
+  const pic=node("img");pic.loading="lazy";pic.alt=point;
+  pic.src="../renders/xiasha76/reverse/"+key+".png";
+  tile.append(pic,node("h3",(i+1)+"　"+name),node("p",point,"muted"),
+    node("p",entry.answer?"你写的是「"+entry.answer+"」":"你选择了「看不出来」","answer"));
+  if(entry.answer){
+    const buttons=node("nav");
+    buttons.setAttribute("aria-label","第 "+(i+1)+" 张自评");
+    for(const [j,m] of markers.entries()){
+      const choice=node("button",m);choice.type="button";choice.setAttribute("aria-pressed","false");
+      choice.onclick=()=>{
+        entry.mark=j;
+        Array.from(buttons.children).forEach((b,n)=>b.setAttribute("aria-pressed",String(j===n)));
+        tally();
+      };
+      buttons.append(choice);
+    }
+    tile.append(buttons);
+  }
+  const links=node("nav");
+  for(const [label,url] of [["同处实渲","HDU-review-xiasha76.html#cam-"+ref],["去附近走走","HDU-walk-xiasha76.html#"+walk]]){
+    const a=node("a",label+" ↗");a.target="_blank";a.rel="noopener";a.href="../output/"+url;links.append(a);
+  }
+  tile.append(links);
+  grid.append(tile);
+ }
+ tally();byId("endTitle").focus();
+}
+byId("save").onclick=()=>{
+ if(!finished||byId("save").disabled)return;
+ const result={edition:76,study:"independent-views",mode:"free recall, self assessed",
+   runInThisTab:starts,entries:rows.map(r=>({view:r.source[0],group:r.source[1],answer:r.answer,assessment:r.answer?markers[r.mark]:"未认出"}))};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));
+ const a=node("a");a.href=url;a.download="HDU-76-辨认记录.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+byId("reset").onclick=()=>{if(confirm("清空本次回答，重新排列 14 个视角？")){initialize();window.scrollTo(0,0)}};
+initialize();
+</script>
+</body>
+</html>

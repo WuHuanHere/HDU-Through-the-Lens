@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>从广场到书库 · HDU Through the Lens</title>
+<style>
+:root{--bg:#f4f1e9;--ink:#292c2a;--dark:#232826;--soft:#616862;--sand:#c3b8a7;--line:#d6cfc0;--red:#913e26;--light:#fffcf5;--serif:"Noto Serif CJK SC","Songti SC","STSong",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(94%,1600px);margin:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--sand)}
+a:hover{color:var(--red)}
+button,select{color:inherit;background:none;border:1px solid var(--sand);padding:.5em .83em;font:inherit;border-radius:3px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #197085;outline-offset:3px}
+[hidden]{display:none!important}
+.top,.links,.tools,.pager,.rail,footer{display:flex;gap:.52rem 1.13rem;align-items:center;flex-wrap:wrap}
+.top,footer{justify-content:space-between;border-bottom:1px solid var(--line);padding:.92rem 0;font-size:.86rem}
+.top strong{font:600 1.33rem var(--serif)}
+.top small,.stamp,.count{font:500 .79rem/1.45 system-ui,sans-serif;letter-spacing:.115em;font-variant-numeric:tabular-nums;color:var(--red)}
+.headline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem;padding:1.25rem 0 1.18rem}
+h1,h2,p,h3{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.32}
+h1{font-size:clamp(1.95rem,3.1vw,3.33rem);letter-spacing:.049em}
+h2{font-size:clamp(1.5rem,2.32vw,2.6rem)}
+.titleNote{max-width:34em;color:var(--soft);font-size:.93rem}
+.work{display:grid;grid-template-columns:minmax(0,3.18fr) minmax(17rem,1fr);border-block:1px solid var(--line)}
+.viewer{position:relative;display:grid;place-items:center;background:var(--dark);min-width:0;min-height:0;height:clamp(400px,65svh,930px);overflow:hidden}
+#stage{position:relative;isolation:isolate;touch-action:pan-y;width:100%;height:100%;background:#191d1c;user-select:none}
+#stage.compare{cursor:ew-resize}
+#stage img{position:absolute;inset:0;display:block;width:100%;height:100%;-webkit-user-drag:none;pointer-events:none;transition:opacity .12s}
+#second{clip-path:inset(0 0 0 var(--cut))}
+#division{position:absolute;left:var(--cut);height:100%;top:0;width:2px;background:#fff7da;box-shadow:0 0 5px #18171280;transform:translateX(-1px);pointer-events:none}
+#status{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;inset:0;background:#222927e6;color:#fffcf5;padding:2em;z-index:1}
+.info{padding:clamp(1.1rem,2vw,2rem) 0 1rem clamp(1.1rem,2.1vw,2.8rem);display:flex;flex-direction:column;gap:1.03rem;align-items:stretch;min-width:0}
+.pager{justify-content:space-between;gap:.32rem}
+.pager button{width:2.5rem;min-height:2.44rem;font-size:1.16rem;line-height:1;padding:.46rem}
+.name{flex:1;min-width:0;font-size:.92rem}
+#count{padding-top:.48em}
+#caption{color:#494e4a;font-size:.98rem;line-height:1.96;max-width:28em}
+#meta{color:var(--soft);font-size:.84rem;font-variant-numeric:tabular-nums}
+#meta code{display:block;user-select:all;font-size:.94rem;letter-spacing:.02em;color:var(--ink);padding-bottom:.3em}
+#slideBox{font-size:.88rem}
+.labels{display:flex;justify-content:space-between;gap:1em}
+#slider{margin:.43em 0 .1em;width:100%;accent-color:var(--red);height:1.45rem;cursor:ew-resize}
+.tools{font-size:.9rem;margin-top:auto;gap:.6rem 1.16rem;border-top:1px solid var(--line);padding-top:1rem}
+.tools button[aria-pressed=true],.tabs button.active{background:var(--ink);color:var(--light);border-color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:.55em;margin-bottom:.8rem}
+.tabs button{font-size:.92rem}
+.rail{gap:0;align-items:stretch;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.rail[data-size="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rail a{display:block;text-decoration:none;border-top:3px solid transparent;padding:.75rem .36rem .78rem;color:var(--soft);font-size:.88rem}
+.rail a[aria-current]{border-color:var(--red);color:var(--red);background:#eee8de}
+.rail b{display:block;font:500 .78rem/1.5 system-ui;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:1.48em 0 1.7em}
+.end p{font-size:.91rem;line-height:1.8;color:var(--soft);max-width:50em;margin-top:.55em}
+footer{border-top:1px solid var(--line);border-bottom:0;padding:1.25em 0 2em;font-size:.82rem;color:var(--soft)}
+@media(max-width:970px){
+ .work{grid-template-columns:minmax(0,1.7fr) minmax(16rem,1fr)}
+ .info{gap:.76rem}.rail{grid-template-columns:repeat(5,minmax(0,1fr))}.viewer{height:clamp(370px,60svh,710px)}
+ .headline{grid-template-columns:1fr;gap:.31em}.titleNote{max-width:unset}
+}
+@media(max-width:720px){
+ main{width:92%}.work{display:block}.top small{display:none}
+ .headline{padding:.8rem 0}.titleNote{font-size:.83rem}
+ .tabs{margin-bottom:.61rem}.tabs button{padding:.45em .67em;font-size:.87rem}
+ .viewer{height:min(70svh,115vw);min-height:175px;max-height:680px}
+ .viewer.landscape{height:min(72svh,62vw)}
+ .info{padding:1rem 0;display:grid;grid-template-columns:1fr auto;gap:.65rem .45rem}
+ .pager,#caption,#meta,.tools,#slideBox{grid-column:1/-1}
+ #count{grid-row:2;grid-column:2}h2{grid-row:2;grid-column:1}
+ #caption{font-size:.92rem;max-width:none;line-height:1.7}
+ .rail,.rail[data-size="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rail a{font-size:.81rem;min-height:3.3rem;padding:.48em .26em}
+ .end{display:block;margin:1.35em 0}.end section+section{margin-top:1.12rem}
+ footer{display:block}footer div+div{margin-top:.42rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header class="top"><div class="links"><strong>逐光</strong><small>HDU THROUGH THE LENS</small></div>
+<nav class="links"><a href="HDU-Through-the-Lens.html">回到放映页</a><a href="../docs/LIBRARY.md">建模笔记</a></nav></header>
+<div class="headline"><h1>从广场到书库</h1>
+<p class="titleNote">下沙校区　/　第 74 版<br>八个机位，九张长边 3,840 像素的独立取景。选一张，从画面下方打开原图。</p></div>
+<nav class="tabs" aria-label="选择图集"><button id="pictures">建筑取景</button><button id="light">同一机位 · 晴天与蓝调</button><button id="history">同一机位 · 73 与 74</button></nav>
+<noscript><nav class="links"><a href="xiasha74-library/StudySouth-sun.png">书页向南</a><a href="xiasha74-library/StudySouth-blue.png">窗里的灯</a><a href="xiasha74-library/ShallowArc-sun.png">扇阶</a><a href="xiasha74-library/BronzeHand-after.png">檐上三字</a><a href="xiasha74-library/GlassEye-sun.png">石环与书架</a><a href="xiasha74-library/EyeReturn-after.png">回看圆窗</a><a href="xiasha74-library/UnderPorch-sun.png">第二跑</a><a href="xiasha74-library/BetweenClasses-cloud.png">课间</a><a href="xiasha74-library/EastLine-sun.png">林梢以北</a></nav></noscript>
+<section class="work">
+<div class="viewer" id="viewport">
+ <div id="stage" style="--cut:50%"><img id="first" draggable="false" alt=""><img id="second" draggable="false" alt="" hidden><div id="division" hidden></div></div>
+ <div id="status" role="status">正在读取原图…</div>
+</div>
+<aside class="info">
+ <div class="pager"><button id="prev" aria-label="上一张">←</button><select class="name" id="choose" aria-label="选择机位"></select><button id="next" aria-label="下一张">→</button></div>
+ <div id="count" class="count"></div>
+ <h2 id="label" aria-live="polite"></h2>
+ <div id="slideBox" hidden><div class="labels"><span id="left"></span><span id="right"></span></div>
+ <input type="range" min="0" max="100" value="50" step="1" id="slider" aria-label="左右对照分界"><div>拖动画面或滑杆，可以移到两端。</div></div>
+ <p id="caption"></p>
+ <div id="meta"><code id="camera"></code><span id="spec"></span></div>
+ <div class="tools"><a id="save" target="_blank" rel="noopener">打开原图 ↗</a><a id="save2" hidden target="_blank" rel="noopener">右图 ↗</a><a id="related">对应分镜</a></div>
+</aside></section>
+<nav id="rail" class="rail" aria-label="取景索引"></nav>
+<div class="end">
+<section><h3>回到场景</h3><p>点选机位名可选中文字。打开<a href="../scenes/xiasha74-explore.blend">漫游工程</a>，在 HDU 面板按名称查找。要编辑灯光、相机和人物，另存<a href="../scenes/xiasha74.blend">渲染母版</a>。场景单位为米。</p></section>
+<section><h3>怎样看对照</h3><p>晴天和蓝调共用相机。版本对照使用两版相同的配准机位，保留各自的低采样校验图。画面全部来自三维模型。室内进深、个人装束与窗后物品均为推断。<a href="../data/metadata/xiasha74-library.json">相机与渲染记录 ↗</a></p></section>
+</div>
+<footer><div>杭州电子科技大学下沙校区 · 非官方三维重建</div><div>© OpenStreetMap contributors　·　<a href="../SOURCES.md">来源</a>　/　<a href="../LICENSES.md">使用范围</a></div></footer>
+</main>
+<script>
+"use strict";
+const pictures=[["StudySouth-sun","书页向南","晴天","留意两翼屋面上方的弧线。分缝沿整面石墙铺开，越过圆窗直到压顶。对照蓝调，窗内的帘子、柜架和桌面都留在原位。","33.4 mm　·　f/8　·　对焦 88.3 m　·　3072 × 3840","StudySouth","xiasha74-library/StudySouth-sun.png"],["StudySouth-blue","窗里的灯","蓝调","从同一个位置再看书库。九道长窗带分成东西两侧，十三处亮灯，五处留暗。灯的开关与色温来自场景设计。","33.4 mm　·　f/8　·　对焦 88.3 m　·　3072 × 3840","StudySouth","xiasha74-library/StudySouth-blue.png"],["ShallowArc-sun","扇阶","晴天","从广场走近，石阶在两侧转折。平台后的第二跑藏在檐下。两跑各取十三阶，台阶数量依据可见边缘，级高取模型假设值。","28.1 mm　·　f/8　·　对焦 32.7 m　·　3840 × 2160","ShallowArc","xiasha74-library/ShallowArc-sun.png"],["BronzeHand-after","檐上三字","雨后","雨后的散射光勾出题字边缘。笔画按照片近似，青铜的厚度、氧化与墙面上的流痕没有现场测量。","32.8 mm　·　f/8　·　对焦 17.6 m　·　3840 × 2160","BronzeHand","xiasha74-library/BronzeHand-after.png"],["GlassEye-sun","石环与书架","晴天","圆窗前沿由三十二块楔石围合。洞口里两段斜面把视线引向退后的窗格，石材下缘保留了少量积水痕迹。","55.4 mm　·　f/8　·　对焦 35.0 m　·　3840 × 2160","GlassEye","xiasha74-library/GlassEye-sun.png"],["EyeReturn-after","回看圆窗","雨后","换到东侧低处看同一块立面。斜角会挡住一部分窗格，适合检查石环的厚度和内壁收口。","51.9 mm　·　f/8　·　对焦 29.5 m　·　3840 × 2560","EyeReturn","xiasha74-library/EyeReturn-after.png"],["UnderPorch-sun","第二跑","晴天","越过第一跑，站在平台上看三组门。梁下的筒灯和玻璃后的长灯各自照亮一层空间。门后只建了入口附近。","19.7 mm　·　f/8　·　对焦 9.1 m　·　3840 × 2560","UnderPorch","xiasha74-library/UnderPorch-sun.png"],["BetweenClasses-cloud","课间","阴天","站在第二跑台阶上。等人的同学背着书包，交谈时一人抬手、一人点头。角色、动作与相遇的情境均为虚构。","54.6 mm　·　f/5.6　·　对焦 5.6 m　·　3072 × 3840","BetweenClasses","xiasha74-library/BetweenClasses-cloud.png"],["EastLine-sun","林梢以北","晴天","从东南侧的树冠上方向教学区看。林带疏密参考了两段斜拍。树种、树高和各株的位置是推断，教学楼的地理轮廓未变。","42.0 mm　·　f/8　·　对焦 208.8 m　·　3840 × 2160","EastLine","xiasha74-library/EastLine-sun.png"]],pairs=[["Library25","入口与广场","从侧翼看到柱脚，比较灯架落点、台阶的边缘和两根方柱之间的距离。","../renders/xiasha73/registration/Library25.png","../renders/xiasha74/registration/Library25.png"],["Library26","石墙与题字","从地面仰望，比较圆窗的内壁、窗带的开合和前景灯柱的位置。","../renders/xiasha73/registration/Library26.png","../renders/xiasha74/registration/Library26.png"],["StacksFront","主楼正面","对准主楼和两翼的上沿，检查轮廓是否稳定。门厅向内退，石阶向广场展开。","../renders/xiasha73/registration/StacksFront.png","../renders/xiasha74/registration/StacksFront.png"],["LabsStudy","楼群的间隙","通过楼顶看向东南角。远端林带连成一片，屋面和台阶的形状保持原样。","../renders/xiasha73/registration/LabsStudy.png","../renders/xiasha74/registration/LabsStudy.png"],["ParapetStudy","东南林地","对齐前景女儿墙，看两座楼之间原来露出的地面。树冠范围参考本机资料，单株位置为程序生成。","../renders/xiasha73/registration/ParapetStudy.png","../renders/xiasha74/registration/ParapetStudy.png"]];
+const el=id=>document.getElementById(id),stage=el("stage"),viewer=el("viewport"),a=el("first"),b=el("second"),slider=el("slider");
+const names=rows=>rows.map(row=>row[0]),picks=names(pictures),views=names(pairs);
+let mode=0,index=0,ids=picks,job=0,drag=null,lastPicture=0;
+function fit(){
+ if(!a.naturalWidth)return;
+ const r=Math.min(viewer.clientWidth/a.naturalWidth,viewer.clientHeight/a.naturalHeight);
+ stage.style.width=(r*a.naturalWidth)+"px";stage.style.height=(r*a.naturalHeight)+"px";
+}
+new ResizeObserver(fit).observe(viewer);
+function slide(v){
+ slider.value=String(Math.min(100,Math.max(0,Math.round(v))));
+ slider.setAttribute("aria-valuetext","左侧 "+slider.value+"%");
+ stage.style.setProperty("--cut",slider.value+"%");
+ el("division").hidden=!mode||+slider.value===0||+slider.value===100;
+}
+function cursor(e){const rect=stage.getBoundingClientRect(); slide(100*(e.clientX-rect.left)/rect.width);}
+stage.onpointerdown=e=>{
+ if(!mode||drag!==null||!e.isPrimary||e.button!==0)return;
+ drag=e.pointerId;stage.setPointerCapture(drag);cursor(e);
+};
+stage.onpointermove=e=>{if(e.pointerId===drag)cursor(e)};
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>{if(e.pointerId===drag)drag=null};
+slider.oninput=()=>slide(+slider.value);
+function step(d){
+ if(ids.length===1)return;
+ location.hash=ids[(index+d+ids.length)%ids.length];
+}
+el("prev").onclick=()=>step(-1);el("next").onclick=()=>step(1);
+el("choose").onchange=e=>location.hash=e.target.value;
+el("pictures").onclick=()=>location.hash=picks[lastPicture];
+el("light").onclick=()=>location.hash="light";
+el("history").onclick=()=>location.hash=views[0];
+addEventListener("keydown",e=>{
+ if(e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target.matches("input,select"))return;
+ const k=e.key;if(k==="ArrowLeft"||k==="ArrowRight"){e.preventDefault();step(k==="ArrowLeft"?-1:1)}
+});
+function files(row,dual){
+ if(mode===2)return row.slice(3);
+ if(dual)return [pictures[0][6],pictures[1][6]];
+ return [row[6]];
+}
+async function enter(){
+ const current=++job,key=location.hash.slice(1);
+ mode=key==="light"?1:views.includes(key)?2:0;
+ ids=mode===1?["light"]:mode===2?views:picks;
+ index=Math.max(0,ids.indexOf(key));if(!mode)lastPicture=index;
+ const rows=mode===2?pairs:mode===1?[["light","书页向南 · 晴天与蓝调"]]:pictures,row=rows[index];
+ const dual=mode>0,images=files(row,dual);
+ ["pictures","light","history"].forEach((id,i)=>{
+  el(id).classList.toggle("active",mode===i);el(id).setAttribute("aria-pressed",String(mode===i));
+ });
+ el("first").alt=row[1]+(mode===1?"，晴天":mode===2?"，第 73 版":"");
+ b.alt=row[1]+(mode===2?"，第 74 版":"，蓝调");
+ el("prev").disabled=el("next").disabled=el("choose").disabled=ids.length===1;
+ el("choose").replaceChildren();el("rail").replaceChildren();
+ const seq=i=>String(i+1).padStart(2,"0");
+ el("rail").dataset.size=String(rows.length);el("rail").hidden=ids.length===1;
+ rows.forEach(([id,title],i)=>{
+  el("choose").add(new Option(seq(i)+"　"+title,id,false,i===index));
+  const item=document.createElement("a"),n=document.createElement("b");
+  n.textContent=seq(i);item.href="#"+id;
+  if(i===index)item.setAttribute("aria-current","page");
+  item.append(n,title);el("rail").append(item);
+ });
+ el("label").textContent=row[1];el("count").textContent=mode?mode===1?"74 / 光照":"73 → 74":seq(index)+" / 09　"+row[2];
+ el("caption").textContent=mode===2?row[2]:mode===1?"从广场西南侧看同一座书库。白天看弧面和窗上的反射，入夜后看灯罩下方的桌面、书架和帘子。五段阅读区保留暗窗。":row[3];
+ const photo=mode===1?pictures[0]:row;
+ const camera=mode===2?row[0]:photo[5];
+ el("camera").textContent=camera;
+ el("spec").textContent=mode===2?"配准校验图 · 24 次采样":photo[4]+"　·　96 次采样";
+ el("related").href="HDU-review-xiasha74.html#"+(mode===2?"cam-"+row[0]:camera==="EastLine"?"D09":camera==="BronzeHand"?"D12":"D11");
+ el("related").textContent=mode===2?"看配准记录":"对应分镜";
+ el("save").href=images[0];el("save").textContent=dual?"左图 ↗":"打开原图 ↗";
+ el("slideBox").hidden=el("save2").hidden=b.hidden=!dual;
+ if(dual){b.src=el("save2").href=images[1]}else{b.removeAttribute("src");el("save2").removeAttribute("href")}
+ stage.classList.toggle("compare",dual);slide(50);
+ el("status").textContent="正在读取原图…";el("status").hidden=false;
+ a.src=images[0];drag=null;
+ try{
+  await Promise.all(dual?[a.decode(),b.decode()]:[a.decode()]);
+  if(current!==job)return;
+  if(dual&&(a.naturalWidth!==b.naturalWidth||a.naturalHeight!==b.naturalHeight))throw Error("size");
+  viewer.classList.toggle("landscape",a.naturalWidth>a.naturalHeight);
+  fit();el("status").hidden=true;
+ }catch(e){if(current===job) el("status").textContent="没有读到成套图片，请检查工作包中的相对路径和图像尺寸。"}
+}
+addEventListener("hashchange",enter);enter();
+</script></body></html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>杭电 · 运镜对照 / HDU Through the Lens</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#141618;--line:#353a3d;--text:#f1f1ee;--soft:#adb3b4;--a:#acd8d0;--b:#f4c38b;--accent:#e9e9df}
+body{margin:auto;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,"Noto Sans CJK SC",sans-serif;max-width:1840px;padding:0 3.4vw 26px}
+h1,h2,p{margin:0}
+button,select,a,input{font:inherit;cursor:pointer;accent-color:var(--a)}
+button,select{border:1px solid var(--line);background:#1d2022;color:var(--text);padding:7px 13px;border-radius:7px;min-height:38px}
+button:hover,select:hover{background:#303437}
+button[aria-pressed=true],button.primary{background:var(--accent);color:#14181a;border-color:var(--accent);font-weight:650}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:white}
+header,.row,.tools,.legend,footer,.section,.choices{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.row,.section,footer,.legend{justify-content:space-between}
+header{padding:19px 0 15px;border-bottom:1px solid var(--line)}
+.brand,.num,time,small{font-family:ui-monospace,"Fira Code",monospace;font-variant-numeric:tabular-nums}
+.brand{letter-spacing:.12em;font-size:13px;font-weight:bold;display:flex;align-items:center;gap:13px}
+.icon{width:29px;height:21px;background:linear-gradient(112deg,var(--a) 0 42%,transparent 43% 56%,var(--b) 57% 100%);transform:skew(-10deg)}
+small,.muted,footer,.note{font-size:13px;color:var(--soft)}
+.section{margin:18px 0 10px}
+h1{font-size:clamp(22px,2vw,34px);font-weight:600;letter-spacing:.04em}
+#mark{color:var(--a);font-size:13px;letter-spacing:.08em}
+#pair{min-width:132px}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.5vw,32px)}
+article{min-width:0;--tint:var(--a)}
+article+article{--tint:var(--b)}
+.row{padding:9px 0}
+h2{font-size:16px;font-weight:500;letter-spacing:.03em;display:flex;gap:9px;align-items:center}
+b.token{background:var(--tint);color:#14181a;font:700 14px/23px ui-monospace,monospace;padding:0 7px;border-radius:4px}
+.row a{font-size:13px;color:var(--soft);text-decoration:none}
+video{background:#080909;width:100%;aspect-ratio:16/9;display:block;border-radius:4px;object-fit:contain;cursor:pointer}
+.legend{gap:7px;padding:10px 0 12px}
+.caption{color:var(--tint);font-size:14px}
+.spec{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.transport{border-block:1px solid var(--line);padding:13px 0 15px}
+.timeline{display:flex;align-items:center;gap:18px;margin:2px 0 13px}
+time{font-size:13px;letter-spacing:.02em}
+input[type=range]{flex:1;min-width:40px;margin:0;height:22px}
+.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#play{min-width:108px}
+#sound{max-width:225px}
+.choice{padding:15px 0}
+.choices button{font-size:14px;padding:5px 13px}
+.choices button[aria-pressed=true][data-choice="0"]{background:var(--a);border-color:var(--a)}
+.choices button[aria-pressed=true][data-choice="1"]{background:var(--b);border-color:var(--b)}
+#segments{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 16px}
+#segments button{font-size:14px;padding:5px 12px;min-height:33px}
+#segments button[data-vote]::after{content:attr(data-vote);padding-left:6px;font:bold 12px monospace}
+.note{line-height:1.85;margin:3px 0 20px}
+footer{padding:13px 0 2px;border-top:1px solid var(--line);font-size:12px}
+#alert{color:var(--b)}
+[hidden]{display:none!important}
+@media(max-width:850px){.stage{gap:11px}.legend{display:block}.spec{display:block;margin-top:4px}.tools,.choices{gap:6px}header{padding:12px 0}.section{margin:10px 0 4px}.brand{font-size:11px}button,select{padding:6px 10px}.extras{display:none}}
+@media(max-width:660px){.stage{grid-template-columns:1fr;gap:0}.legend{display:flex;padding:5px 0 7px}.row{padding:5px 0}.spec{margin:0;font-size:12px}.caption{font-size:13px}.transport{padding:9px 0}.timeline{margin-bottom:6px}.actions{gap:7px}.note{font-size:12px}.choices button,#segments button{padding:5px 9px}.section{gap:5px}h1{font-size:21px}.brand{letter-spacing:.07em}h2{font-size:14px}#mark{font-size:12px}#pair{min-width:111px}#play{min-width:86px}#segments{gap:5px}.choice{padding:10px 0}}
+</style>
+<header><div class="brand"><i class="icon" aria-hidden="true"></i>HDU THROUGH THE LENS</div>
+<small>运镜对照 <span class="extras"> / 1920 × 1080</span> · 24 fps</small></header>
+<main>
+<div class="section">
+  <div class="tools"><span id="mark" class="num"></span><h1 id="place">月雅湖</h1></div>
+  <nav class="tools" aria-label="场景选择"><button id="prev" aria-label="上一个场景">←</button>
+  <select id="pair" aria-label="选择地标"></select><button id="next" aria-label="下一个场景">→</button></nav>
+</div>
+<div class="stage">
+  <article>
+    <div class="row"><h2><b class="token">A</b>第 65 版 <span class="muted">漫游</span></h2><a id="file0" target="_blank" rel="noopener">单独看 64 秒 ↗</a></div>
+    <video id="v0" preload="auto" muted playsinline aria-label="第 65 版，无叠字"></video>
+    <div class="legend"><span id="label0" class="caption"></span><span id="spec0" class="spec"></span></div>
+  </article>
+  <article>
+    <div class="row"><h2><b class="token">B</b>第 68 版 <span class="muted">FPV</span></h2><a id="file1" target="_blank" rel="noopener">单独看 96 秒 ↗</a></div>
+    <video id="v1" preload="auto" muted playsinline aria-label="第 68 版，无叠字"></video>
+    <div class="legend"><span id="label1" class="caption"></span><span id="spec1" class="spec"></span></div>
+  </article>
+</div>
+<div class="transport">
+  <div class="timeline"><time id="time" title="分、秒、帧">00:00:00</time><input id="scrub" type="range" min="0" step="1" value="0" aria-label="镜头内逐帧定位"><time id="end" title="分、秒、帧"></time></div>
+  <div class="actions">
+    <div class="tools">
+      <button class="primary" id="play">▶ 并排播放</button><button id="rewind">回到开头</button>
+      <button id="back" aria-label="后退一帧">−1 帧</button><button id="forward" aria-label="前进一帧">+1 帧</button>
+    </div>
+    <div class="tools">
+      <button id="repeat" aria-pressed="false">循环</button>
+      <select id="rate" aria-label="播放速度"><option value="1">原速 1×</option><option value=".75">0.75×</option><option value=".5">0.5×</option></select>
+      <select id="sound" aria-label="选择配乐"><option value="-1">静音看运镜</option><option value="0">A · 湖面的一天</option><option value="1">B · 风起下沙</option></select>
+    </div>
+  </div>
+  <div id="alert" role="alert"></div>
+</div>
+<div class="row muted" id="anchor">
+  <span>第 65 版 · 月雅湖「塔影」 · 40 mm · f/4 · 蓝调时刻</span>
+  <span class="tools"><a href="../../renders/xiasha65-feature-3840-s32/49265.png" target="_blank" rel="noopener">49265 原帧</a>
+  <a href="xiasha65-F19-49265-4K.mp4" target="_blank" rel="noopener">独看 4K 原速片段 ↗</a></span>
+</div>
+<div class="row choice">
+  <div class="choices" id="votes"><span>这组更喜欢</span><button data-choice="0">A · 漫游</button><button data-choice="1">B · FPV</button><button data-choice="2">两者结合</button></div>
+  <div class="tools"><span id="count" class="muted"></span><button id="export">导出选择</button></div>
+</div>
+<nav id="segments" aria-label="全部配对"></nav>
+<p class="note">按地标配对，两边从各自镜头的第一帧起播。较短的一侧停在尾帧，另一侧继续播放。全片模式保留原剪辑顺序。<br>
+速度为场景内相机沿路径的平均移动速度。两版的机位、天气和焦距有差异。空格播放或暂停，方向键左右逐帧、上下切换地标。选择仅保存在本机浏览器。</p>
+</main>
+<footer><span>非官方三维重建 · 本地研究用 · <a href="CREDITS.txt">资料与许可</a></span>
+<span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0 · Che et al., 3D-GloBFP · Wu, CNBH</span></footer>
+<script type="application/json" id="data">{"cuts": [{"version": 65, "start": 48001, "count": 1536, "fps": 24, "shots": [{"id": "F01", "title": "南门 · 初光", "start": 0, "length": 96, "lens": 27, "distance": 7.74, "speed": 1.96}, {"id": "F02", "title": "塔身 · 校徽", "start": 96, "length": 48, "lens": 72, "distance": 2.19, "speed": 1.12}, {"id": "F03", "title": "中轴 · 越过门架", "start": 144, "length": 96, "lens": 37, "distance": 29.75, "speed": 7.52}, {"id": "F04", "title": "脚步 · 进入校园", "start": 240, "length": 160, "lens": 25, "distance": 9.95, "speed": 1.5}, {"id": "F05", "title": "校名石", "start": 400, "length": 48, "lens": 52, "distance": 1.36, "speed": 0.69}, {"id": "F06", "title": "浅渠 · 问鼎方向", "start": 448, "length": 80, "lens": 38, "distance": 24.47, "speed": 7.43}, {"id": "F07", "title": "信义楼 · 窗格", "start": 528, "length": 48, "lens": 56, "distance": 3.33, "speed": 1.7}, {"id": "F08", "title": "水边 · 枝叶", "start": 576, "length": 48, "lens": 38, "distance": 1.42, "speed": 0.73}, {"id": "F09", "title": "信礼楼 · 立面", "start": 624, "length": 64, "lens": 47, "distance": 4.09, "speed": 1.56}, {"id": "F10", "title": "信智楼 · 遮阳板", "start": 688, "length": 64, "lens": 28, "distance": 5.26, "speed": 2.0}, {"id": "F11", "title": "前沿中心 · 手书", "start": 752, "length": 48, "lens": 37, "distance": 2.44, "speed": 1.24}, {"id": "F12", "title": "问鼎广场 · 三省问天", "start": 800, "length": 64, "lens": 34, "distance": 5.97, "speed": 2.27}, {"id": "F13", "title": "图书馆 · 翻页", "start": 864, "length": 80, "lens": 25.5, "distance": 8.86, "speed": 2.69}, {"id": "F14", "title": "体育馆 · 悬索", "start": 944, "length": 64, "lens": 23, "distance": 5.32, "speed": 2.03}, {"id": "F15", "title": "田径场 · 草与红", "start": 1008, "length": 48, "lens": 30, "distance": 9.9, "speed": 5.06}, {"id": "F16", "title": "文一苑 · 藤影", "start": 1056, "length": 64, "lens": 38, "distance": 3.51, "speed": 1.34}, {"id": "F17", "title": "文一苑 · 寝室", "start": 1120, "length": 64, "lens": 46, "distance": 4.49, "speed": 1.71}, {"id": "F18", "title": "回望 · 落日", "start": 1184, "length": 80, "lens": 41, "distance": 25.99, "speed": 7.9}, {"id": "F19", "title": "月雅湖 · 塔影", "start": 1264, "length": 96, "lens": 40, "distance": 6.64, "speed": 1.68}, {"id": "F20", "title": "问天 · 灯起", "start": 1360, "length": 64, "lens": 31.25, "distance": 4.74, "speed": 1.81}, {"id": "F21", "title": "南门 · 留灯", "start": 1424, "length": 112, "lens": 32, "distance": 11.32, "speed": 2.45}], "music": "湖面的一天", "source": "renders/xiasha65-feature-3840-s32", "wav": "audio/through-02/master.wav", "audio": "7938781cb7a88d7e5f6c5a3c1c18d778380592e29ce4afcd0e68bc68e805b1f2", "file": "xiasha65-clean.mp4"}, {"version": 68, "start": 56001, "count": 2304, "fps": 24, "shots": [{"id": "D01", "title": "长虹揽月 · 破晓", "start": 0, "length": 120, "lens": 27, "distance": 82.44, "speed": 16.63}, {"id": "D02", "title": "门塔 · 校徽", "start": 120, "length": 72, "lens": 35, "distance": 25.29, "speed": 8.55}, {"id": "D03", "title": "南门 · 穿越桁架", "start": 192, "length": 120, "lens": 20, "distance": 61.05, "speed": 12.31}, {"id": "D04", "title": "中心花坛 · 校名石", "start": 312, "length": 48, "lens": 42, "distance": 5.87, "speed": 3.0}, {"id": "D05", "title": "致远广场 · 中轴", "start": 360, "length": 96, "lens": 25, "distance": 96.31, "speed": 24.33}, {"id": "D06", "title": "信义楼 · 红砖", "start": 456, "length": 72, "lens": 33, "distance": 40.33, "speed": 13.63}, {"id": "D07", "title": "浅渠 · 贴水", "start": 528, "length": 72, "lens": 22, "distance": 30.76, "speed": 10.4}, {"id": "D08", "title": "问鼎广场 · 三省问天", "start": 600, "length": 120, "lens": 27, "distance": 63.65, "speed": 12.84}, {"id": "D09", "title": "东区 · 下穿连廊", "start": 720, "length": 96, "lens": 20, "distance": 55.05, "speed": 13.91}, {"id": "D10", "title": "九至十二教 · 天井", "start": 816, "length": 72, "lens": 27, "distance": 67.04, "speed": 22.66}, {"id": "D11", "title": "图书馆前 · 林下自习", "start": 888, "length": 120, "lens": 32, "distance": 17.94, "speed": 3.62}, {"id": "D12", "title": "图书馆 · 书页", "start": 1008, "length": 120, "lens": 24, "distance": 100.32, "speed": 20.23}, {"id": "D13", "title": "图书馆 · 门楣", "start": 1128, "length": 48, "lens": 56, "distance": 7.99, "speed": 4.08}, {"id": "D14", "title": "学林街 · 下课", "start": 1176, "length": 96, "lens": 24, "distance": 73.01, "speed": 18.44}, {"id": "D15", "title": "文一苑 · 住在校园", "start": 1272, "length": 96, "lens": 30, "distance": 60.45, "speed": 15.27}, {"id": "D16", "title": "文一苑 · 藤廊寄梦", "start": 1368, "length": 120, "lens": 19, "distance": 45.55, "speed": 9.19}, {"id": "D17", "title": "体育馆 · 悬索", "start": 1488, "length": 120, "lens": 23, "distance": 58.48, "speed": 11.79}, {"id": "D18", "title": "田径场 · 入弯", "start": 1608, "length": 96, "lens": 25, "distance": 65.86, "speed": 16.64}, {"id": "D19", "title": "跑道 · 起跑", "start": 1704, "length": 48, "lens": 34, "distance": 1.61, "speed": 0.82}, {"id": "D20", "title": "田径场 · 冲线", "start": 1752, "length": 96, "lens": 21, "distance": 77.85, "speed": 19.67}, {"id": "D21", "title": "月雅湖 · 追光", "start": 1848, "length": 120, "lens": 29, "distance": 40.35, "speed": 8.14}, {"id": "D22", "title": "蓝调 · 回望校园", "start": 1968, "length": 96, "lens": 32, "distance": 104.89, "speed": 26.5}, {"id": "D23", "title": "三省问天 · 灯起", "start": 2064, "length": 96, "lens": 26, "distance": 52.97, "speed": 13.38}, {"id": "D24", "title": "南门 · 留一盏灯", "start": 2160, "length": 144, "lens": 29, "distance": 84.35, "speed": 14.16}], "music": "风起下沙", "source": "renders/xiasha68-flight-1920-s24", "wav": "audio/through-rise/master.wav", "audio": "d876a01c00e87700514e0ca3fc625de60c66c8e7000b75076fd7139cd52d00f0", "file": "xiasha68-clean.mp4"}], "pairs": [["南门初光", 1, 1], ["门塔校徽", 2, 2], ["穿过南门", 4, 3], ["校名石", 5, 4], ["中轴航拍", 3, 5], ["信义楼", 7, 6], ["浅渠", 8, 7], ["问鼎广场", 12, 8], ["图书馆", 13, 12], ["文一苑", 17, 15], ["林荫藤廊", 16, 16], ["体育馆", 14, 17], ["田径场", 15, 18], ["月雅湖", 19, 21], ["回望校园", 18, 22], ["问天夜色", 20, 23], ["南门收尾", 21, 24]]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {cuts,pairs}=JSON.parse($('data').textContent);
+const videos=[$('v0'),$('v1')], fps=24, names=['A','B','A+B'];
+const key='hdu-moves-65-68-v1';
+let votes={};
+try { votes=JSON.parse(localStorage.getItem(key)||'{}') || {}; } catch(e){}
+const two=v=>String(v).padStart(2,'0');
+const clock=n=>two(Math.floor(n/1440))+':'+two(Math.floor(n/24)%60)+':'+two(n%24);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const menu=[['全片',0,0],...pairs];
+const lakeIdx=menu.findIndex(([,a])=>a===19);
+let idx=lakeIdx, spans=[], pos=0, length=1, playing=false, repeating=false, serial=0;
+const segmentButtons=[], choiceButtons=[...document.querySelectorAll('[data-choice]')];
+function messages(t){$('alert').textContent=t;}
+function showVotes(){
+  choiceButtons.forEach((b,i)=>b.setAttribute('aria-pressed',votes[idx]===i));
+  segmentButtons.forEach((b,i)=>{
+    if(votes[i]!==undefined)b.dataset.vote=names[votes[i]];
+    else delete b.dataset.vote;
+  });
+  $('count').textContent=Object.keys(votes).length+' / '+menu.length+' 已选';
+}
+function vote(v){
+  if(votes[idx]===v)delete votes[idx];else votes[idx]=v;
+  try{localStorage.setItem(key,JSON.stringify(votes));}catch(e){messages('浏览器未允许本地保存，关闭前请导出选择。');}
+  showVotes();
+}
+function describe(i){
+  const s=spans[i], end=pos>=s.length-1;
+  const current=idx===0?cuts[i].shots.find(q=>pos<q.start+q.length)||cuts[i].shots.at(-1):s;
+  $('label'+i).textContent=current.id+'  '+current.title;
+  $('spec'+i).textContent=(end?'已到尾帧 · ':'')+current.lens+' mm · '+current.speed.toFixed(1)+' m/s · '+(current.length/fps).toFixed(2)+' s';
+}
+function timecode(){
+  $('scrub').value=pos;
+  $('time').textContent=clock(pos);
+  videos.forEach((_,i)=>describe(i));
+}
+function stop(){
+  ++serial;
+  playing=false;
+  videos.forEach(v=>v.pause());
+  $('play').textContent='▶ 并排播放';
+}
+function timeAt(i,n){
+  // Seek just inside the exact 24 fps presentation interval to survive timestamp rounding.
+  return (spans[i].start+clamp(n,0,spans[i].length-1)+0.02)/fps;
+}
+function seek(n){
+  stop();
+  pos=clamp(Math.round(n),0,length-1);
+  videos.forEach((v,i)=>{v.currentTime=timeAt(i,pos);});
+  timecode();
+}
+function change(n){
+  stop();
+  idx=(n+menu.length)%menu.length;
+  const item=menu[idx];
+  spans=cuts.map((c,i)=>idx===0?{start:0,length:c.count}:c.shots[item[i+1]-1]);
+  length=Math.max(...spans.map(s=>s.length));
+  $('scrub').max=length-1;
+  $('end').textContent=clock(length);
+  $('pair').value=idx;
+  $('place').textContent=item[0];
+  $('anchor').hidden=idx!==lakeIdx;
+  $('mark').textContent=idx?two(idx)+' / '+pairs.length:'A + B';
+  segmentButtons.forEach((b,i)=>b.setAttribute('aria-pressed',idx===i));
+  showVotes();
+  seek(0);
+}
+function tick(token){
+  if(!playing||serial!==token)return;
+  const leader=spans[0].length>spans[1].length?0:1;
+  const t=videos[leader].currentTime*fps-spans[leader].start;
+  pos=clamp(Math.floor(t+0.001),0,length-1);
+  videos.forEach((v,i)=>{
+    if(v.paused)return;
+    const frame=v.currentTime*fps-spans[i].start;
+    if(frame>=spans[i].length-0.94 || t>=spans[i].length-0.94){
+      v.pause();
+      v.currentTime=timeAt(i,spans[i].length-1);
+    }else if(i!==leader && !v.seeking && Math.abs(frame-t)>2.5){
+      v.currentTime=timeAt(i,pos);
+    }
+  });
+  timecode();
+  if(pos===length-1 || videos[leader].ended){
+    seek(length-1);
+    if(repeating)start();
+    return;
+  }
+  requestAnimationFrame(()=>tick(token));
+}
+async function start(){
+  if(pos===length-1)seek(0);
+  const token=++serial;
+  playing=true;
+  $('play').textContent='Ⅱ 暂停';
+  try{
+    await Promise.all(videos.map((v,i)=>{
+      if(pos>=spans[i].length-1)return;
+      if(Math.abs(v.currentTime-timeAt(i,pos))>1/fps)v.currentTime=timeAt(i,pos);
+      return v.play();
+    }));
+    if(token===serial)tick(token);
+  }catch(e){if(token===serial){stop();messages('未能播放。请检查两份 MP4 与本页是否在同一目录，并使用支持 H.264 的浏览器。');}}
+}
+function toggle(){if(playing)stop();else start();}
+function sound(){videos.forEach((v,i)=>v.muted=Number($('sound').value)!==i);}
+menu.forEach(([title],i)=>{
+  const button=document.createElement('button');
+  button.textContent=title;button.onclick=()=>change(i);
+  $('segments').appendChild(button);segmentButtons.push(button);
+  $('pair').add(new Option(title,i));
+});
+videos.forEach((v,i)=>{
+  v.addEventListener('error',()=>messages('无法打开 '+cuts[i].file+'。请保留目录中的本地文件。'));
+  v.addEventListener('loadedmetadata',()=>{v.currentTime=timeAt(i,pos);});
+  v.src=cuts[i].file;
+  $('file'+i).href=cuts[i].file;
+  v.onclick=toggle;
+});
+$('play').onclick=toggle;
+$('repeat').onclick=()=>{repeating=!repeating;$('repeat').setAttribute('aria-pressed',repeating);};
+$('rate').onchange=()=>videos.forEach(v=>v.playbackRate=Number($('rate').value));
+$('sound').onchange=sound;
+$('scrub').oninput=()=>seek(Number($('scrub').value));
+$('prev').onclick=()=>change(idx-1);
+$('next').onclick=()=>change(idx+1);
+$('pair').onchange=()=>change(Number($('pair').value));
+$('rewind').onclick=()=>seek(0);
+$('back').onclick=()=>seek(pos-1);
+$('forward').onclick=()=>seek(pos+1);
+choiceButtons.forEach((b,i)=>b.onclick=()=>vote(i));
+$('export').onclick=()=>{
+  const rows=menu.map(([title,a,b],i)=>[title,a?cuts[0].shots[a-1].id:'全片',b?cuts[1].shots[b-1].id:'全片',['第 65 版','第 68 版','两者结合'][votes[i]]||'未选']);
+  const file=new Blob(['\uFEFF地标,第65版,第68版,选择\r\n'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download='杭电运镜选择-65-68.csv';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+  const op={ArrowLeft:()=>seek(pos-1),ArrowRight:()=>seek(pos+1),ArrowUp:()=>change(idx-1),ArrowDown:()=>change(idx+1),' ':toggle}[e.key];
+  if(op){e.preventDefault();op();}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+function openCue(){
+  const hash=location.hash.slice(1);
+  const found=menu.findIndex(([,a,b])=>a&&(cuts[0].shots[a-1].id===hash||cuts[1].shots[b-1].id===hash));
+  change(hash==='all'?0:found>0?found:lakeIdx);
+}
+window.addEventListener('hashchange',openCue);
+openCue();sound();
+</script>
+</html>

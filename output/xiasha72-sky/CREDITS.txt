@@ -1,0 +1,29 @@
+HDU Through the Lens · 逐光
+
+'Born Of The Sky' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+https://www.scottbuckley.com.au/library/born-of-the-sky/
+https://creativecommons.org/licenses/by/4.0/
+
+Music by Scott Buckley © 2025. Adapted for the film with an edit,
+crossfade, automation, new sound effects and loudness mastering.
+音乐按 96 秒画面重新剪辑，加入交叉淡化、音量包络及原创拟音。
+拟音为程序合成，包括风、鸟鸣、水波、翻页、脚步和起跑器。
+公开发布时请保留曲名、作者、署名原文、来源和许可链接。
+发布到 YouTube 时请将上述署名写入视频简介。请勿将音乐登记为自己的指纹。
+
+© OpenStreetMap contributors · https://www.openstreetmap.org/copyright
+3D-GloBFP v3 · Che et al. · CC BY 4.0 · https://doi.org/10.6084/m9.figshare.28906499.v3
+用于若干校外楼群的高度参考，已筛选、取整并融合其他来源。
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+MakeHuman, MPFB hm08 and Poly Haven · CC0. Full material credits and limitations are in SOURCES.md and LICENSES.md.
+杭州电子科技大学的名称和标识权利归原权利人。独立三维研究作品，非校方实拍。
+
+校园与周边建筑
+© OpenStreetMap contributors · ODbL 1.0 · https://opendatacommons.org/licenses/odbl/1-0/
+CNBH-10m (2020) · Wanben Wu · CC BY 4.0 · https://doi.org/10.5281/zenodo.7064268
+3D-GloBFP Part X v3 · Che et al. · CC BY 4.0 · https://doi.org/10.6084/m9.figshare.28906499.v3
+Papini, Rao & Egger · Hangzhou panel, v4.1 · CC0 1.0 · https://doi.org/10.7910/DVN/3LTFEW
+地理数据经投影、筛选、区域统计、分档与手工校正。部分校外高度取自上述遥感估算的组合。
+The city heights are modified estimates. See SOURCES.md for coverage and uncertainty.
+https://creativecommons.org/licenses/by/4.0/ · https://creativecommons.org/publicdomain/zero/1.0/
+CC0 的人物说明限本片采用的模型与服饰资产。软件本身按各自许可发布。
