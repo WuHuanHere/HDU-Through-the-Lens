@@ -75,6 +75,142 @@
       "sha256": "8b55dca814afc16fa0b7edeb3f17b692f62fa0c13ec7fd2cdd0c5533db7156f3"
     },
     {
+      "path": "output/HDU-walk-xiasha76.html",
+      "tag": "hdu76-gallery",
+      "asset": "HDU-walk-xiasha76.html",
+      "group": "walk",
+      "bytes": 90678066,
+      "sha256": "a77b7570ac56114f1be604e5894932986ad632fdbb77ee2d34f7b9999c31b6b4"
+    },
+    {
+      "path": "output/xiasha76-axis/seasonal/garden-autumn.png",
+      "tag": "hdu76-gallery",
+      "asset": "seasonal-garden-autumn.png",
+      "group": "gallery",
+      "bytes": 17347682,
+      "sha256": "0021472d09f95aabfe1946dbed0707a6b79aedf9a897bad7db077c54098e5934"
+    },
+    {
+      "path": "output/xiasha76-axis/seasonal/garden-spring.png",
+      "tag": "hdu76-gallery",
+      "asset": "seasonal-garden-spring.png",
+      "group": "gallery",
+      "bytes": 17336564,
+      "sha256": "6c6901f05543af5b11f1e3f770cd184e0dcac47dca4601044231357f1e626456"
+    },
+    {
+      "path": "output/xiasha76-axis/seasonal/garden-summer.png",
+      "tag": "hdu76-gallery",
+      "asset": "seasonal-garden-summer.png",
+      "group": "gallery",
+      "bytes": 17572383,
+      "sha256": "bf5b3e514603406e0afefa780fd8dfc8704e4fddf120d42a6db66b0362ee43af"
+    },
+    {
+      "path": "output/xiasha76-axis/seasonal/garden-winter.png",
+      "tag": "hdu76-gallery",
+      "asset": "seasonal-garden-winter.png",
+      "group": "gallery",
+      "bytes": 16810485,
+      "sha256": "5f18d114ff55417d592aba94bfb0f30d0a1f86f3d60b3af77d8310706e0b6b1e"
+    },
+    {
+      "path": "output/xiasha76-axis/seasonal/pool-autumn.png",
+      "tag": "hdu76-gallery",
+      "asset": "seasonal-pool-autumn.png",
+      "group": "gallery",
+      "bytes": 16751002,
+      "sha256": "8b50c42fa6431490ad0c92161d439530fe4d9e13c7e0665efcfc8273ee024126"
+    },
+    {
+      "path": "output/xiasha76-axis/seasonal/pool-spring.png",
+      "tag": "hdu76-gallery",
+      "asset": "seasonal-pool-spring.png",
+      "group": "gallery",
+      "bytes": 16996762,
+      "sha256": "5f22d57e48e1832da0d73dccc2212762ac7e7b7832ef3ac7dcbd3539859bba80"
+    },
+    {
+      "path": "output/xiasha76-axis/seasonal/pool-summer.png",
+      "tag": "hdu76-gallery",
+      "asset": "seasonal-pool-summer.png",
+      "group": "gallery",
+      "bytes": 17067336,
+      "sha256": "00468a330bd6cf32f9da39d394d354d1c73905247b8ea364881e280d167455f2"
+    },
+    {
+      "path": "output/xiasha76-axis/seasonal/pool-winter.png",
+      "tag": "hdu76-gallery",
+      "asset": "seasonal-pool-winter.png",
+      "group": "gallery",
+      "bytes": 16629574,
+      "sha256": "b01dca6d8d1a7c3b4089dfd617c005c70018b53b150fdb8263971f011ea46b9f"
+    },
+    {
+      "path": "output/xiasha76-sky/cover.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha76-sky-cover.png",
+      "group": "gallery",
+      "bytes": 14507330,
+      "sha256": "2b755642cc7ac00c6b832af0623bb36207f4eaf4103e665bf1eb131608c3e9f6"
+    },
+    {
+      "path": "output/xiasha76-sky/lake-alternate.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha76-sky-lake-alternate.png",
+      "group": "gallery",
+      "bytes": 14145802,
+      "sha256": "53edab96c94c2edc704043c2d6a1cefb412c7724dbd3e34c7ca8552694469470"
+    },
+    {
+      "path": "output/xiasha76-sky/winter-alternate.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha76-sky-winter-alternate.png",
+      "group": "gallery",
+      "bytes": 16374697,
+      "sha256": "8611cd2e60ef9daf4f33e732378163c429a115ea79fe7baa632e6e4ea592aa6d"
+    },
+    {
+      "path": "output/xiasha76-sky/winter-library.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha76-sky-winter-library.png",
+      "group": "gallery",
+      "bytes": 15699136,
+      "sha256": "6531b17d5931c4978775d0da23edb199a5b81fd268e11042e799c53c2f982a11"
+    },
+    {
+      "path": "output/HDU-360-xiasha72.html",
+      "tag": "hdu76-handbook",
+      "asset": "HDU-360-xiasha72.html",
+      "group": "review",
+      "bytes": 68101625,
+      "sha256": "3548ed33b4b5e9053c3d898128616a0d1bc78b047b08c39269bc5142100293df"
+    },
+    {
+      "path": "output/HDU-review-xiasha72.html",
+      "tag": "hdu76-handbook",
+      "asset": "HDU-review-xiasha72.html",
+      "group": "review",
+      "bytes": 19358021,
+      "sha256": "ed8febbe3784475629ad17db6c43ef0724dbcc399a8446a383dbd4533104fece"
+    },
+    {
+      "path": "output/HDU-review-xiasha74.html",
+      "tag": "hdu76-handbook",
+      "asset": "HDU-review-xiasha74.html",
+      "group": "review",
+      "bytes": 18647010,
+      "sha256": "64a37e1b82d0bf1341a71fe61ed84096d46fd1bd960cc8330f8f247cd8dc7e2b"
+    },
+    {
+      "path": "output/HDU-review-xiasha76.html",
+      "tag": "hdu76-handbook",
+      "asset": "HDU-review-xiasha76.html",
+      "group": "review",
+      "bytes": 18632385,
+      "sha256": "9b2527ab374c992f25507e6abab24476b292fe8f26444d1e6130b712f34bf3be"
+    },
+    {
       "path": "output/xiasha76-axis/campus-detail.mp4",
       "tag": "hdu76-cinema",
       "asset": "campus-detail.mp4",
@@ -161,6 +297,174 @@
       "group": "compare",
       "bytes": 46069792,
       "sha256": "bd6d7c990f84da5eec052619ef41b3d03239ac8cda5a9915c195cb7ef44021ea"
+    },
+    {
+      "path": "output/HDU Through the Lens - xiasha08 - cover.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha08-cover.png",
+      "group": "archive-web",
+      "bytes": 9438656,
+      "sha256": "20ed8f51186b34eb8760d56da7af53d2b1f33e4d665ce7e94142cad5ccc68f81"
+    },
+    {
+      "path": "output/HDU Through the Lens - xiasha65 - cover.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha65-cover.png",
+      "group": "archive-web",
+      "bytes": 9904431,
+      "sha256": "8d57de50047c73c555cf26f4dde9296c9847131ebd37095fc6d2311581098294"
+    },
+    {
+      "path": "output/HDU-walk-xiasha73.html",
+      "tag": "hdu76-gallery",
+      "asset": "HDU-walk-xiasha73.html",
+      "group": "archive-web",
+      "bytes": 89915887,
+      "sha256": "c8a9824bd3c1e23f421a26163be31b874c2ab6d5e1ad0b514695042fa6739069"
+    },
+    {
+      "path": "output/HDU-walk-xiasha74.html",
+      "tag": "hdu76-gallery",
+      "asset": "HDU-walk-xiasha74.html",
+      "group": "archive-web",
+      "bytes": 90670307,
+      "sha256": "213ea5758f88ec244d2aae356556b439c8d66c211b52d56ed37f1957f9d9629a"
+    },
+    {
+      "path": "output/xiasha72-sky/cover.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha72-sky-cover.png",
+      "group": "archive-web",
+      "bytes": 14564599,
+      "sha256": "a9b7a33e342df29ec9a3756df9641d70637d6072914e3afb066a1069a38be379"
+    },
+    {
+      "path": "output/xiasha72-sky/lake-alternate.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha72-sky-lake-alternate.png",
+      "group": "archive-web",
+      "bytes": 14204718,
+      "sha256": "d6d85950f05eb3d450e9828d216402b334d7e76f7d14eb12e7dc614dabef390a"
+    },
+    {
+      "path": "output/xiasha72-sky/winter-alternate.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha72-sky-winter-alternate.png",
+      "group": "archive-web",
+      "bytes": 16240332,
+      "sha256": "16a31a507e1f7e5f3cd93d60d2c28f39f72f5affabc72688765383945ce51cb5"
+    },
+    {
+      "path": "output/xiasha72-sky/winter-library.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha72-sky-winter-library.png",
+      "group": "archive-web",
+      "bytes": 15165456,
+      "sha256": "4b4212be20a27af76fad14399babfa6d6eb955306610a6952140165138feb618"
+    },
+    {
+      "path": "output/xiasha74-library/BetweenClasses-cloud.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-library-BetweenClasses-cloud.png",
+      "group": "archive-web",
+      "bytes": 17780653,
+      "sha256": "d056dfa47865fcd668bee9ea532dcd436476e93f01faec93af38e5ca8c24a46c"
+    },
+    {
+      "path": "output/xiasha74-library/BronzeHand-after.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-library-BronzeHand-after.png",
+      "group": "archive-web",
+      "bytes": 15350452,
+      "sha256": "2eeafe3f520ca14e6a0bb0af4b83f6b0f04e7849a578e69028307a10d791fd10"
+    },
+    {
+      "path": "output/xiasha74-library/EastLine-sun.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-library-EastLine-sun.png",
+      "group": "archive-web",
+      "bytes": 17990042,
+      "sha256": "d8572bca425997bd911037ebae8652e49ea1a303d09731aac6a2c953ab5168f3"
+    },
+    {
+      "path": "output/xiasha74-library/EyeReturn-after.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-library-EyeReturn-after.png",
+      "group": "archive-web",
+      "bytes": 18509477,
+      "sha256": "3d8682d1e19d922b9fb1ecab41ce4094151a8eaea223f0a8d5dbb99444808c4c"
+    },
+    {
+      "path": "output/xiasha74-library/GlassEye-sun.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-library-GlassEye-sun.png",
+      "group": "archive-web",
+      "bytes": 15154699,
+      "sha256": "47cf8a2cdb2d11dd9e5f40522500c122ccb0c88cb7a1bd3ece7c30305f91fe35"
+    },
+    {
+      "path": "output/xiasha74-library/ShallowArc-sun.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-library-ShallowArc-sun.png",
+      "group": "archive-web",
+      "bytes": 15849677,
+      "sha256": "616f0cd85835e5b4e6aae2f778ac9dca6a1d752147424d3970789f76198af06c"
+    },
+    {
+      "path": "output/xiasha74-library/StudySouth-blue.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-library-StudySouth-blue.png",
+      "group": "archive-web",
+      "bytes": 19540946,
+      "sha256": "4fe9fccb56859796206c40cb2683a3219e90a6c82e0bd22a670a3370b944eef1"
+    },
+    {
+      "path": "output/xiasha74-library/StudySouth-sun.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-library-StudySouth-sun.png",
+      "group": "archive-web",
+      "bytes": 22302935,
+      "sha256": "ef9a3d30849b4c0eb0548ad0c77ddd342cb3599f5c636b709287a5e8c8447092"
+    },
+    {
+      "path": "output/xiasha74-library/UnderPorch-sun.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-library-UnderPorch-sun.png",
+      "group": "archive-web",
+      "bytes": 17876539,
+      "sha256": "c4a1162158430a7c18dc4c2bb561867d5228c23215deed27977ba3cd6fb3384e"
+    },
+    {
+      "path": "output/xiasha74-sky/cover.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-sky-cover.png",
+      "group": "archive-web",
+      "bytes": 14507874,
+      "sha256": "f19ee5016d95e8bdb6cc6e11f2c3234808a3a896a48fb4e9f16396e120832d1e"
+    },
+    {
+      "path": "output/xiasha74-sky/lake-alternate.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-sky-lake-alternate.png",
+      "group": "archive-web",
+      "bytes": 14146971,
+      "sha256": "6594a1766b3f2c45b50c30281e78bdb4a9451ae7c3cc75eebd6141b3c1b42a32"
+    },
+    {
+      "path": "output/xiasha74-sky/winter-alternate.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-sky-winter-alternate.png",
+      "group": "archive-web",
+      "bytes": 16203717,
+      "sha256": "4f1ff837198a7db798835c15acf079c46080851bec6e09c6226a1d71f1c24c44"
+    },
+    {
+      "path": "output/xiasha74-sky/winter-library.png",
+      "tag": "hdu76-gallery",
+      "asset": "xiasha74-sky-winter-library.png",
+      "group": "archive-web",
+      "bytes": 15127844,
+      "sha256": "8bbd638afa0910efabe20cf13a4b1631c1fc1e725d75e9e359316129618ff5cd"
     }
   ]
 }

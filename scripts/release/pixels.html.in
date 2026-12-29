@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>逐帧看运动 · 杭电下沙 72</title>
+<style>
+:root{color-scheme:dark;--paper:#eceadf;--light:#c3cfc5;--accent:#f0bc78;background:#132421;color:var(--paper);font:16px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}main{max-width:1240px;margin:3vh auto;padding:0 3vw}a{color:inherit;text-underline-offset:4px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #537069;padding-bottom:15px}h1{font:500 clamp(1.7rem,4vw,2.5rem)/1.3 "Noto Serif CJK SC",serif;margin:.3em 0}
+small,footer{color:var(--light);font-size:.89rem}video{width:100%;aspect-ratio:16/9;max-height:62vh;background:#07110f;display:block}
+output,b{color:var(--accent);font-variant-numeric:tabular-nums}output{min-width:7rem;text-align:center}
+input{width:100%;accent-color:var(--accent);margin:18px 0 7px}
+button{border:1px solid #58756c;border-radius:4px;background:transparent;color:inherit;padding:9px 13px;font:inherit;cursor:pointer}
+button:hover,button[aria-current=true]{border-color:var(--accent);background:#31463e}button:focus-visible,a:focus-visible{outline:3px solid var(--accent)}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}p{color:var(--light)}#missing{border-left:3px solid var(--accent);padding-left:16px}
+footer{border-top:1px solid #537069;padding-top:16px;margin:20px 0}
+@media(max-width:600px){button{padding:8px;font-size:.87rem}nav{gap:6px}main{padding:0 14px}.row{gap:6px}output{min-width:auto}footer{display:grid}}
+</style></head>
+<body><main>
+<header><div><small>HDU　 /　 XIASHA 72　 ·　 3840 × 2160　 ·　 24 fps</small><h1>逐帧看运动</h1></div>
+<a href="HDU-review-xiasha72.html">查看第 72 版分镜 ↗</a></header>
+<nav id="cuts" aria-label="跳到指定画面">@PIECES@</nav>
+<video controls preload="metadata" playsinline id="film" aria-label="第 72 版 4K 正片" src="xiasha72-sky/HDU%20Through%20the%20Lens%20-%20xiasha72%20-%203840.mp4"></video>
+<p id="missing" role="alert" hidden>无法读取同版 4K 影片。请按<a href="../docs/DISTRIBUTION.md">下载说明</a>恢复 xiasha72-3840.mp4，或改用支持 H.264 的浏览器。</p>
+<input type="range" id="seek" min="56001" max="58304" value="56770" step="1" aria-label="Blender 帧号">
+<div class="row"><div><button id="back" aria-label="上一帧">←</button> <button id="next" aria-label="下一帧">→</button></div><output id="frame">F56770</output><a href="xiasha72-sky/HDU%20Through%20the%20Lens%20-%20xiasha72%20-%203840.mp4">单独播放 4K ↗</a></div>
+<p>按左右键逐帧检查树影、栏杆、人物和水面的连续性。这里播放时域处理后的 4K 压制版。比较降噪前后的无损原图需要本地帧库。</p>
+<footer><span>非官方三维重建　·　© OpenStreetMap contributors · ODbL 1.0</span><a href="xiasha72-sky/CREDITS.txt">影片署名</a><a href="../LICENSES.md">授权范围</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), film=el('film'), seek=el('seek'), cuts=[...document.querySelectorAll('[data-frame]')];
+const first=Number(seek.min),last=Number(seek.max);
+let frame=Number(seek.value);
+function show(n){
+  frame=Math.min(last,Math.max(first,n));
+  seek.value=frame;
+  el('frame').textContent='F'+frame+'　/　'+((frame-first)/24).toFixed(2)+' s';
+  const active=cuts.filter(b=>Number(b.dataset.frame)<=frame).pop();
+  for(const b of cuts)b.setAttribute('aria-current',String(b===active && frame-Number(b.dataset.frame)<(b.dataset.frame==='57685'?48:24)));
+  el('back').disabled=frame===first;el('next').disabled=frame===last;
+}
+function jump(n){
+  film.pause();show(n);
+  if(film.readyState>=1)film.currentTime=(frame-first+.2)/24;
+}
+film.onloadedmetadata=()=>{
+  if(film.videoWidth!==3840||film.videoHeight!==2160||Math.abs(film.duration-96)>.05){el('missing').hidden=false;return}
+  jump(frame);
+};
+film.onerror=()=>el('missing').hidden=false;
+if(film.error)film.onerror();
+film.ontimeupdate=()=>{if(!film.seeking)show(first+Math.floor(film.currentTime*24+.0001))};
+el('back').onclick=()=>jump(frame-1);el('next').onclick=()=>jump(frame+1);
+for(const b of cuts)b.onclick=()=>jump(Number(b.dataset.frame));
+seek.oninput=()=>jump(seek.valueAsNumber);
+addEventListener('keydown',event=>{
+ if(event.ctrlKey||event.metaKey||event.altKey||event.target===film)return;
+ if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();jump(frame+(event.key==='ArrowLeft'?-1:1))}
+});
+if(film.readyState>=1)film.onloadedmetadata();else show(frame);
+</script>
+</body></html>

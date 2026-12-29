@@ -106,7 +106,7 @@ article button{padding:7px 14px;font-size:15px}
 <nav id="finish"><button id="save" class="main" disabled>保存这次记录</button><small>存为本机 JSON，包含你写下的地名。不会联网提交。</small></nav>
 </section>
 <aside>
-<p>14 个方向，6 组地点。图片均取自同一座三维校园。页面只在本次打开时保留作答，刷新会清空。首次作答与看过答案后的练习请分开记录。</p>
+<p>14 个方向，6 组地点。预览图均取自同一座三维校园。© OpenStreetMap contributors · ODbL 1.0。页面只在本次打开时保留作答，刷新会清空。首次作答与看过答案后的练习请分开记录。</p>
 <a href="EVIDENCE-76.md">实拍对照与误差</a>
 </aside>
 <noscript>打开 JavaScript 后可使用本页。</noscript>
@@ -173,7 +173,7 @@ function show(){
  photo.alt="校园反向取景，第 "+(index+1)+" 张";
  photo.onload=()=>{ready=photo.naturalWidth>0;photo.hidden=!ready;buttons()};
  photo.onerror=()=>{byId("fail").hidden=false;ready=false;buttons()};
- photo.src="../renders/xiasha76/reverse/"+item.source[0]+".png";
+ photo.src="release/views/76-"+item.source[0]+".jpg";
 }
 function accept(skip){
  if(finished||!ready)return;
@@ -205,7 +205,7 @@ function review(){
   const [key,,name,point,ref,walk]=entry.source;
   const tile=node("article");
   const pic=node("img");pic.loading="lazy";pic.alt=point;
-  pic.src="../renders/xiasha76/reverse/"+key+".png";
+  pic.src="release/views/76-"+key+".jpg";
   tile.append(pic,node("h3",(i+1)+"　"+name),node("p",point,"muted"),
     node("p",entry.answer?"你写的是「"+entry.answer+"」":"你选择了「看不出来」","answer"));
   if(entry.answer){
@@ -223,7 +223,7 @@ function review(){
     tile.append(buttons);
   }
   const links=node("nav");
-  for(const [label,url] of [["同处实渲","HDU-review-xiasha76.html#cam-"+ref],["去附近走走","HDU-walk-xiasha76.html#"+walk]]){
+  for(const [label,url] of [["看片中机位","HDU-review-xiasha76.html#"+({gateway:"D01",library:"D11",forum:"D13",arena:"D16",east_labs:"D09",residence:"D14"})[entry.source[1]]],["去附近走走","HDU-walk-xiasha76.html#"+walk]]){
     const a=node("a",label+" ↗");a.target="_blank";a.rel="noopener";a.href="../output/"+url;links.append(a);
   }
   tile.append(links);

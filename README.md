@@ -4,17 +4,19 @@
 
 ![月雅湖与远处的校园轮廓，来自第 76 版三维场景](output/xiasha76-sky/cover.png)
 
-**[获取影片、整校工程与漫游](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases)**　·　[分发与版本说明](docs/DISTRIBUTION.md)　·　[独立组件库](assets/library/Courtyard-03.blend)
+**[下载第 76 版离线漫游](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-gallery/HDU-walk-xiasha76.html)**　·　[第 76 版分镜手册](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-handbook/HDU-review-xiasha76.html)　·　[四季与封面](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/tag/hdu76-gallery)
+
+**[浏览全部版本](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases)**　·　[分发与版本说明](docs/DISTRIBUTION.md)　·　[独立组件库](assets/library/Courtyard-03.blend)
 
 **[《风起下沙》V04b](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-cinema/wind-v04b.mp4)**　·　[《逐光》六镜终剪](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/download/hdu76-cinema/campus-master.mp4)　·　[六段原生 4K](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/tag/hdu76-cinema)　·　[全部下载和校验清单](docs/release/FILES.md)
 
-大型文件在 Releases 分批发布，源码和组件可以直接克隆。下载影片时请保留 [《风起下沙》署名](output/xiasha76-wind/CREDITS.txt) 与 [《逐光》署名](output/xiasha76-axis/CREDITS.txt)。
+大型文件放在 Releases，源码和组件可以直接克隆。下载影片时请保留 [《风起下沙》署名](output/xiasha76-wind/CREDITS.txt) 与 [《逐光》署名](output/xiasha76-axis/CREDITS.txt)。
 
 ```bash
 git clone https://github.com/WuHuanHere/HDU-Through-the-Lens.git
 cd HDU-Through-the-Lens
 python scripts/release/restore.py --list
-python scripts/release/restore.py --group cinema --group uhd
+python scripts/release/restore.py --group cinema --group uhd --group walk
 python scripts/release/workspace.py
 ```
 
@@ -30,6 +32,20 @@ python scripts/release/workspace.py
 | 自由探索 | 使用离线漫游或 Blender 5.3.1。空格接管镜头，鼠标转向，WASD 移动。[操作手册](docs/EXPLORE.md) |
 | 修改模型 | [构建步骤](docs/BUILD.md) · [摄影机](docs/CAMERA_NOTES.md) · [中轴四季](docs/AXIS.md) · [藤廊](docs/ARBOR.md) · [图书馆](docs/LIBRARY.md) |
 | 单独使用资产 | [Courtyard](docs/COURTYARD.md) 含 22 个网格资产与 45 个材质。另有[混音与分轨](audio/through-01/)。 |
+
+## 从画面回到模型
+
+在电脑上打开下载的单页漫游，按空格接管视角，用鼠标转向、WASD 走动，按 F 飞行。分镜手册可单独查看，切换前后镜只需左右方向键。手册里的播放按钮需要恢复同版影片。
+
+| 想看哪一处 | 在克隆目录中打开 | 下载选项 |
+| --- | --- | --- |
+| 穿过三省问天，检查藤廊和起跑越肩 | [第 76 版放映室](output/HDU-axis-xiasha76.html) | `--group cinema --group compare --group uhd --group walk --group review` |
+| 从春天到初雪的光线 | [同机位看四季](output/HDU-seasons-xiasha76.html) | `--group gallery` |
+| 藤廊不同季节的树影 | [文一苑六个角度](output/HDU-arbor-xiasha73.html) | 模型预览随源码提供 |
+| 图书馆石墙和灯带 | [第 73 与 74 版对照](output/HDU-library-xiasha74.html) | 版本预览随源码提供，其他机位用 `--group archive-web` |
+| 从背面认一认校园 | [14 个方向](docs/LANDMARKS-76.html) | 模型预览随源码提供，查看附近场景用 `--group walk` |
+
+表中的 HTML 请在本地浏览器中打开。放映室可使用 K 键查看对应的 4K 视频帧。按方向键逐帧移动，再点“定位至此”回到正片。现场实拍、原始帧与制作机的校准表不随影片提供。
 
 ## 工程档案
 

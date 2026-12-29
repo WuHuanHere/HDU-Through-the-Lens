@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>逐光 · 第 @EDITION@ 版分镜手册</title>
+<style>
+:root{--ink:#143934;--paper:#f8f6ee;--line:#c5d1c8;--red:#8e4228;--muted:#496860;color:var(--ink);background:var(--paper);font:16px/1.7 "Noto Sans CJK SC","Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}body{margin:auto;max-width:1640px;padding:0 clamp(15px,4vw,60px)}a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}a:hover{color:var(--red)}
+header,nav,.transport,footer{display:flex;align-items:center;gap:.75rem 1.4rem;flex-wrap:wrap;justify-content:space-between}header{padding:1.6rem 0;border-bottom:1px solid var(--line)}nav{justify-content:flex-start;font-size:.92rem}
+h1,h2,h3{font-family:"Noto Serif CJK SC","Songti SC",serif;line-height:1.3;letter-spacing:.02em}
+h1{font-size:clamp(2.3rem,4.4vw,4.35rem);margin:1.7rem 0 .6rem}h2{font-size:clamp(1.7rem,3vw,2.6rem);margin:0}h3{font-size:1.36rem;margin:0}p{max-width:54em;color:var(--muted);margin:.55rem 0 1.25rem}
+header strong,time,.frame,.counter{font:600 .9rem/1.45 ui-monospace,Consolas,monospace;letter-spacing:.045em}
+.screen{display:grid;gap:1.6rem;grid-template-columns:minmax(0,1fr) minmax(296px,.43fr);align-items:start}video{display:block;width:100%;aspect-ratio:16/9;background:#0c1f1c;border-radius:3px}button{border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;padding:.52rem .65rem}
+button:focus-visible,a:focus-visible{outline:3px solid #cc8339;outline-offset:2px}button:hover{color:var(--red);background:#edeae0}#tabs{max-height:min(35vw,670px);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;border-top:1px solid var(--line)}#tabs button{text-align:left;display:grid;align-items:center;grid-template-columns:3.3ch auto 7.8ch;font-size:.95rem;width:100%;gap:.9rem;padding:.7rem .8rem;border-bottom:1px solid var(--line)}
+#tabs button span{text-wrap:balance}#tabs b{color:var(--red)}time{font-size:.78rem;color:var(--muted);justify-self:end}#tabs [aria-pressed=true]{background:var(--ink);color:#fff7e1}#tabs [aria-pressed=true] :is(b,time){color:#ffdda1}
+.transport{padding:.65rem 0;font-size:.94rem;gap:.6rem;justify-content:flex-start}.transport button{border:1px solid var(--line);border-radius:4px}.transport button:disabled{cursor:default;opacity:.45}.counter{margin-left:auto}
+#current{padding:1.45rem 0}#current p{font-size:.94rem;margin:.5rem 0 .9rem}
+.strip,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.3vw,20px)}figure{margin:0}figure img{display:block;object-fit:contain;width:100%;height:auto;aspect-ratio:16/9;background:#102725}figcaption{padding:.42rem 0 .6rem;color:var(--muted);font-size:.89rem}article{border-top:1px solid;padding:2rem 0;scroll-margin-top:.8rem}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}.grid img,.strip img{cursor:zoom-in}dialog{padding:0;border:none;background:#132d2c;color:#fff;max-width:96vw;max-height:95vh}dialog::backdrop{background:#0b1614dc}dialog img{max-width:95vw;max-height:78vh;display:block;margin:auto}dialog form{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding:.65rem 1rem}dialog button{border:1px solid #afc3c0}footer{font-size:.9rem;padding:2rem 0;border-top:1px solid var(--line)}#notice{color:var(--red)}
+@media(max-width:860px){.screen{grid-template-columns:1fr;gap:.3rem}#tabs{max-height:11rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:1fr}header{padding:1rem 0}nav{gap:.4rem 1rem}.counter{font-size:.75rem}.transport button{padding:.38rem .5rem}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.transport{font-size:.82rem;gap:.35rem}h3{font-size:1.16rem}}
+</style>
+<header><strong>HDU &nbsp; / &nbsp; XIASHA @EDITION@</strong>
+<nav><a href="#edit">分镜</a><a href="#walk">校园</a><a href="#seasons">四季</a><a href="#run">田径</a><a href="#light">光影</a><a href="@ROAM@">漫游 ↗</a></nav></header>
+<main><h1>逐光 &nbsp;·&nbsp; 分镜手册</h1>
+<p>第 @EDITION@ 版原剪辑 · 96 秒 · 24 fps。左右键切换分镜，点击下方图片放大。</p>
+<div id="edit" class="screen">
+<div><video id="film" controls playsinline preload="none" src="@VIDEO@" aria-label="逐光第 @EDITION@ 版"></video>
+<div class="transport"><button id="back">← 上一镜</button><button id="audition">播放本镜</button><button id="next">下一镜 →</button><span class="counter" id="counter"></span></div>
+<p id="notice" hidden>未能读取同版视频。下载档案中的 xiasha@EDITION@-1920.mp4 并按清单恢复路径后即可播放。分镜图片仍可离线查看。</p></div>
+<div id="tabs" aria-label="镜头列表">@TABS@</div>
+</div>
+<div id="current" aria-live="polite">@SHOTS@</div>
+@ARTICLES@
+</main>
+<footer><span>非官方三维重建 · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0</span>
+<a href="xiasha@EDITION@-sky/CREDITS.txt">影音署名</a><a href="../LICENSES.md">项目许可</a><a href="#edit">回到分镜 ↑</a></footer>
+<dialog id="zoom"><img alt=""><form method="dialog"><span></span><button autofocus>关闭</button></form></dialog>
+<script>
+const byId=id=>document.getElementById(id), film=byId('film'), tabs=byId('tabs'), choices=Array.from(tabs.children);
+const shots=Array.from(byId('current').children),zoom=byId('zoom');
+let current=-1,limit=Infinity,anchor=0;
+function select(i,seek=true,link=false){
+ if(i<0||i>=choices.length)return;
+ const next=choices[i];
+ if(seek){film.pause();limit=Infinity;anchor=+next.dataset.first;if(film.readyState)film.currentTime=anchor}
+ if(i!==current){
+  current=i;
+  choices.forEach((el,k)=>{el.setAttribute('aria-pressed',String(k===i));shots[k].hidden=i!==k});
+  const cell=next.getBoundingClientRect(),box=tabs.getBoundingClientRect();
+  if(cell.top<box.top||cell.bottom>box.bottom)tabs.scrollTop+=cell.top-box.top-(box.height-cell.height)/2;
+  byId('counter').textContent=String(i+1).padStart(2,'0')+' / '+choices.length;
+  byId('back').disabled=i===0;byId('next').disabled=i===choices.length-1;
+  if(!film.readyState)film.poster=shots[i].querySelector('img').src;
+ }
+ if(link)history.replaceState(null,'','#D'+String(i+1).padStart(2,'0'));
+}
+function fromHash(){const m=location.hash.match(/^#D(0[1-9]|1\d|2[01])$/);select(m?Number(m[1])-1:0)}
+choices.forEach((b,i)=>b.onclick=()=>select(i,true,true));
+byId('back').onclick=()=>select(current-1,true,true);
+byId('next').onclick=()=>select(current+1,true,true);
+film.onloadedmetadata=()=>{film.currentTime=anchor};
+film.onerror=()=>{byId('notice').hidden=false};
+byId('audition').onclick=async()=>{
+ anchor=+choices[current].dataset.first;limit=+choices[current].dataset.last;
+ if(film.readyState)film.currentTime=anchor;
+ try{await film.play()}catch{byId('notice').hidden=false}
+};
+function sync(){
+ const t=film.currentTime;
+ if(t>=limit-1/96){film.pause();const last=limit;limit=Infinity;film.currentTime=Math.max(0,last-1/24);return}
+ const i=choices.findIndex(b=>t<Number(b.dataset.last));
+ if(i>=0&&i!==current&&!film.seeking)select(i,false);
+}
+film.addEventListener('timeupdate',sync);
+if('requestVideoFrameCallback' in film)film.requestVideoFrameCallback(function next(){sync();film.requestVideoFrameCallback(next)});
+document.addEventListener('keydown',e=>{
+ if(zoom.open||e.target===film||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(current+(e.key==='ArrowRight'?1:-1),true,true)}
+});
+for(const image of document.querySelectorAll('figure img')){
+ image.tabIndex=0;image.setAttribute('role','button');
+ image.onclick=()=>{zoom.querySelector('img').src=image.src;zoom.querySelector('span').textContent=image.alt;zoom.showModal()};
+ image.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();image.click()}};
+}
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#D'))fromHash()});
+fromHash();
+</script>
+</html>
