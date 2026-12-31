@@ -1,6 +1,13 @@
 """Pure-Python checks for the winter-reference canopy calibration."""
 
-from seasonal_foliage import GROWTH_COVERAGE, MAX_WINTER_OPENNESS, coverage, dormant_amount, openness
+from seasonal_foliage import (
+    GROWTH_COVERAGE,
+    MAX_WINTER_OPENNESS,
+    coverage,
+    dormant_amount,
+    is_evergreen,
+    openness,
+)
 
 
 def main():
@@ -13,6 +20,8 @@ def main():
     assert dormant_amount(1, 1) <= 1
     assert openness(1, 1) == MAX_WINTER_OPENNESS
     assert openness(0, 0) == 0
+    assert is_evergreen("pine") and is_evergreen("Wenyi · row · pine")
+    assert not is_evergreen("leaf")
     assert all(coverage(i / 20) >= GROWTH_COVERAGE["winter"] for i in range(61))
     print("SEASONAL FOLIAGE OK", MAX_WINTER_OPENNESS)
 

@@ -37,6 +37,7 @@ MAX_WINTER_OPENNESS: Final = 0.24
 AUTUMN_OPENNESS_WEIGHT: Final = 0.42
 SHED_OPENNESS_WEIGHT: Final = 0.86
 DORMANCY_NORMALIZER: Final = 1.0 / max(AUTUMN_OPENNESS_WEIGHT, SHED_OPENNESS_WEIGHT)
+EVERGREEN_MATERIALS: Final = frozenset({"pine", "olive", "glossBud", "glossDark", "glossLeaf", "glossMid"})
 
 
 def clamp(value: float, lo: float = 0.0, hi: float = 1.0) -> float:
@@ -56,6 +57,13 @@ def openness(autumn: float, shed: float) -> float:
     """Fraction of leaves that may be hidden for dormant-season readability."""
 
     return MAX_WINTER_OPENNESS * dormant_amount(autumn, shed)
+
+
+def is_evergreen(material_name: str) -> bool:
+    """Keep known evergreen prototypes full through the winter bar."""
+
+    name = str(material_name)
+    return name in EVERGREEN_MATERIALS or any(name.endswith(" · " + key) for key in EVERGREEN_MATERIALS)
 
 
 def coverage(t: float) -> float:

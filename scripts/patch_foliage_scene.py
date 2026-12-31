@@ -19,13 +19,14 @@ from seasonal_foliage import (  # noqa: E402
     DORMANCY_NORMALIZER,
     MAX_WINTER_OPENNESS,
     SHED_OPENNESS_WEIGHT,
+    is_evergreen,
     record,
 )
 from shaders import Graph  # noqa: E402
 
 
 def patch_material(m):
-    if not m.get("leaf_layer") or not m.node_tree or m.get("winter_leaf_mask"):
+    if not m.get("leaf_layer") or not m.node_tree or m.get("winter_leaf_mask") or is_evergreen(m.name):
         return False
     tree = m.node_tree
     g = Graph(tree)

@@ -9,7 +9,7 @@
 
 ## 实现
 
-`scripts/seasonal_foliage.py` 保存可追溯的密度曲线。相对冠幅为春 1.08、夏 1.18、秋 0.92、冬 0.62。这些是受照片约束的艺术化控制值，不是测绘结果。`scripts/seasons.py` 在所有共享叶片材质上加入位置噪声休眠遮罩，完全休眠时最多隐藏 24% 的叶片面片，树干、枝条、坐标和镜头保持不变。春夏不启用该遮罩，因此不会把冬季实拍的荒芜状态复制到成片。
+`scripts/seasonal_foliage.py` 保存可追溯的密度曲线。相对冠幅为春 1.08、夏 1.18、秋 0.92、冬 0.62。这些是受照片约束的艺术化控制值，不是测绘结果。`scripts/seasons.py` 在需要休眠的共享叶片材质上加入位置噪声遮罩，完全休眠时最多隐藏 24% 的叶片面片。松类、橄榄类和共享亮叶常绿原型不参与遮罩，树干、枝条、坐标和镜头保持不变。春夏不启用该遮罩，因此不会把冬季实拍的荒芜状态复制到成片。
 
 该方法的优点是所有镜头、网页漫游和季节切换继续引用同一套网格，避免为某个镜头制作独立树群，也避免因重复实例导致显存和渲染时间失控。渲染恢复后先用 1440px 试拍检查 9–12 教院落、图书馆前读书园和树荫段，再决定是否需要调整密度上限。
 
@@ -24,10 +24,10 @@ python -m py_compile scripts/seasonal_foliage.py scripts/phenology.py scripts/se
 
 ## 已保存的非渲染派生场景
 
-在停机状态下从 `scenes/xiasha76.blend` 另存了 `scenes/xiasha76-seasonal-foliage.blend`。命令如下，目标文件必须不存在以免覆盖已有版本。
+在停机状态下从 `scenes/xiasha76.blend` 另存了 `scenes/xiasha76-seasonal-foliage-v2.blend`。命令如下，目标文件必须不存在以免覆盖已有版本。
 
 ```bash
-blender -b scenes/xiasha76.blend --python scripts/patch_foliage_scene.py -- scenes/xiasha76-seasonal-foliage.blend
+blender -b scenes/xiasha76.blend --python scripts/patch_foliage_scene.py -- scenes/xiasha76-seasonal-foliage-v2.blend
 ```
 
 派生场景保留 `revision=xiasha76`，只是材质校准副本。原版不变，未生成任何帧或影片。

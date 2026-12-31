@@ -12,6 +12,7 @@ from phenology import CONTROLS, END, START, time, year
 from seasonal_foliage import (
     AUTUMN_OPENNESS_WEIGHT,
     DORMANCY_NORMALIZER,
+    is_evergreen,
     MAX_WINTER_OPENNESS,
     SHED_OPENNESS_WEIGHT,
     record as foliage_record,
@@ -160,7 +161,7 @@ def glaze(m):
         melt = g.mix(wet.outputs[0], c["Wet"], c["Key"], -1946, 1548)
         for pin in consumers:
             g.feed(pin, melt)
-    if blade:
+    if blade and not is_evergreen(name):
         if leaf:
             # Preserve the manual autumn slider for all other takes.
             pin = leaf.outputs[0].links[0].to_socket
