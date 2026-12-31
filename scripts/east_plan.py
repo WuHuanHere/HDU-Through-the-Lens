@@ -16,7 +16,10 @@ NAMES = {
     "w512993538": ("东组团 · 北侧公共翼", 0),
     "w514960926": ("求新楼 · 折角附楼", -1),
 }
-REF = "0056 / 0057 / 0207; Che et al. 3D-GloBFP X 2434 rows 1145273,74,78,79,80,81."
+REF = (
+    "0056 / 0057 / 0207; Che et al. 3D-GloBFP X 2434 rows 1145273,74,78,79,80,81; "
+    "private winter photo record nine12-library-reference-20261231 (facade, corridor, courtyard edges)."
+)
 LO = 0.105
 D = 4.452
 H = 26.065

@@ -13,7 +13,10 @@ from shapely.prepared import prep
 
 CROWN = "52d · 校园树群 | Shade"
 BEDS = "53d · 林缘 | Understorey"
-ESTIMATE = "Photo-guided grouping. Crown height, species, counts and positions estimated."
+ESTIMATE = (
+    "Photo-guided grouping, including private winter record nine12-library-reference-20261231. "
+    "Crown height, species, counts and positions estimated; winter sparsity is not copied into spring/summer."
+)
 # Preserve open lawns and setbacks rather than filling the entire parcel.
 POCKETS = [
     ("东区南缘", (174, 194, 407, 269), 89, "0056 / 0057"),

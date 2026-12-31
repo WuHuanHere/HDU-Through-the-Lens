@@ -10,7 +10,10 @@ from math import cos, pi, sin, tau
 from random import Random
 from east_plan import GROUP, GATE, SKY
 
-BASIS = "Campus guide 2021, HDU photo album 022/049. Layout, planting and fixtures inferred."
+BASIS = (
+    "Campus guide 2021, HDU photo album 022/049; private winter photo record "
+    "nine12-library-reference-20261231. Layout, planting and fixtures inferred."
+)
 ROWS = (366.864, 370.52, 374.231, 377.839)
 COLS = (295.911, 299.58, 303.245)
 SHADE = "东组团 · 门庭"

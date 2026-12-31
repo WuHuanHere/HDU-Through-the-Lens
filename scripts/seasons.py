@@ -9,6 +9,13 @@ retain their chosen leaf colour and snow-free surfaces.
 import bpy
 from film_finish import scale, socket
 from phenology import CONTROLS, END, START, time, year
+from seasonal_foliage import (
+    AUTUMN_OPENNESS_WEIGHT,
+    DORMANCY_NORMALIZER,
+    MAX_WINTER_OPENNESS,
+    SHED_OPENNESS_WEIGHT,
+    record as foliage_record,
+)
 from shaders import Graph, rgb
 from surface_classes import GROUND
 
@@ -223,6 +230,27 @@ def glaze(m):
     g.feed(blend.inputs[1], incoming)
     g.feed(blend.inputs[2], snow.outputs[0])
     surface = blend.outputs[0]
+    if blade:
+        # The supplied 2026-12-31 photographs are winter references. Keep
+        # spring/summer crowns full and reveal only a small, deterministic
+        # fraction of twigs as dormancy rises. A position-and-object mask gives
+        # natural gaps and remains identical across cameras and adjacent frames.
+        dormancy = g.math(c["Autumn"], AUTUMN_OPENNESS_WEIGHT, "MULTIPLY", x - 1098, y + 1924)
+        shed_dormancy = g.math(c["Shed"], SHED_OPENNESS_WEIGHT, "MULTIPLY", x - 1098, y + 1818)
+        dormancy = g.math(dormancy, shed_dormancy, "MAXIMUM", x - 860, y + 1870,)
+        dormancy = g.math(dormancy, DORMANCY_NORMALIZER, "MULTIPLY", x - 631, y + 1818)
+        opening = g.math(dormancy, MAX_WINTER_OPENNESS, "MULTIPLY", x - 402, y + 1870)
+        leaf_pos = g.node("NewGeometry", x - 1178, y + 2208, "Dormant leaf field").outputs["Position"]
+        leaf_noise = g.noise(leaf_pos, 2.71, x - 932, y + 2208, "Dormant leaf gaps")
+        gaps = g.math(leaf_noise, opening, "LESS_THAN", x - 682, y + 2208)
+        sparse = g.node("MixShader", x - 56, y + 1964, "Winter dormancy gaps")
+        empty = g.node("BsdfTransparent", x - 319, y + 2248, "Dormant air")
+        g.feed(sparse.inputs[0], gaps)
+        g.feed(sparse.inputs[1], surface)
+        g.feed(sparse.inputs[2], empty.outputs[0])
+        surface = sparse.outputs[0]
+        m["winter_leaf_mask"] = "position-noise / shared-camera"
+        m["winter_max_openness"] = MAX_WINTER_OPENNESS
     if blade and deciduous:
         # Spatial clusters thin progressively. Coordinates stick to the tree
         # and the transition is deterministic for adjacent frames.
@@ -254,4 +282,5 @@ def install(s, line):
     s.cycles.transparent_max_bounces = 28
     s["calendar"] = YEAR
     s["year_span"] = [START, END]
+    s["seasonal_foliage"] = foliage_record()
     print("YEAR", START, END, len(used), used, flush=True)

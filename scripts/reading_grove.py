@@ -20,7 +20,10 @@ from soft_edge import STRAP
 GROVE = "48c · 馆前读书园 | Reading grove"
 ARBOR = "52e · 文一苑藤廊 | Wisteria"
 PEOPLE = "57b · 自习 | Reading"
-EVIDENCE = "OSM w524126181–187 / w648961904–908, local 0203. Planting and furniture inferred."
+EVIDENCE = (
+    "OSM w524126181–187 / w648961904–908, local 0203, and private winter photo record "
+    "nine12-library-reference-20261231. Planting and furniture inferred; spring/summer canopy is intentionally fuller."
+)
 CORRIDOR = "OSM w855691224, HDU photo 13 and local recollection. Inferred canopy, species and stems."
 
 

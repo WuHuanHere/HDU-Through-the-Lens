@@ -1,4 +1,9 @@
-"""A year compressed to four bars. Art direction, not a weather observation."""
+"""A year compressed to four bars.
+
+The private winter photographs constrain hardscape and sight lines. Crown
+density is calibrated separately in :mod:`seasonal_foliage` so spring/summer
+does not inherit the dormant appearance of the source date.
+"""
 
 from campus_edit import edit, ease, blend
 
