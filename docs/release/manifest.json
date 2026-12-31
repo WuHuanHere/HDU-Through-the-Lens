@@ -1531,12 +1531,164 @@
       "sha256": "5d3061bd187e934599e2212212ad9ee2f2238ff1340bf3be956bc7ca2d2fedf3"
     },
     {
+      "path": "scenes/xiasha38-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha38-explore.blend",
+      "group": "archive-studio",
+      "bytes": 201286904,
+      "sha256": "fa41fd9067166307cd7307f6961b214c9d8101248aee89a240749707a79e552a"
+    },
+    {
       "path": "scenes/xiasha38.blend",
       "tag": "hdu20-39-studio",
       "asset": "xiasha38.blend",
       "group": "archive-studio",
       "bytes": 192196054,
       "sha256": "b9d72ebfff4270015b20b7035577adcfadf94bd6f10509ad0a8e2dd20e0a4c45"
+    },
+    {
+      "path": "scenes/xiasha42-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha42-explore.blend",
+      "group": "archive-studio",
+      "bytes": 212049616,
+      "sha256": "4c6f109fff69c51249386b869af52e2597069ba93e3108dd6b5c697ed5294dac"
+    },
+    {
+      "path": "scenes/xiasha42.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha42.blend",
+      "group": "archive-studio",
+      "bytes": 202966274,
+      "sha256": "1af168d60e75b9df2248da99846e84fd427682ad3d51d7b43a0a36544e072ce4"
+    },
+    {
+      "path": "scenes/xiasha43-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha43-explore.blend",
+      "group": "archive-studio",
+      "bytes": 377699228,
+      "sha256": "f74135f541ada5eb3378fb3203e6a21b9f663645a327e1a1659556e2d6bce7aa"
+    },
+    {
+      "path": "scenes/xiasha43.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha43.blend",
+      "group": "archive-studio",
+      "bytes": 368610273,
+      "sha256": "234e65038b21461bd343feb66d2e0e0d343235786baacb38f477a6b3055df4bd"
+    },
+    {
+      "path": "scenes/xiasha46-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha46-explore.blend",
+      "group": "archive-studio",
+      "bytes": 401924098,
+      "sha256": "b5cdfa457b0c9a3e3255537c4741ba2fc2ee02b09bf90a879637a3e8fb49c342"
+    },
+    {
+      "path": "scenes/xiasha46.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha46.blend",
+      "group": "archive-studio",
+      "bytes": 392834351,
+      "sha256": "da8fe8c31f7968da9916697953a391e50b33c22ede20bbcd3a9fdce15f045a95"
+    },
+    {
+      "path": "scenes/xiasha47-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha47-explore.blend",
+      "group": "archive-studio",
+      "bytes": 408673599,
+      "sha256": "bff1217f59cee91f6e0629c25606f65e5f4752b0e21dc8f6a4138e85de63c8b5"
+    },
+    {
+      "path": "scenes/xiasha47.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha47.blend",
+      "group": "archive-studio",
+      "bytes": 399581701,
+      "sha256": "59a8ade25043dabecd494fe76603fce4f177e6e156904573e8c4e0c9ec761393"
+    },
+    {
+      "path": "scenes/xiasha54-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha54-explore.blend",
+      "group": "archive-studio",
+      "bytes": 427769061,
+      "sha256": "2bde80d096ead5de6c7353acc80517ea427c7fb260ff4f845c8db1a99b8a7522"
+    },
+    {
+      "path": "scenes/xiasha54.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha54.blend",
+      "group": "archive-studio",
+      "bytes": 418796744,
+      "sha256": "8ec7dedbd153ca609b57b8c2646a01def9064bd95705928c18a1604b7636e158"
+    },
+    {
+      "path": "scenes/xiasha56-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha56-explore.blend",
+      "group": "archive-studio",
+      "bytes": 434070073,
+      "sha256": "1b2e9f2c9d337824b6dad01442a6a6a799cee44bcceb3e8b1d1f93fded4d1b6a"
+    },
+    {
+      "path": "scenes/xiasha56.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha56.blend",
+      "group": "archive-studio",
+      "bytes": 424999312,
+      "sha256": "395395a5b4739a478da559a755f4c1904043ecf05bad4528e26901af3d067655"
+    },
+    {
+      "path": "scenes/xiasha57-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha57-explore.blend",
+      "group": "archive-studio",
+      "bytes": 434419712,
+      "sha256": "5079208d82339fb7bd6e7960807b8884c2698a2a0d9d29b688351780ed92633c"
+    },
+    {
+      "path": "scenes/xiasha57.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha57.blend",
+      "group": "archive-studio",
+      "bytes": 425346962,
+      "sha256": "b5621b793dee0e62c56d55b5785f34ea53bd37e8ac0ce2a62793ce0996d7d42d"
+    },
+    {
+      "path": "scenes/xiasha60-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha60-explore.blend",
+      "group": "archive-studio",
+      "bytes": 470940459,
+      "sha256": "096c3b75154805d5f798f703a3285dc3312d27edf43bf5323fb4ebe8be7aa31d"
+    },
+    {
+      "path": "scenes/xiasha60.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha60.blend",
+      "group": "archive-studio",
+      "bytes": 461859026,
+      "sha256": "da25ed371d457f10fc316b2ff378d178d13743b7e72c13df2f87f8eef98e94ea"
+    },
+    {
+      "path": "scenes/xiasha62-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha62-explore.blend",
+      "group": "archive-studio",
+      "bytes": 480862646,
+      "sha256": "3a31183b7338a4f8769fb9994d09b8ba4443b69024fc3453b308dd058f35907b"
+    },
+    {
+      "path": "scenes/xiasha63-explore.blend",
+      "tag": "hdu40-64-studio",
+      "asset": "xiasha63-explore.blend",
+      "group": "archive-studio",
+      "bytes": 511130538,
+      "sha256": "88d754d301e8999715d2a06f325ae27cea3b520d5e896b7f7a05b575417a717f"
     },
     {
       "path": "scenes/xiasha65-explore.blend",

@@ -238,6 +238,7 @@ def resume(numbers):
 
 def launch(task, args):
     check(STORE)
+    budget = 12288 if task == "daybreak-uhd" else BUDGET
     program = Path(shutil.which("blender") or "missing").resolve(strict=True)
     assert program == Path("/usr/bin/blender")
     assert os.sysconf("SC_PAGESIZE") == 4096
@@ -255,7 +256,7 @@ def launch(task, args):
         shim.write_text(f"""#!/bin/bash
 set -eu
 if [[ "${{1:-}}" == -b && "${{2:-}}" == --factory-startup && "${{3:-}}" == -t ]]; then
-    export TMPDIR={q(tmp)} HDU_HEAP_BUDGET={BUDGET} LD_LIBRARY_PATH={q(STORE / "arena")}${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}
+    export TMPDIR={q(tmp)} HDU_HEAP_BUDGET={budget} LD_LIBRARY_PATH={q(STORE / "arena")}${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}
     exec {q(program)} "${{@:1:4}}" --python-exit-code 1 -P {q(STORE / "arena.py")} "${{@:5}}"
 fi
 exec {q(program)} "$@"
@@ -291,6 +292,7 @@ exec {q(program)} "$@"
                     "wind": "wind_capture76",
                     "native": "wind_uhd76",
                     "daybreak": "daybreak_capture76",
+                    "daybreak-uhd": "daybreak_uhd76",
                 }[task]
                 + ".py"
             )
@@ -317,6 +319,7 @@ def main():
             "wind",
             "native",
             "daybreak",
+            "daybreak-uhd",
             "span",
             "_resume",
         ),

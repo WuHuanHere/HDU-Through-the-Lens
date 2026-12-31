@@ -592,3 +592,44 @@ Chromium 159 离线打开[整校取景](output/HDU-review-xiasha73-draft.html)�
 * 两份 Blender 时间线各重开回读 76 个时刻，逐帧版另查 16 处关闭效果。独立的 MP4 版采用相对路径及嵌入分轨。在解压目录重新渲染 1、98、1238、1700、1730、2304 帧，解码后的 RGB 与制作版一致。
 * 离线页 `output/HDU-daybreak-xiasha76.html` 用成片缩图与乐曲波形标出 22 镜和三个动作。修正从 1 开始的剪辑帧与浏览器媒体时间的换算，在桌面和窄屏模拟中按实际显示帧检查 21 处切换的前后。ZIP 另带独立导航、三条 WAV、署名、轻量剪辑和校验表。
 * 制作记录为 `data/metadata/xiasha76-daybreak-{edl,print,editor,frames,motion,review}.json`。保留原版源帧与剪辑。生产回执和发布副本的文件摘要分开维护。重开与复建见 [构建说明](docs/BUILD.md)。
+
+B 版成片和轻量剪辑已在 [hdu76-daybreak](https://github.com/WuHuanHere/HDU-Through-the-Lens/releases/tag/hdu76-daybreak) 单独发布。ZIP 摘要为 `742196e0fc69ea6a6f8494a629e9ce75a598cb1fcd85167e1a8481d787ab8619`。制作库旁边的 `HDU_Through_the_Lens-archive/2026-12-30/axis76-daybreak-b` 保存了整校、两套剪辑、正片、WAV、放映包、源码、2,304 帧后期图序列及 575 张本轮原始帧，逐项验过 SHA-256。该目录与工作区同盘，使用独立文件与写时复制，不具备异盘容灾能力。为节约空间，对 129 个字节相同的临时副本做 Btrfs 数据块共享，复查了内容与修改时间。
+
+
+### 2026-12-30 · 暂停渲染与分发复验
+
+用户要求暂时停止渲染。当前没有 Blender 或 worker 进程，W16 原生 4K 的已验收清单仍为 34 帧，连续段到 57543，试拍保留 57612–57614。57544 批次完成了渲染缓冲但在写出 PNG 前被停止，日志没有 `Blender quit`，因此没有写入 `frames.json`。我把该批次的状态、遥测和日志移到 `scratch/repository-sync/checks/interrupted-batches/57544-1798648289029844199`，并在清理清单中记录 SHA-256，未删除任何已验收帧、65/68/76 版原件、场景或用户参考素材。
+
+暂停期间完成了不启动 Blender 的回归检查。公开仓库白名单审计通过，公开远端 `216b03317114a1cfe24bb95b910d38bd22a6bee4` 有 826 个文件和 11 个受控引用，44 个受限历史对象未重新暴露。私有地理仓库远端 `3bee3585bfee95323279592051d2ceebcd55e6d0` 有 1,780 个文件，SHA-256、`git fsck`、发布恢复与工作台检查均通过。纯 Python 工程测试全部通过。
+
+归档的中断批次只供追查，保留在帧库之外。用户明确允许恢复之前，不启动渲染。恢复时只补下方缺口，并分别核验 D12 及 H15、W16，然后再做七镜后期和最终 4K 读回。
+
+
+### 2026-12-30 · 4K 待渲清单复核
+
+在不启动 Blender 的情况下运行了续渲计划和后期计划。D12 当前 9/48，D13 192/192，D14 60/60，H15 84/84，W16 34/102，D17 234/234，D18 144/144。也就是说，W16 尚缺 68 帧，D12 尚缺 39 帧。W16 计划范围为 57513–57614，当前连续段到 57543，57612–57614 为试拍。七镜 4K 连续片、4K VSE 和对应元数据在全部缺帧完成前不会生成或宣称完成。
+
+
+### 2026-12-30 · H15 4K 中间片
+
+使用工程内已验证的 `scratch/recon` Python 3.12 环境运行 FFmpeg 后期，补齐 `scratch/xiasha76-daybreak-4k/H15.mp4` 和 `H15.json`。84 帧全部通过 RGB 质量检查，SSIM 中位数 0.993086，PSNR 中位数 48.355 dB。H15 的运动审计中，后期 p95 为 1.4548，低于原始 1.8401。该中间片还没有进入七镜终片，需等待 D12 和 W16 缺帧补齐。
+
+
+### 2026-12-30 · 暂停期间媒体完整性
+
+独立 `ffprobe` 读回通过。现有 B 版正片为 1920×1080、24 fps、2,304 帧、96 秒，H.264/AAC 双声道；H15 中间片为 3840×2160、24 fps、84 帧、3.5 秒；放映混音 4K WAV 为 48 kHz、24 bit、双声道、36 秒。暂停渲染没有损坏已交付媒体。
+
+
+### 2026-12-30 UTC · 撤回 D12 的推断回执，确认停机断点
+
+更正此前的 10/48 记录。57111 的 PNG 可以读取，Blender 日志有退出行，但调度日志 `scratch/axis76/fill12-76c.log` 在启动处截断，没有进程退出码。此前根据日志补写的回执不能替代调度器原始记录。已从生产清单撤回该项，原图、日志、推断回执和旧清单留在 `scratch/repository-sync/checks/interrupted-batches/`。D12 恢复后的 `frames.json` SHA-256 为 `626bb73c684693922a70c6a3b04604bf78e1c338a698d96b195d7407aa85b1bc`。
+
+逐一复查 D12、W16 已登记的 43 张 PNG 与其摘要和批次回执。七镜 864 帧中已登记 757 帧。D12 保留 57105–57110 和 57112–57114，缺 57111、57115–57152 共 39 帧。W16 保留 57513–57543 和 57612–57614，缺 57544–57611 共 68 帧。两镜共缺 107 帧。暂停期间可用 `scratch/recon/bin/python scripts/daybreak_arc76.py plan` 只读核对。
+
+另用 FFmpeg 严格解码现有 B 机位 1080p 影片，2,304 帧及 AAC 音轨读完。D13、D14、H15、D17、D18 五个 4K 中间片共 714 帧，均解码至末尾，无重复或丢帧报告。七镜用演奏、拟音和混音三份 24 bit WAV 各有每声道 1,728,000 个采样。记录见 `scratch/repository-sync/checks/paused-media-decode.json`。这些检查不涉及新渲染，尚未生成七镜连续片。
+
+### 2026-12-31 · 清理旧试装与早期测试输出
+
+遵照“保留第 65 版对照”的约束，先将旧试装目录逐项登记并在空目录恢复，再删除工作区副本。`scratch/repository-sync/checks/cleanup-test-roots-20261231.json` 记录了 11 个目录、26,029 个文件和 31,246,141,969 字节的逐文件摘要。对应的 `checks/unique.tar.zst` 和 26029 项清单可恢复其中不与当前正式文件相同的 987 项，其余 25,042 项与当前工程文件逐字节相同。删除了 `scratch/axis76/check-frameset-Y5v03oWo`、`desk-focus27`、`comparison-We4xBHP1`、`history-2gxeNx`、`history27-suc1T5` 以及 `scratch/gallery74/a1`–`a6`。正式场景、原始帧、实拍和 65、68、69、75、76 版均未在这次操作中删除。
+
+随后将 8 个 2026-12-13 的通用测试渲染目录和三个 Blender 自动备份文件存入 `../HDU_Through_the_Lens-archive/2026-12-31/checks/retired-small.tar.zst`，逐项解包校验后删除。`renders/xiasha65-sphere-*`、`renders/xiasha65-feature-3840-s32` 和正式 65 版场景保持原位。由于 Btrfs 共享块，第一批目录的逻辑容量约 31.25 GB，实际可用空间只增加约 0.32 GB，不能把逻辑容量当成磁盘释放量。归档与恢复脚本均不启动 Blender。
