@@ -21,3 +21,13 @@ python -m py_compile scripts/seasonal_foliage.py scripts/phenology.py scripts/se
 ```
 
 未得到用户明确恢复前，不启动 Blender、渲染 worker 或任何影片渲染。
+
+## 已保存的非渲染派生场景
+
+在停机状态下从 `scenes/xiasha76.blend` 另存了 `scenes/xiasha76-seasonal-foliage.blend`。命令如下，目标文件必须不存在以免覆盖已有版本。
+
+```bash
+blender -b scenes/xiasha76.blend --python scripts/patch_foliage_scene.py -- scenes/xiasha76-seasonal-foliage.blend
+```
+
+派生场景保留 `revision=xiasha76`，只是材质校准副本。原版不变，未生成任何帧或影片。
