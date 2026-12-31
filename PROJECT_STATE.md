@@ -582,6 +582,8 @@ Chromium 159 离线打开[整校取景](output/HDU-review-xiasha73-draft.html)�
 
 本地制作库与公开发布库分开维护。公开仓库保留源码、文档和通用资产，整校发布副本、影片、配乐、封面和漫游走 Releases。独立地理表和校准记录在私有库维护。已备份公开历史，移除旧地理文件，经全新克隆复查了分支、标签和对象。无法清除外部克隆和平台缓存。已恢复测试网页漫游和视频断点续传。
 
+2026-12-31 通过 GitHub Release API 复核了发布附件与下载清单。11 个公开 Release 共 262 个附件，主清单 `docs/release/manifest.json` 的 237 个 `(tag, asset)` 全部可达，尺寸与远端 SHA-256 完全一致。其余 25 个附件是各 Release 的 `paths.json`、`SHA256SUMS` 和放映包内的辅助分轨，均在各自 `published.json` 中有记录。地理资料没有出现在公开 Release 或公开仓库清单中。详细回执保存在 `scratch/repository-sync/checks/release-api-audit-20270101.json`。
+
 [工作台和目录说明](docs/WORKSPACE.md) · [当前公开下载与校验](docs/release/FILES.md) · [分发范围](docs/DISTRIBUTION.md)。发布副本只调整已识别的绝对路径。已用 Blender 5.3.1 独立重开第 76 版母版、漫游、剪辑和 B 机位等六个样本，整校母版 65,537 个对象、2,882 个网格和 87 个已打包图像。65、68、76 版制作原件及 65 版月雅湖 F49265 保留。
 
 ### 2026-12-30 · 《向光跑去》B 机位成片
@@ -645,6 +647,6 @@ B 版成片和轻量剪辑已在 [hdu76-daybreak](https://github.com/WuHuanHere/
 
 ### 2026-12-31 · 冬季实拍与春夏植被密度校准
 
-用户补充说明，9–12 教和图书馆对面绿化的照片是在冬季拍摄，正常春夏植被应更繁茂。新增 `scripts/seasonal_foliage.py` 和 `docs/SEASONAL_FOLIAGE.md`，把照片的证据边界固定为树干、硬质铺装、院落边界、水体边线和视线开口。共享叶片材质在休眠期使用位置噪声遮罩，完全休眠时最多隐藏 24% 的叶片面片，春夏保持完整冠幅，不为单个镜头复制树群。9–12 教、东区门庭、馆前读书园和林缘模块已经登记该私有照片记录，并明确冬季稀疏不能直接当作成片密度。
+用户补充说明，9–12 教和图书馆对面绿化的照片是在冬季拍摄，正常植被应比照片中的休眠状态更繁茂。照片中仍有连续的常绿灌木、修剪绿篱、柳树和棕榈类植被，因此没有把冬景处理成全场裸地。新增 `scripts/seasonal_foliage.py` 和 `docs/SEASONAL_FOLIAGE.md`，把照片的证据边界固定为树干、硬质铺装、院落边界、水体边线和视线开口。照片参考密度记为 0.62，影片冬季保留密度记为 0.78。共享叶片材质在休眠期使用位置噪声遮罩，完全休眠时最多隐藏 18% 的叶片面片，春夏保持完整冠幅，不为单个镜头复制树群。9–12 教、东区门庭、馆前读书园和林缘模块已经登记该私有照片记录，并明确冬季稀疏不能直接当作成片密度。
 
-本轮只修改可重复的 Python 建模和材质装配逻辑，未启动渲染，也没有覆盖第 76 版场景。另存本地派生场景 `scenes/xiasha76-seasonal-foliage-v2.blend`，由 `scripts/patch_foliage_scene.py` 写入 30 个需要休眠的叶片材质遮罩，并保留 20 个常绿原型，SHA-256 为 `a638ff6b6559a86f0b330b3074ed4d6255e0d7108621f5f2acd77d4af13caf06`。原版 SHA-256 仍为 `bbf41081a44db55b035e9c2e1915126af1d0106639af7a625c74e9e8bb0c68cc`。纯 Python 校验 `SEASONAL FOLIAGE OK`、目标脚本 `py_compile`、Blender 5.3.1 模块导入和派生场景复开检查均通过。完整场景重建和 1440px 试拍须等用户解除停机后进行。
+本轮只修改可重复的 Python 建模和材质装配逻辑，未启动渲染，也没有覆盖第 76 版场景。基于新的冬季保留密度另存本地派生场景 `scenes/xiasha76-seasonal-foliage-v3.blend`，由 `scripts/patch_foliage_scene.py` 写入 30 个需要休眠的叶片材质遮罩，并保留 20 个常绿原型，SHA-256 为 `3e220714b3d9ee2df16e078d9ff378af9b160ad07b8c37c2d3003f161fe8a376`。此前的 v2 场景仍保留，原版 SHA-256 仍为 `bbf41081a44db55b035e9c2e1915126af1d0106639af7a625c74e9e8bb0c68cc`。纯 Python 校验 `SEASONAL FOLIAGE OK`、目标脚本 `py_compile`、Blender 5.3.1 模块导入、年度天气采样和派生场景复开检查均通过。完整场景重建和 1440px 试拍须等用户解除停机后进行。

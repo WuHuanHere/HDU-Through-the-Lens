@@ -3,6 +3,8 @@
 from seasonal_foliage import (
     GROWTH_COVERAGE,
     MAX_WINTER_OPENNESS,
+    WINTER_FILM_COVERAGE,
+    WINTER_REFERENCE_COVERAGE,
     coverage,
     dormant_amount,
     is_evergreen,
@@ -12,6 +14,8 @@ from seasonal_foliage import (
 
 def main():
     assert GROWTH_COVERAGE["summer"] > GROWTH_COVERAGE["spring"] > GROWTH_COVERAGE["autumn"] > GROWTH_COVERAGE["winter"]
+    assert WINTER_FILM_COVERAGE == GROWTH_COVERAGE["winter"]
+    assert WINTER_FILM_COVERAGE > WINTER_REFERENCE_COVERAGE
     assert coverage(0) == GROWTH_COVERAGE["spring"]
     assert coverage(1) == GROWTH_COVERAGE["summer"]
     assert coverage(2) == GROWTH_COVERAGE["autumn"]
@@ -23,7 +27,7 @@ def main():
     assert is_evergreen("pine") and is_evergreen("Wenyi · row · pine")
     assert not is_evergreen("leaf")
     assert all(coverage(i / 20) >= GROWTH_COVERAGE["winter"] for i in range(61))
-    print("SEASONAL FOLIAGE OK", MAX_WINTER_OPENNESS)
+    print("SEASONAL FOLIAGE OK", MAX_WINTER_OPENNESS, WINTER_REFERENCE_COVERAGE, WINTER_FILM_COVERAGE)
 
 
 if __name__ == "__main__":
